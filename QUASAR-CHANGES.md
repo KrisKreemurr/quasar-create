@@ -35,3 +35,12 @@ Fork of [AlexSensey/create-adapted](https://github.com/AlexSensey/create-adapted
 - **Potion mixing** in the mixer: brewing is data-driven in 26.3 (`BrewingRecipe`); needs a rewrite.
 - **Curios compat**, **cardboard armor trim textures** (trims are palette-based in 26.3).
 - First-person extendo grip / zapper item drawing rebuilt on `ItemModelResolver` (check it looks right).
+
+## Runtime linkage pass (26.3)
+- Furnace fuel: Registrate's `burnTime()` writes NeoForge's `furnace_fuels` data map, which 26.3 removed
+  (crash: `NoSuchFieldError NeoForgeDataMaps.FURNACE_FUELS`). Items now get the vanilla `COOKING_FUEL`
+  component through `QuasarFuel.fuel(ticks)` instead.
+- The ResourceLocation -> Identifier jar remap now also drops the shim's identity conversions
+  (`fromIdentifier` / `asIdentifier`), which otherwise became calls to methods that do not exist.
+- CI's `tools/refs.sh` lists every Minecraft/NeoForge field and method our jar and its bundled libraries
+  touch, tagged with the calling class, so missing members can be found before the game hits them.
