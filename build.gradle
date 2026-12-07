@@ -141,7 +141,7 @@ configurations {
 
 dependencies {
     // Required dependencies
-    // Quasar MC: Registrate is vendored as source (Registrate/java, MPL-2.0) and ported to 26.3.
+    jarJar(api("com.tterrag.registrate:Registrate:$registrate_version"))
 
     if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
         compileOnlyApi(files(layout.buildDirectory.file("flywheel-runtime/flywheel-neoforge-26.2-${flywheel_version}.jar")))
@@ -201,7 +201,6 @@ dependencies {
 
 sourceSets.main {
     java {
-        srcDir("Registrate/java")
         // Temporary 26.2 port step: CC:Tweaked implementation API changed; keep the public hooks
         // compiling while core Create is ported first.
         exclude("com/simibubi/create/compat/computercraft/implementation/**")
