@@ -6,7 +6,6 @@ import java.util.List;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-import org.lwjgl.glfw.GLFW;
 
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 
@@ -166,7 +165,7 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (getFocused() instanceof EditBox && event.key() != GLFW.GLFW_KEY_ESCAPE)
+		if (getFocused() instanceof EditBox && event.key() != InputConstants.KEY_ESCAPE)
 			return getFocused().keyPressed(event);
 		return super.keyPressed(event);
 	}

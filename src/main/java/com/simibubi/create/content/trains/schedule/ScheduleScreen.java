@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -881,7 +880,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		GuiEventListener focused = editorSubWidgets.getFocused();
 		if (focused == null)
 			focused = getFocused();
-		boolean hitEnter = focused instanceof EditBox && (pKeyCode == GLFW.GLFW_KEY_ENTER || pKeyCode == GLFW.GLFW_KEY_KP_ENTER);
+		boolean hitEnter = focused instanceof EditBox && (pKeyCode == InputConstants.KEY_RETURN || pKeyCode == InputConstants.KEY_NUMPADENTER);
 		boolean hitE = focused == null || minecraft.options.keyInventory.isActiveAndMatches(mouseKey);
 		if (hitEnter) {
 			onEditorClose.accept(true);
@@ -911,8 +910,8 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 			return editorSubWidgets.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY)
 				|| super.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY);
 
-		if (InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT)) {
+		if (InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+			|| InputConstants.isKeyDown(InputConstants.KEY_RSHIFT)) {
 			List<ScheduleEntry> entries = schedule.entries;
 			int y = (int) (pMouseY - topPos - 25 + scroll.getValue());
 			for (int i = 0; i < entries.size(); i++) {

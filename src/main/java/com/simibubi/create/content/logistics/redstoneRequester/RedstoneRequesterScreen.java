@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.lwjgl.glfw.GLFW;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllBlocks;
@@ -215,8 +214,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 	}
 
 	private boolean isShiftDown() {
-		return InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT);
+		return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+			|| InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
 	}
 
 	@Override

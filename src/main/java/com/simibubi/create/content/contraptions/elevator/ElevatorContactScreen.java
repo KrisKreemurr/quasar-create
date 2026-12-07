@@ -2,7 +2,6 @@ package com.simibubi.create.content.contraptions.elevator;
 
 import java.util.List;
 
-import org.lwjgl.glfw.GLFW;
 
 import com.simibubi.create.content.decoration.slidingDoor.DoorControl;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
@@ -168,11 +167,11 @@ public class ElevatorContactScreen extends AbstractSimiScreen {
 	public boolean keyPressed(KeyEvent event) {
 		if (super.keyPressed(event))
 			return true;
-		if (event.key() == GLFW.GLFW_KEY_ENTER) {
+		if (event.key() == InputConstants.KEY_RETURN) {
 			confirm();
 			return true;
 		}
-		if (event.key() == GLFW.GLFW_KEY_ESCAPE && shouldCloseOnEsc()) {
+		if (event.key() == InputConstants.KEY_ESCAPE && shouldCloseOnEsc()) {
 			onClose();
 			return true;
 		}

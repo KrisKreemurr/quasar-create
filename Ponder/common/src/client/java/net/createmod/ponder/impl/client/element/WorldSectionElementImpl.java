@@ -417,7 +417,7 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 			BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
 			List<BlockStateModelPart> parts = new ArrayList<>();
 			model.collectParts(RandomSource.create(state.getSeed(pos)), parts);
-			queue.submitBreakingBlockModel(poseStack, parts, progress);
+			queue.submitBreakingBlockModel(poseStack, parts, progress, false);
 			poseStack.popPose();
 		}
 
@@ -549,7 +549,7 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 	private SuperByteBuffer buildStructureBuffer(PonderLevel world, ChunkSectionLayer layer) {
 		ThreadLocalObjects objects = THREAD_LOCAL_OBJECTS.get();
 		SbbBuilder sbbBuilder = objects.sbbBuilder;
-		sbbBuilder.prepare(layer.pipeline());
+		sbbBuilder.prepare(layer.pipeline(false));
 
 		world.setMask(section);
 		world.pushFakeLight(0);
