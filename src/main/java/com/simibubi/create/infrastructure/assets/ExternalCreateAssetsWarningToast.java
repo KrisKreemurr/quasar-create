@@ -45,7 +45,7 @@ public final class ExternalCreateAssetsWarningToast {
 
     private static MutableComponent message() {
         return Component.literal(isUkrainian()
-            ? "Додайте офіційний JAR 6.0.10 у config/create-adapted/external-assets"
-            : "Add the official 6.0.10 JAR to config/create-adapted/external-assets");
+            ? "Додайте офіційний JAR 6.0.10 у create_original"
+            : "Add the official Create 6.0.10 (1.21.1) jar to .minecraft/create_original");
     }
 }
