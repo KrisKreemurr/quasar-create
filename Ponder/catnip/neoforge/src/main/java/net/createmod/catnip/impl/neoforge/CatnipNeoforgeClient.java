@@ -113,7 +113,7 @@ public final class CatnipNeoforgeClient {
 			var executeInfo = GHOST_BUFFER.getExecuteInfo(draw);
 			if (executeInfo != null) {
 				// 26.3: draws need an explicit render pass (into the main target, with depth)
-				var target = net.minecraft.client.Minecraft.getInstance().getMainRenderTarget();
+				var target = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainRenderTarget();
 				var encoder = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder();
 				try (var pass = encoder.createRenderPass(() -> "Catnip ghost blocks", target.getColorTextureView(), java.util.Optional.empty(),
 						target.getDepthTextureView(), java.util.OptionalDouble.empty())) {

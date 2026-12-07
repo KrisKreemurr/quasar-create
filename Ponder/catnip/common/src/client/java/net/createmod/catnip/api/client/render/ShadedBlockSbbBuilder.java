@@ -65,7 +65,7 @@ public class ShadedBlockSbbBuilder implements VertexConsumer {
 	}
 
 	protected void prepareForGeometry(BakedQuad quad) {
-		prepareForGeometry(quad.materialInfo().shade());
+		prepareForGeometry((quad.materialInfo().shadeDirectionOverride() != net.minecraft.core.Direction.UP));
 	}
 
 	@Override
