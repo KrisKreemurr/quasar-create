@@ -230,8 +230,8 @@ public class LinkedControllerItemModel implements ItemModel {
 		}
 
 		@Override
-		public List<BakedQuad> prepareQuadList() {
-			return delegate.prepareQuadList();
+		public void setQuads(net.minecraft.client.resources.model.geometry.ItemQuads quads) {
+			delegate.setQuads(quads);
 		}
 
 		@Override

@@ -39,7 +39,15 @@ public class TrackObserverBlock extends Block implements IBE<TrackObserverBlockE
 		return blockState.getValue(POWERED) ? 15 : 0;
 	}
 
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	@Override
+	public net.minecraft.util.TriState canBeConnectedTo(BlockState state, Direction side, net.minecraft.world.level.block.Block quasarOther) {
+		// Quasar MC: NeoForge 26.3 replaced canConnectRedstone with canBeConnectedTo
+		if (!(quasarOther instanceof net.minecraft.world.level.block.RedstoneWireBlock))
+			return net.minecraft.util.TriState.DEFAULT;
+		return quasar$canConnectRedstone(state, side) ? net.minecraft.util.TriState.TRUE : net.minecraft.util.TriState.FALSE;
+	}
+
+	protected boolean quasar$canConnectRedstone(BlockState state, @org.jetbrains.annotations.Nullable Direction side) {
 		return true;
 	}
 

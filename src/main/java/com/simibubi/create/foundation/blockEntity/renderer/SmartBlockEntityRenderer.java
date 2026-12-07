@@ -102,7 +102,7 @@ public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBl
 			false, false, background).visit(new Font.GlyphVisitor() {
 			@Override
 			public void acceptRenderable(TextRenderable renderable) {
-				collector.submitCustomGeometry(ms, renderable.renderType(mode, true),
+				collector.submitCustomGeometry(ms, renderable.renderType(mode),
 					(pose, consumer) -> renderable.render(pose.pose(), consumer, light, false));
 			}
 		});

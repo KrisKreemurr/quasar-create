@@ -44,9 +44,17 @@ public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem {
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, Player player, ItemStack stack,
-		BlockState state) {
-		return super.updateCustomBlockEntityTag(pos, level, player, fixCtrlCopiedStack(stack), state);
+	protected boolean placeBlock(BlockPlaceContext quasarCtx, BlockState quasarState) {
+		// Quasar MC: 26.3 removed BlockItem#updateCustomBlockEntityTag(pos, level, player, stack, state);
+		// run Create's block-entity-tag logic right after the block is placed instead.
+		if (!super.placeBlock(quasarCtx, quasarState))
+			return false;
+		quasar$updateCustomBlockEntityTag(quasarCtx.getClickedPos(), quasarCtx.getLevel(), quasarCtx.getPlayer(), quasarCtx.getItemInHand(), quasarState);
+		return true;
+	}
+
+	protected boolean quasar$updateCustomBlockEntityTag(BlockPos pos, Level level, Player player, ItemStack stack, BlockState state) {
+		return BlockItem.updateCustomBlockEntityTag(level, player, pos, fixCtrlCopiedStack(stack));
 	}
 
 	public static ItemStack fixCtrlCopiedStack(ItemStack stack) {

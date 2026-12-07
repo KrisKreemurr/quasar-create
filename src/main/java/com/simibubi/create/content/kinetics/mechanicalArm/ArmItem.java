@@ -31,11 +31,15 @@ public class ArmItem extends BlockItem {
 		return super.useOn(ctx);
 	}
 
-	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack p_195943_4_,
-		BlockState p_195943_5_) {
-		if (!world.isClientSide() && player instanceof ServerPlayer sp)
-			CatnipServices.NETWORK.sendToClient(sp, new ArmPlacementPacket.ClientBoundRequest(pos));
-		return super.updateCustomBlockEntityTag(pos, world, player, p_195943_4_, p_195943_5_);
+	@Override
+	protected boolean placeBlock(net.minecraft.world.item.context.BlockPlaceContext ctx, BlockState state) {
+		// Quasar MC: was updateCustomBlockEntityTag (removed in 26.3)
+		if (!super.placeBlock(ctx, state))
+			return false;
+		Level world = ctx.getLevel();
+		if (!world.isClientSide() && ctx.getPlayer() instanceof ServerPlayer sp)
+			CatnipServices.NETWORK.sendToClient(sp, new ArmPlacementPacket.ClientBoundRequest(ctx.getClickedPos()));
+		return true;
 	}
 
 	public boolean canAttackBlock(BlockState state, Level world, BlockPos pos, Player p_195938_4_) {

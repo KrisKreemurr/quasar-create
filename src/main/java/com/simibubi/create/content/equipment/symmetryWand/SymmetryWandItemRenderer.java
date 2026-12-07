@@ -97,31 +97,10 @@ public class SymmetryWandItemRenderer implements ItemModel {
 			this.fullBright = fullBright;
 		}
 
-		@Override public List<BakedQuad> prepareQuadList() {
-			List<BakedQuad> quads = delegate.prepareQuadList();
-			if (!fullBright)
-				return quads;
-			return new AbstractList<>() {
-				@Override public BakedQuad get(int index) { return quads.get(index); }
-				@Override public int size() { return quads.size(); }
-				@Override public void add(int index, BakedQuad quad) { quads.add(index, light(quad)); }
-				@Override public BakedQuad set(int index, BakedQuad quad) { return quads.set(index, light(quad)); }
-				@Override public BakedQuad remove(int index) { return quads.remove(index); }
-				@Override public boolean addAll(Collection<? extends BakedQuad> elements) {
-					boolean changed = false;
-					for (BakedQuad quad : elements)
-						changed |= quads.add(light(quad));
-					return changed;
-				}
-				@Override public boolean addAll(int index, Collection<? extends BakedQuad> elements) {
-					if (elements.isEmpty())
-						return false;
-					int insertionIndex = index;
-					for (BakedQuad quad : elements)
-						quads.add(insertionIndex++, light(quad));
-					return true;
-				}
-			};
+		@Override public void setQuads(net.minecraft.client.resources.model.geometry.ItemQuads quads) {
+			// Quasar MC: 26.3 hands the whole quad set over at once (was a mutable list filled later)
+			if (!fullBright) { delegate.setQuads(quads); return; }
+			delegate.setQuads(net.minecraft.client.resources.model.geometry.ItemQuads.split(quads.all().stream().map(TransformedLayer::light).toList()));
 		}
 
 		private static BakedQuad light(BakedQuad quad) {

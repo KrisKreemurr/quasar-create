@@ -19,6 +19,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
@@ -47,8 +48,16 @@ public class ClipboardBlockItem extends BlockItem implements SupportsItemCopying
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos pPos, Level pLevel, Player pPlayer, ItemStack pStack,
-		BlockState pState) {
+	protected boolean placeBlock(BlockPlaceContext quasarCtx, BlockState quasarState) {
+		// Quasar MC: 26.3 removed BlockItem#updateCustomBlockEntityTag(pos, level, player, stack, state);
+		// run Create's block-entity-tag logic right after the block is placed instead.
+		if (!super.placeBlock(quasarCtx, quasarState))
+			return false;
+		quasar$updateCustomBlockEntityTag(quasarCtx.getClickedPos(), quasarCtx.getLevel(), quasarCtx.getPlayer(), quasarCtx.getItemInHand(), quasarState);
+		return true;
+	}
+
+	protected boolean quasar$updateCustomBlockEntityTag(BlockPos pPos, Level pLevel, Player pPlayer, ItemStack pStack, BlockState pState) {
 		if (pLevel.isClientSide())
 			return false;
 		if (!(pLevel.getBlockEntity(pPos) instanceof ClipboardBlockEntity cbe))

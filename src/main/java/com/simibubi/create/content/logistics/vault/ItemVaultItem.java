@@ -41,8 +41,16 @@ public class ItemVaultItem extends BlockItem {
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos blockPos, Level level, Player player,
-		ItemStack itemStack, BlockState blockState) {
+	protected boolean placeBlock(BlockPlaceContext quasarCtx, BlockState quasarState) {
+		// Quasar MC: 26.3 removed BlockItem#updateCustomBlockEntityTag(pos, level, player, stack, state);
+		// run Create's block-entity-tag logic right after the block is placed instead.
+		if (!super.placeBlock(quasarCtx, quasarState))
+			return false;
+		quasar$updateCustomBlockEntityTag(quasarCtx.getClickedPos(), quasarCtx.getLevel(), quasarCtx.getPlayer(), quasarCtx.getItemInHand(), quasarState);
+		return true;
+	}
+
+	protected boolean quasar$updateCustomBlockEntityTag(BlockPos blockPos, Level level, Player player, ItemStack itemStack, BlockState blockState) {
 		MinecraftServer minecraftserver = level.getServer();
 		if (minecraftserver == null)
 			return false;
@@ -55,7 +63,7 @@ public class ItemVaultItem extends BlockItem {
 			nbt.remove("LastKnownPos");
 			itemStack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(((IBE<?>) this.getBlock()).getBlockEntityType(), nbt));
 		}
-		return super.updateCustomBlockEntityTag(blockPos, level, player, itemStack, blockState);
+		return BlockItem.updateCustomBlockEntityTag(level, player, blockPos, itemStack);
 	}
 
 	private void tryMultiPlace(BlockPlaceContext ctx) {

@@ -567,7 +567,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 			return;
 		player.getInventory()
 			.dropAll();
-		overflowItems.forEach(itemstack -> player.drop(itemstack, true, false));
+		overflowItems.forEach(itemstack -> player.drop(itemstack, true, net.minecraft.util.Prediction.SERVER_ONLY));
 		player.discard();
 		player = null;
 	}

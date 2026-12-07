@@ -149,7 +149,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 			false, false, 0).visit(new Font.GlyphVisitor() {
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
-					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL, true),
+					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL),
 						(pose, consumer) -> renderable.render(pose.pose(), consumer, light, false));
 				}
 			});

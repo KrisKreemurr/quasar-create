@@ -176,7 +176,7 @@ public class BeltBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+	public void playerDestroy(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state,
 		@Nullable BlockEntity blockEntity, ItemStack tool) {
 		if (!AllBlocks.BELT.has(level.getBlockState(pos)))
 			return;

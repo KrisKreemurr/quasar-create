@@ -193,35 +193,10 @@ public class WorldshaperItemRenderer implements ItemModel {
 			this.tint = tint;
 		}
 
-		@Override public List<BakedQuad> prepareQuadList() {
-			List<BakedQuad> quads = delegate.prepareQuadList();
-			if (emission < 0)
-				return quads;
-			// CuboidItemModelWrapper fills this list after prepareQuadList() returns.
-			// Keep forwarding to its mutable accumulator and light every quad as it is added.
-			return new AbstractList<>() {
-				@Override public BakedQuad get(int index) { return quads.get(index); }
-				@Override public int size() { return quads.size(); }
-				@Override public void add(int index, BakedQuad element) { quads.add(index, withEmission(element)); }
-				@Override public BakedQuad set(int index, BakedQuad element) {
-					return quads.set(index, withEmission(element));
-				}
-				@Override public BakedQuad remove(int index) { return quads.remove(index); }
-				@Override public boolean addAll(Collection<? extends BakedQuad> elements) {
-					boolean changed = false;
-					for (BakedQuad element : elements)
-						changed |= quads.add(withEmission(element));
-					return changed;
-				}
-				@Override public boolean addAll(int index, Collection<? extends BakedQuad> elements) {
-					if (elements.isEmpty())
-						return false;
-					int insertionIndex = index;
-					for (BakedQuad element : elements)
-						quads.add(insertionIndex++, withEmission(element));
-					return true;
-				}
-			};
+		@Override public void setQuads(net.minecraft.client.resources.model.geometry.ItemQuads quads) {
+			// Quasar MC: 26.3 hands the whole quad set over at once (was a mutable list filled later)
+			if (emission < 0) { delegate.setQuads(quads); return; }
+			delegate.setQuads(net.minecraft.client.resources.model.geometry.ItemQuads.split(quads.all().stream().map(this::withEmission).toList()));
 		}
 
 		private BakedQuad withEmission(BakedQuad quad) {

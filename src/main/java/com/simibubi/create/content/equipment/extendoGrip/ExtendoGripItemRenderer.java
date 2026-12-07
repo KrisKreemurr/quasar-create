@@ -243,7 +243,7 @@ public class ExtendoGripItemRenderer implements ItemModel {
 			this.reuseItemTransform = reuseItemTransform;
 		}
 
-		@Override public List<BakedQuad> prepareQuadList() { return delegate.prepareQuadList(); }
+		@Override public void setQuads(net.minecraft.client.resources.model.geometry.ItemQuads quads) { delegate.setQuads(quads); }
 		@Override public void setUsesBlockLight(boolean value) { delegate.setUsesBlockLight(value); }
 		@Override public void setExtents(Supplier<Vector3fc[]> extents) { delegate.setExtents(extents); }
 		@Override public void setParticleMaterial(Material.Baked material) { delegate.setParticleMaterial(material); }
@@ -312,7 +312,7 @@ public class ExtendoGripItemRenderer implements ItemModel {
 			delegate.setLocalTransform(new Matrix4f(attachmentTransform).mul(itemTransform).mul(modelTransform));
 		}
 
-		@Override public List<BakedQuad> prepareQuadList() { return delegate.prepareQuadList(); }
+		@Override public void setQuads(net.minecraft.client.resources.model.geometry.ItemQuads quads) { delegate.setQuads(quads); }
 		@Override public void setUsesBlockLight(boolean value) { delegate.setUsesBlockLight(value); }
 		@Override public void setExtents(Supplier<Vector3fc[]> extents) { delegate.setExtents(extents); }
 		@Override public void setParticleMaterial(Material.Baked material) { delegate.setParticleMaterial(material); }

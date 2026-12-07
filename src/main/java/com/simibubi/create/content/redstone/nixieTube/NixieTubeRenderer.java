@@ -287,7 +287,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 			false, false, 0).visit(new Font.GlyphVisitor() {
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
-					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL, true),
+					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL),
 						(pose, consumer) -> renderable.render(pose.pose(), consumer, light, false));
 				}
 			});
@@ -305,7 +305,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
 					renderable.render(ms.last()
-						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL, true)),
+						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL)),
 						LightCoordsUtil.pack(15, 15), false);
 				}
 			});

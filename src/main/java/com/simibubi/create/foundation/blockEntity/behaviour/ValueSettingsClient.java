@@ -100,7 +100,7 @@ public class ValueSettingsClient implements GuiLayer {
 		}
 
 		if (interactHeldTicks > 3)
-			player.swinging = false;
+			/* Quasar MC: 26.3 has no public swinging flag */
 		if (interactHeldTicks++ < 5)
 			return;
 
