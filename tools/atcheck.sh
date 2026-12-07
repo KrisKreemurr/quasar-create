@@ -22,5 +22,5 @@ while read cls meth tgt req file; do
   if [ -z "$body" ]; then echo "ATCHECK NOMETHOD $req $file $cls.$meth"; continue; fi
   [ "$tgt" = "-" ] && continue
   o=${tgt%.*}; n=${tgt##*.}
-  echo "$body" | grep -qE "// (Method|InterfaceMethod|Field) ${o}\.\"?${n}\"?:" || { echo "ATCHECK NOCALL $req $file $cls.$meth -> $tgt"; echo "$body" | grep -oE "// (Method|InterfaceMethod|Field) [^ ]*\.\"?${n}\"?:[^ ]*" | sort -u | sed "s/^/ATCHECK   seen: /"; }
+  echo "$body" | grep -qE "// (Method|InterfaceMethod|Field) ${o}\.\"?${n}\"?:" || { echo "ATCHECK NOCALL $req $file $cls.$meth -> $tgt"; echo "$body" | grep -oE "// (Method|InterfaceMethod|Field) [^ ]*\.\"?${n}\"?:[^ ]*" | sort -u | sed "s/^/ATCHECK   seen: /"; echo "$body" | grep -oE "// (Method|InterfaceMethod) [^ ]+" | sed -E "s#.*/##" | sort -u | tr "\n" " " | sed "s/^/ATCHECK   calls: /"; echo; }
 done < .quasar/atcheck.txt
