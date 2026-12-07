@@ -1337,6 +1337,8 @@ tasks.matching { it.name in ["runServer", "runClient", "runData", "runGameTestSe
 
 def patchLocalCatnipJar = tasks.register("patchLocalCatnipJar") {
     dependsOn(gradle.includedBuild("Ponder").task(":catnip:neoforge:jar"))
+    // Quasar MC: it copies classes out of build/classes/java/main, so it must run after compileJava
+    dependsOn(tasks.named("compileJava"))
     doLast {
         fileTree(layout.projectDirectory.dir("Ponder/catnip/neoforge/build/libs")).matching {
             include("catnip-neoforge-*.jar")
