@@ -40,10 +40,10 @@ import net.minecraft.world.level.material.Fluids;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler;
+import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.simibubi.create.legacy.neoforge.items.IItemHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemHandlerHelper;
 
 @GameTestGroup(path = "fluids")
 public class TestFluids {

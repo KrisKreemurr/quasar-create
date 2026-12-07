@@ -19,8 +19,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.SlotItemHandler;
 
 public class AttributeFilterMenu extends AbstractFilterMenu {
 

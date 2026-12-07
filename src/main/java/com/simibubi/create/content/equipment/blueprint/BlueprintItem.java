@@ -30,7 +30,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.Level;
 
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
 
 public class BlueprintItem extends Item {
 

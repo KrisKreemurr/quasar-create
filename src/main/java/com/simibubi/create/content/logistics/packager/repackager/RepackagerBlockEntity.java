@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.simibubi.create.legacy.neoforge.items.IItemHandler;
 
 public class RepackagerBlockEntity extends PackagerBlockEntity {
 

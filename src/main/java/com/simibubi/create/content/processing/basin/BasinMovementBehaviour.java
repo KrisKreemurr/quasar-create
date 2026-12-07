@@ -6,7 +6,7 @@ import java.util.Map;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
 
 public class BasinMovementBehaviour implements MovementBehaviour {
 

@@ -35,10 +35,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.IItemHandler;
+import com.simibubi.create.legacy.neoforge.items.IItemHandlerModifiable;
+import com.simibubi.create.legacy.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public class GlobalStation extends SingleBlockEntityEdgePoint {

@@ -1500,3 +1500,8 @@ boolean hasUnstaged() {
         return false
     }
 }
+
+// Quasar MC port helper: show every compile error in one CI run instead of javac's default 100.
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(["-Xmaxerrs", "5000"])
+}

@@ -72,10 +72,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
+import com.simibubi.create.legacy.neoforge.items.IItemHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.wrapper.EmptyItemHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;

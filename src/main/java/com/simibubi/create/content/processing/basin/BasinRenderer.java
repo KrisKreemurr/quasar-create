@@ -40,8 +40,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.IItemHandlerModifiable;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {

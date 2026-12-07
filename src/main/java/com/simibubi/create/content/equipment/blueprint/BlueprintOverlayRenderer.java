@@ -35,8 +35,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 
 import net.neoforged.neoforge.client.gui.GuiLayer;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
 
 // TODO - Split up into specific overlays
 public class BlueprintOverlayRenderer {

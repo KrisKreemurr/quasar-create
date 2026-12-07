@@ -13,8 +13,8 @@ import net.createmod.catnip.api.data.IntAttached;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.legacy.neoforge.items.IItemHandler;
+import com.simibubi.create.legacy.neoforge.items.ItemHandlerHelper;
 
 public class CountedItemStackList {
 
