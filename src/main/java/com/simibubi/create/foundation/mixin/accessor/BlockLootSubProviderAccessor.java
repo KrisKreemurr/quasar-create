@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(BlockLootSubProvider.class)
 public interface BlockLootSubProviderAccessor {
-	@Invoker("hasSilkTouch")
-	LootItemCondition.Builder create$hasSilkTouch();
+	// 26.3: hasSilkTouch() returns a Holder now; doesNotHaveSilkTouch() still gives a Builder.
+	@Invoker("doesNotHaveSilkTouch")
+	LootItemCondition.Builder create$doesNotHaveSilkTouch();
 }
