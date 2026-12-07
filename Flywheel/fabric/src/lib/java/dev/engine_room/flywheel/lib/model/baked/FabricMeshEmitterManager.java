@@ -101,6 +101,14 @@ class FabricMeshEmitterManager extends MeshEmitterManager<MeshEmitter> implement
 	}
 
 	@Override
+	public VertexConsumer setUv3(float u, float v) {
+		if (currentDelegate != null) {
+			currentDelegate.setUv3(u, v);
+		}
+		return this;
+	}
+
+	@Override
 	public VertexConsumer setNormal(float x, float y, float z) {
 		if (currentDelegate != null) {
 			currentDelegate.setNormal(x, y, z);

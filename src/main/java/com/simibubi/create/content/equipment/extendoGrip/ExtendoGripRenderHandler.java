@@ -70,13 +70,13 @@ public class ExtendoGripRenderHandler {
 		poseStack.translate(flip * .54000005f, -.4f, -.41999996f);
 
 		poseStack.pushPose();
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * 75));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * 75));
 		poseStack.translate(flip * -1, 3.6f, 3.5f);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * 120));
-		poseStack.mulPose(Axis.XP.rotationDegrees(200));
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * -135));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * 120));
+		poseStack.rotate(Axis.XP.rotationDegrees(200));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * -135));
 		poseStack.translate(flip * 5.6f, 0, 0);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * 40));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * 40));
 		poseStack.translate(flip * .05f, -.3f, -.3f);
 		if (Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof AvatarRenderer avatarRenderer) {
 			if (rightHand)

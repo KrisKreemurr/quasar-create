@@ -215,8 +215,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 	}
 
 	private boolean isShiftDown() {
-		return InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_SHIFT);
+		return InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT)
+			|| InputConstants.isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT);
 	}
 
 	@Override

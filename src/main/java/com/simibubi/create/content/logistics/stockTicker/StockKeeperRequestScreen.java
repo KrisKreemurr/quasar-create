@@ -267,13 +267,13 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 	}
 
 	private boolean isShiftDown() {
-		return InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_SHIFT);
+		return InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT)
+			|| InputConstants.isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT);
 	}
 
 	private boolean isControlDown() {
-		return InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_CONTROL)
-			|| InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_CONTROL);
+		return InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_CONTROL)
+			|| InputConstants.isKeyDown(GLFW.GLFW_KEY_RIGHT_CONTROL);
 	}
 
 	private int transferAmount(ItemStack stack) {

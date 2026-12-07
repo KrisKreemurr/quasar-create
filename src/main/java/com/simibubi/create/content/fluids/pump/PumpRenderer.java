@@ -44,8 +44,8 @@ public class PumpRenderer extends KineticBlockEntityRenderer<PumpBlockEntity> {
 
 	private static void orientToAxis(Axis axis, PoseStack ms) {
 		switch (axis) {
-			case X -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case Y -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case X -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case Y -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Z -> {
 			}
 		}

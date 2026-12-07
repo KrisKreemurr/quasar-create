@@ -9,7 +9,7 @@ import java.util.function.Consumer;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -308,16 +308,16 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 			double rotY = Mth.lerp(pt, prevAnimatedRotation.y, animatedRotation.y);
 
 			ms.translate(centerOfRotation);
-			ms.mulPose(Axis.XP.rotationDegrees((float) rotX));
-			ms.mulPose(Axis.YP.rotationDegrees((float) rotY));
-			ms.mulPose(Axis.ZP.rotationDegrees((float) rotZ));
+			ms.rotate(Axis.XP.rotationDegrees((float) rotX));
+			ms.rotate(Axis.YP.rotationDegrees((float) rotY));
+			ms.rotate(Axis.ZP.rotationDegrees((float) rotZ));
 			ms.translate(-centerOfRotation.x, -centerOfRotation.y, -centerOfRotation.z);
 
 			if (stabilizationAnchor != null) {
 				ms.translate(stabilizationAnchor);
-				ms.mulPose(Axis.XP.rotationDegrees((float) -rotX));
-				ms.mulPose(Axis.YP.rotationDegrees((float) -rotY));
-				ms.mulPose(Axis.ZP.rotationDegrees((float) -rotZ));
+				ms.rotate(Axis.XP.rotationDegrees((float) -rotX));
+				ms.rotate(Axis.YP.rotationDegrees((float) -rotY));
+				ms.rotate(Axis.ZP.rotationDegrees((float) -rotZ));
 				ms.translate(-stabilizationAnchor.x, -stabilizationAnchor.y, -stabilizationAnchor.z);
 			}
 		}

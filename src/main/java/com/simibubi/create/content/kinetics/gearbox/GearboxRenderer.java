@@ -113,11 +113,11 @@ public class GearboxRenderer extends KineticBlockEntityRenderer<GearboxBlockEnti
 
 	private static void rotateHalfShaftTo(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

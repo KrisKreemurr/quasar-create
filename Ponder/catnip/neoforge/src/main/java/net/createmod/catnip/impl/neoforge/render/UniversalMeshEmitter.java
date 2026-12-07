@@ -85,6 +85,12 @@ class UniversalMeshEmitter implements VertexConsumer {
 	}
 
 	@Override
+	public VertexConsumer setUv3(float i, float i1) {
+		var buffer = bufferSource.getBuffer(defaultLayer, currentShade);
+		return buffer.setUv3(i, i1);
+	}
+
+	@Override
 	public VertexConsumer setNormal(float v, float v1, float v2) {
 		var buffer = bufferSource.getBuffer(defaultLayer, currentShade);
 		return buffer.setNormal(v, v1, v2);

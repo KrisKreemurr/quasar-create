@@ -195,11 +195,11 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 	private static void rotateToFacing(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

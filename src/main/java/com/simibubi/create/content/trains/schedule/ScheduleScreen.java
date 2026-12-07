@@ -911,8 +911,8 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 			return editorSubWidgets.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY)
 				|| super.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY);
 
-		if (InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_SHIFT)) {
+		if (InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT)
+			|| InputConstants.isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT)) {
 			List<ScheduleEntry> entries = schedule.entries;
 			int y = (int) (pMouseY - topPos - 25 + scroll.getValue());
 			for (int i = 0; i < entries.size(); i++) {

@@ -5,7 +5,7 @@ import java.util.function.BiFunction;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.BlendFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.AddressMode;
@@ -64,7 +64,7 @@ public class RenderTypes {
 	private static final RenderType ITEM_GLOWING_TRANSLUCENT = blockAtlasType("create:item_glowing_translucent",
 		RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE, false);
 
-	private static RenderType blockAtlasType(String name, com.mojang.blaze3d.pipeline.RenderPipeline pipeline,
+	private static RenderType blockAtlasType(String name, com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline,
 		boolean mipmap) {
 		return RenderType.create(name, RenderSetup.builder(pipeline)
 			.withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS, () -> RenderSystem.getSamplerCache()

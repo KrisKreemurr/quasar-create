@@ -70,10 +70,10 @@ public class WaterWheelRenderer<T extends WaterWheelBlockEntity> extends Kinetic
 	private static void orientToAxis(Axis axis, PoseStack ms) {
 		switch (axis) {
 			case X -> {
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
-			case Z -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case Z -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Y -> {
 			}
 		}

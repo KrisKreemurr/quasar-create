@@ -1,7 +1,2 @@
-find:RenderPipeline
-find:blaze3d/(opengl|systems)/.*State
-grep:net.minecraft.client.renderer.chunk.ChunkSectionLayer:pipeline
-grep:com.mojang.blaze3d.platform.InputConstants:isKeyDown
-grep:com.mojang.blaze3d.vertex.PoseStack:mulPose|rotate
-grep:com.mojang.blaze3d.vertex.VertexConsumer:Uv|setNormal|addVertex\(
-find:PreparedRenderType|RenderType\.class
+class:net.minecraft.client.renderer.rendertype.PreparedRenderType
+grep:com.mojang.renderpearl.api.pipeline.RenderPipeline$Builder:public

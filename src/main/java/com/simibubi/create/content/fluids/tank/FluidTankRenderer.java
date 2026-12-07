@@ -116,13 +116,13 @@ public class FluidTankRenderer extends SafeBlockEntityRenderer<FluidTankBlockEnt
 			float yRot = -d.toYRot() - 90;
 
 			ms.pushPose();
-			ms.mulPose(Axis.YP.rotationDegrees(yRot));
+			ms.rotate(Axis.YP.rotationDegrees(yRot));
 			ms.translate(-.5f, -.5f, -.5f);
 			ms.translate(be.width / 2f - 6 / 16f, 0, 0);
 			collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), gauge, BlockModelRenderState.EMPTY_TINTS,
 				light, OverlayTexture.NO_OVERLAY, 0);
 			ms.translate(0, dialPivotY, dialPivotZ);
-			ms.mulPose(Axis.XP.rotationDegrees(-145 * progress + 90));
+			ms.rotate(Axis.XP.rotationDegrees(-145 * progress + 90));
 			ms.translate(0, -dialPivotY, -dialPivotZ);
 			collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), dial, BlockModelRenderState.EMPTY_TINTS,
 				light, OverlayTexture.NO_OVERLAY, 0);

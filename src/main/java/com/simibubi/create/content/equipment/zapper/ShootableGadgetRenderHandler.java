@@ -130,13 +130,13 @@ public abstract class ShootableGadgetRenderHandler {
 		// closer 1.21 coordinates make the submitted arm enormous in the new pipeline.
 		poseStack.translate(flip * (xSwing + .64f), ySwing - .6f + equipProgress * -.6f,
 			zSwing - .72f + recoil);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * 45));
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * yRotation * 70));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * zRotation * -20));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * 45));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * yRotation * 70));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * zRotation * -20));
 		poseStack.translate(flip * -1, 3.6, 3.5);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * 120));
-		poseStack.mulPose(Axis.XP.rotationDegrees(200));
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * -135));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * 120));
+		poseStack.rotate(Axis.XP.rotationDegrees(200));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * -135));
 		poseStack.translate(flip * 5.6, 0, 0);
 		transformHand(poseStack, flip, equipProgress, recoil, event.getPartialTick());
 		// Submitted avatar parts are larger in the 26.2 pipeline than the former
@@ -158,8 +158,8 @@ public abstract class ShootableGadgetRenderHandler {
 		poseStack.pushPose();
 		poseStack.translate(flip * (xSwing + .64f - .1f), ySwing - .4f + equipProgress * -.6f,
 			zSwing - .72f - .1f + recoil);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * yRotation * 70));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * zRotation * -20));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * yRotation * 70));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * zRotation * -20));
 		transformTool(poseStack, flip, equipProgress, recoil, event.getPartialTick());
 		ItemInHandRenderer itemRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
 		ItemDisplayContext context = rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND

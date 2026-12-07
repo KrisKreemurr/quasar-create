@@ -83,7 +83,7 @@ public class AnalogLeverRenderer extends SafeBlockEntityRenderer<AnalogLeverBloc
 		ms.pushPose();
 		orient(ms, xRotation, yRotation);
 		ms.translate(.5f, 1 / 16f, .5f);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(angle));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(angle));
 		ms.translate(-.5f, -1 / 16f, -.5f);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(handle),
 			BlockModelRenderState.EMPTY_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -99,8 +99,8 @@ public class AnalogLeverRenderer extends SafeBlockEntityRenderer<AnalogLeverBloc
 
 	private static void orient(PoseStack ms, float xRotation, float yRotation) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRotation));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRotation));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRotation));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRotation));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 

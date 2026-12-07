@@ -332,9 +332,9 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 	}
 
 	private static void rotate(PoseStack poseStack, Vec3 angles) {
-		poseStack.mulPose(com.mojang.math.Axis.YP.rotation((float) angles.y));
-		poseStack.mulPose(com.mojang.math.Axis.XP.rotation((float) angles.x));
-		poseStack.mulPose(com.mojang.math.Axis.ZP.rotation((float) angles.z));
+		poseStack.rotate(com.mojang.math.Axis.YP.rotation((float) angles.y));
+		poseStack.rotate(com.mojang.math.Axis.XP.rotation((float) angles.x));
+		poseStack.rotate(com.mojang.math.Axis.ZP.rotation((float) angles.z));
 	}
 
 	private static class Runtime {

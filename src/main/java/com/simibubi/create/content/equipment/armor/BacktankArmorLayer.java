@@ -73,7 +73,7 @@ public class BacktankArmorLayer<S extends LivingEntityRenderState, M extends Ent
 		if (cogs != null) {
 			ms.pushPose();
 			ms.translate(0, 6.5f / 16, 11f / 16);
-			ms.mulPose(Axis.XP.rotationDegrees(2 * AnimationTickHolder.getRenderTime() % 360));
+			ms.rotate(Axis.XP.rotationDegrees(2 * AnimationTickHolder.getRenderTime() % 360));
 			ms.translate(0, -6.5f / 16, -11f / 16);
 			submitPart(ms, collector, cogs, light);
 			ms.popPose();

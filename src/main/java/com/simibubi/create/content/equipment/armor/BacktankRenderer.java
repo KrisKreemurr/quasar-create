@@ -66,7 +66,7 @@ public class BacktankRenderer extends KineticBlockEntityRenderer<BacktankBlockEn
 			rotateCentered(ms, com.mojang.math.Axis.YP,
 				180 + AngleHelper.horizontalAngle(facing));
 			ms.translate(0, 6.5f / 16, 11f / 16);
-			ms.mulPose(com.mojang.math.Axis.XP.rotation(angle));
+			ms.rotate(com.mojang.math.Axis.XP.rotation(angle));
 			ms.translate(0, -6.5f / 16, -11f / 16);
 			submitPart(state, ms, collector, cogs);
 			ms.popPose();

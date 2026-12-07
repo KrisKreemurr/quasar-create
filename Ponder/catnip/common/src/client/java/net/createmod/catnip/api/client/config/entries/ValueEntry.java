@@ -117,7 +117,7 @@ public class ValueEntry<T> extends ConfigScreenList.LabeledEntry {
 		}
 
 		Window window = Minecraft.getInstance().getWindow();
-		if (!InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_CONTROL)) {
+		if (!InputConstants.isKeyDown(GLFW.GLFW_KEY_LEFT_CONTROL)) {
 			return false;
 		}
 

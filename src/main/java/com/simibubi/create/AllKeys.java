@@ -104,8 +104,7 @@ public enum AllKeys {
 	}
 
 	public static boolean isKeyDown(int key) {
-		return InputConstants.isKeyDown(Minecraft.getInstance()
-			.getWindow(), key);
+		return InputConstants.isKeyDown(key);
 	}
 
 	public static boolean isMouseButtonDown(int button) {

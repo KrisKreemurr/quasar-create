@@ -72,6 +72,12 @@ class VertexWriter implements VertexConsumer {
 	}
 
 	@Override
+	public VertexConsumer setUv3(float u, float v) {
+		// 26.3 added UV3; ignored like light
+		return this;
+	}
+
+	@Override
 	public VertexConsumer setNormal(float x, float y, float z) {
 		if (!filledNormal) {
 			long ptr = vertexPtr();

@@ -90,8 +90,8 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(xRot));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(xRot));
 		ms.translate(-.5f, -.5f, -.5f);
 
 		if (nixieState.signalState != null || nixieState.computerFirst != null) {
@@ -124,7 +124,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 		Direction facing = NixieTubeBlock.getFacing(state.blockState);
 		if (facing == Direction.DOWN) {
 			ms.translate(.5f, .5f, .5f);
-			ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+			ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 			ms.translate(-.5f, -.5f, -.5f);
 		}
 		submitModel(ms, collector, CreateStandaloneModels.NIXIE_SIGNAL_PANEL, RenderTypes.solidMovingBlock(), light,

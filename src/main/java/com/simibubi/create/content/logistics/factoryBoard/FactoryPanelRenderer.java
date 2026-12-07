@@ -184,9 +184,9 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 	private static void pushPanelTransform(PoseStack ms, BlockState state, PanelSlot slot) {
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getYRot(state)));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getXRot(state) + 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getYRot(state)));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getXRot(state) + 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(slot.xOffset * .5, 0, slot.yOffset * .5);
 	}
@@ -202,13 +202,13 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(behaviour.slot.xOffset * .5, 0, behaviour.slot.yOffset * .5);
 		ms.translate(.25f, 2.05f / 16f, .25f);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
 		FlatGuiItemRenderer.submit(filter, ms, collector, light, .24f, 180);
 		ms.popPose();
 	}
@@ -228,9 +228,9 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 		float yRot = Mth.RAD_TO_DEG * FactoryPanelBlock.getYRot(state);
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(slot.xOffset * .5, 0, slot.yOffset * .5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(model),

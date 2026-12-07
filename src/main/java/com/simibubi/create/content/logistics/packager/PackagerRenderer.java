@@ -102,7 +102,7 @@ public class PackagerRenderer extends SmartBlockEntityRenderer<PackagerBlockEnti
 			ms.translate(facing.getStepX() * packagerState.trayOffset, facing.getStepY() * packagerState.trayOffset,
 				facing.getStepZ() * packagerState.trayOffset);
 			ms.translate(.5f, .5f, .5f);
-			ms.mulPose(Axis.YP.rotationDegrees(facing.toYRot()));
+			ms.rotate(Axis.YP.rotationDegrees(facing.toYRot()));
 			ms.translate(0, 2 / 16f, 0);
 			ms.scale(1.49f, 1.49f, 1.49f);
 
