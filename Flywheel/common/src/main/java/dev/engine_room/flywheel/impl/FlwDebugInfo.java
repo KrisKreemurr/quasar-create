@@ -5,9 +5,6 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
-import dev.engine_room.flywheel.backend.engine.AbstractInstancer;
-import dev.engine_room.flywheel.backend.engine.DrawManager;
-import dev.engine_room.flywheel.backend.gl.GlCompat;
 import dev.engine_room.flywheel.impl.visualization.VisualizationManagerImpl;
 import dev.engine_room.flywheel.lib.memory.FlwMemoryTracker;
 import dev.engine_room.flywheel.lib.util.StringUtil;
@@ -84,86 +81,10 @@ public final class FlwDebugInfo {
 			return;
 		}
 
-		var engineImpl = manager.getEngineImpl();
-
-		if (engineImpl == null) {
-			appendLine(out, "Third party backend in use");
-			return;
-		}
-
-		appendLine(out, "Environments: ").append(engineImpl.environmentStorage().arena.occupancy())
-				.append(" / ")
-				.append(engineImpl.environmentStorage().arena.capacity());
-
-		appendLine(out, "Light Sections: ").append(engineImpl.lightStorage().arena.occupancy())
-				.append(" / ")
-				.append(engineImpl.lightStorage().arena.capacity());
-
-		var lut = engineImpl.lightStorage()
-				.createLut();
-
-		appendLine(out, "Light LUT Size: ").append(lut.size() * Integer.BYTES)
-				.append(" bytes");
-
-		DrawManager<? extends AbstractInstancer<?>> drawManager = engineImpl.drawManager();
-		addMeshDebugInfo(out, drawManager);
-		addInstancerDebugInfo(out, drawManager);
+		appendLine(out, "Flywheel backend removed (Vulkan-only pack); Create draws through the vanilla path");
 	}
 
-	private static void addInstancerDebugInfo(StringBuilder out, DrawManager<? extends AbstractInstancer<?>> drawManager) {
-		appendHeader2(out, "Instancers");
 
-		var instancers = drawManager.instancers();
-
-		appendLine(out, "Count: ").append(instancers.size());
-
-		{
-			IntList meshCountsToSort = new IntArrayList();
-			for (var instancerKey : instancers.keySet()) {
-				meshCountsToSort.add(instancerKey.model()
-						.meshes()
-						.size());
-			}
-			appendPercentiles(out, "Mesh Count Percentiles", meshCountsToSort);
-		}
-
-		{
-			int totalInstanceCount = 0;
-			IntList instanceCountsToSort = new IntArrayList();
-			for (var instancer : instancers.values()) {
-				var instanceCount = instancer.instanceCount();
-				totalInstanceCount += instanceCount;
-				instanceCountsToSort.add(instanceCount);
-			}
-			appendLine(out, "Total Instance Count: ").append(totalInstanceCount);
-			appendPercentiles(out, "Instance Count Percentiles", instanceCountsToSort);
-		}
-	}
-
-	private static void addMeshDebugInfo(StringBuilder out, DrawManager<? extends AbstractInstancer<?>> drawManager) {
-		var meshPool = drawManager.meshPool()
-				.pooledMeshes();
-
-		appendHeader2(out, "Meshes");
-
-		var numMeshes = meshPool.size();
-
-		appendLine(out, "Count: ").append(numMeshes);
-
-		{
-			int totalVertices = 0;
-			IntList vertexCountsToSort = new IntArrayList();
-			for (var pooledMesh : meshPool) {
-				int vertexCount = pooledMesh.vertexCount();
-
-				vertexCountsToSort.add(vertexCount);
-				totalVertices += vertexCount;
-			}
-
-			appendLine(out, "Total Vertex Count: ").append(totalVertices);
-			appendPercentiles(out, "Vertex Count Percentiles", vertexCountsToSort);
-		}
-	}
 
 	private static void appendPercentiles(StringBuilder out, String prefix, IntList unsortedCounts) {
 		var size = unsortedCounts.size();
@@ -240,11 +161,8 @@ public final class FlwDebugInfo {
 	}
 
 	private static void addOpenGLDebugInfo(StringBuilder out) {
-		appendHeader(out, "OpenGL");
-		appendLine(out, "Vendor: ").append(GlCompat.GL_VENDOR_STRING);
-		appendLine(out, "Renderer: ").append(GlCompat.GL_RENDERER_STRING);
-		appendLine(out, "Version: ").append(GlCompat.GL_VERSION_STRING);
-		appendLine(out, "Shading Language Version: ").append(GlCompat.GL_SHADING_LANGUAGE_VERSION_STRING);
+		appendHeader(out, "Graphics");
+		appendLine(out, "Vulkan only (Quasar MC), no OpenGL info");
 	}
 
 	public static void addDebugInfo(Minecraft minecraft, List<String> systemInfo) {

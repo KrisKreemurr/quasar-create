@@ -264,11 +264,12 @@ sourceSets.create("flywheelProbe") {
         srcDirs(
                 "Flywheel/common/src/api/java",
                 "Flywheel/common/src/lib/java",
-                "Flywheel/common/src/backend/java",
+                // Quasar MC: Flywheel's backend is OpenGL-only and is left out (Vulkan-only pack).
+                // A few small config/enum types it owned live in Flywheel/quasar-nogl instead.
+                "Flywheel/quasar-nogl/java",
                 "Flywheel/common/src/main/java",
                 "Flywheel/neoforge/src/api/java",
                 "Flywheel/neoforge/src/lib/java",
-                "Flywheel/neoforge/src/backend/java",
                 "Flywheel/neoforge/src/main/java"
         )
         exclude("**/package-info.java")
@@ -282,7 +283,6 @@ sourceSets.create("flywheelProbe") {
     resources {
         srcDirs(
                 "Flywheel/common/src/lib/resources",
-                "Flywheel/common/src/backend/resources",
                 "Flywheel/common/src/main/resources",
                 "Flywheel/neoforge/src/main/resources"
         )

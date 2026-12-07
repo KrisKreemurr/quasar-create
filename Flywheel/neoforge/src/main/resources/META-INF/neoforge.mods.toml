@@ -15,8 +15,6 @@ displayURL = "${mod_homepage}"
 displayTest = "IGNORE_ALL_VERSION"
 
 [[mixins]]
-config = "flywheel.backend.mixins.json"
-[[mixins]]
 config = "flywheel.impl.mixins.json"
 [[mixins]]
 config = "flywheel.impl.neoforge.mixins.json"

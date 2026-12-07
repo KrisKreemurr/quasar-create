@@ -8,9 +8,7 @@ import dev.engine_room.flywheel.api.backend.Backend;
 import dev.engine_room.flywheel.api.backend.BackendManager;
 import dev.engine_room.flywheel.backend.BackendDebugFlags;
 import dev.engine_room.flywheel.backend.compile.LightSmoothness;
-import dev.engine_room.flywheel.backend.compile.PipelineCompiler;
 import dev.engine_room.flywheel.backend.engine.uniform.DebugMode;
-import dev.engine_room.flywheel.backend.engine.uniform.FrameUniforms;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -106,7 +104,7 @@ public final class FlwCommands {
 
 							if (oldValue != newValue) {
 								lightSmoothnessValue.set(newValue);
-								PipelineCompiler.deleteAll();
+								// Quasar MC: no Flywheel shaders to recompile (backend removed)
 							}
 							return Command.SINGLE_SUCCESS;
 						})));
@@ -158,19 +156,17 @@ public final class FlwCommands {
 				.then(Commands.argument("mode", DebugModeArgument.INSTANCE)
 						.executes(context -> {
 							DebugMode mode = context.getArgument("mode", DebugMode.class);
-							FrameUniforms.debugMode(mode);
+							// Quasar MC: backend removed, debug shader modes do nothing
 							return Command.SINGLE_SUCCESS;
 						})));
 
 		debug.then(Commands.literal("frustum")
 				.then(Commands.literal("capture")
 						.executes(context -> {
-							FrameUniforms.captureFrustum();
 							return Command.SINGLE_SUCCESS;
 						}))
 				.then(Commands.literal("unpause")
 						.executes(context -> {
-							FrameUniforms.unpauseFrustum();
 							return Command.SINGLE_SUCCESS;
 						})));
 

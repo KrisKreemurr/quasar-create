@@ -6,9 +6,6 @@ import org.jetbrains.annotations.UnknownNullability;
 import dev.engine_room.flywheel.api.Flywheel;
 import dev.engine_room.flywheel.api.event.EndClientResourceReloadEvent;
 import dev.engine_room.flywheel.api.event.ReloadLevelRendererEvent;
-import dev.engine_room.flywheel.backend.compile.FlwProgramsReloader;
-import dev.engine_room.flywheel.backend.engine.uniform.FrameUniforms;
-import dev.engine_room.flywheel.backend.engine.uniform.Uniforms;
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import dev.engine_room.flywheel.impl.event.RenderContextImpl;
 import dev.engine_room.flywheel.impl.event.LevelRenderMatrices;
@@ -65,7 +62,6 @@ public final class FlywheelNeoForge {
 		gameEventBus.addListener((LevelTickEvent.Post e) -> {
 			// Make sure we don't tick on the server somehow.
 			if (e.getLevel().isClientSide()) {
-				FrameUniforms.onClientTick();
 				VisualizationEventHandler.onClientTick(Minecraft.getInstance(), e.getLevel());
 			}
 		});
@@ -94,11 +90,7 @@ public final class FlywheelNeoForge {
 	}
 
 	private static void registerBackendEventListeners(IEventBus gameEventBus, IEventBus modEventBus) {
-		gameEventBus.addListener((ReloadLevelRendererEvent e) -> Uniforms.onReloadLevelRenderer());
-
-		modEventBus.addListener((AddClientReloadListenersEvent e) -> {
-			e.addListener(Identifier.fromNamespaceAndPath(Flywheel.ID, "programs"), FlwProgramsReloader.INSTANCE);
-		});
+		// Quasar MC: Flywheel's OpenGL backend (uniforms, shader programs) is removed in this Vulkan-only pack.
 	}
 
 	private static void afterOpaqueFeatures(RenderLevelStageEvent.AfterOpaqueFeatures event) {

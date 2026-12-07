@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import dev.engine_room.flywheel.api.Flywheel;
-import dev.engine_room.flywheel.backend.FlwBackend;
 import dev.engine_room.flywheel.impl.registry.IdRegistryImpl;
 
 public final class FlwImpl {
@@ -19,7 +18,7 @@ public final class FlwImpl {
 		BackendManagerImpl.init();
 
 		// backend
-		FlwBackend.init(FlwConfig.INSTANCE.backendConfig());
+		// Quasar MC: no Flywheel backend (OpenGL) in this pack; 'off' is the only mode
 	}
 
 	public static void freezeRegistries() {
