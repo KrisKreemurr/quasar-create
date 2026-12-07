@@ -44,7 +44,7 @@ public class ServerboundConfigPacket<T> implements SelfHandlingPayload {
 			if (!Commands.LEVEL_GAMEMASTERS.check(player.permissions()))
 				return;
 
-			ModConfigSpec spec = ConfigHelper.findModConfigSpecFor(ModConfig.Type.SERVER, modID);
+			ModConfigSpec spec = ConfigHelper.findModConfigSpecFor(net.createmod.catnip.config.QuasarConfigTypes.SERVER, modID);
 			ModConfigSpec.ValueSpec valueSpec = spec.getSpec().getRaw(path);
 			ModConfigSpec.ConfigValue<T> configValue = spec.getValues().get(path);
 

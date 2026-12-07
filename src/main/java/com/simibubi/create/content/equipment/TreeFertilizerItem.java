@@ -50,7 +50,7 @@ public class TreeFertilizerItem extends Item {
 			}
 
 			bonemealableBlock.performBonemeal(world, world.getRandom(), BlockPos.ZERO.above(10),
-					withStage(state, 1));
+					withStage(state, 1), net.minecraft.world.level.block.BonemealSource.INTERACTION);
 
 			for (BlockPos pos : world.blocksAdded.keySet()) {
 				BlockPos actualPos = pos.offset(saplingPos).below(10);

@@ -28,9 +28,7 @@ public record LimbSwingUpdatePacket(int entityId, Vec3 position, float limbSwing
 		CompoundTag data = entity.getPersistentData();
 		data.putInt("LastOverrideLimbSwingUpdate", 0);
 		data.putFloat("OverrideLimbSwing", limbSwing);
-		if (entity.getInterpolation() != null)
-			entity.getInterpolation()
-				.setInterpolationLength(2);
+		// 26.3: interpolation length is no longer settable per call
 		entity.moveOrInterpolateTo(position, entity.getYRot(), entity.getXRot());
 	}
 

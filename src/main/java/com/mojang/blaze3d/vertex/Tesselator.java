@@ -1,5 +1,7 @@
 package com.mojang.blaze3d.vertex;
 
+import com.mojang.renderpearl.api.vertex.VertexFormat;
+
 public class Tesselator {
 	private static final Tesselator INSTANCE = new Tesselator();
 

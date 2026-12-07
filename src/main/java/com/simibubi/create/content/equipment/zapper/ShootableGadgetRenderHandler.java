@@ -8,7 +8,6 @@ import com.simibubi.create.content.equipment.potatoCannon.PotatoCannonPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -143,14 +142,14 @@ public abstract class ShootableGadgetRenderHandler {
 		// immediate-mode hand mesh. Scale only the mesh, preserving the grip position.
 		poseStack.scale(.625f, .625f, .625f);
 
-		AvatarRenderer<AbstractClientPlayer> renderer = mc.getEntityRenderDispatcher().getPlayerRenderer(player);
+		@SuppressWarnings("unchecked") AvatarRenderer<AbstractClientPlayer> renderer = (AvatarRenderer<AbstractClientPlayer>) mc.getEntityRenderDispatcher().getRenderer(player);
 		var skin = player.getSkin().body().texturePath();
 		if (rightHand)
 			renderer.renderRightHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
-				player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE), player);
+				player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE));
 		else
 			renderer.renderLeftHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
-				player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE), player);
+				player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE));
 		poseStack.popPose();
 
 		// Render the gadget in the same pass and cancel the native item pass. Letting
@@ -161,13 +160,13 @@ public abstract class ShootableGadgetRenderHandler {
 		poseStack.rotate(Axis.YP.rotationDegrees(flip * yRotation * 70));
 		poseStack.rotate(Axis.ZP.rotationDegrees(flip * zRotation * -20));
 		transformTool(poseStack, flip, equipProgress, recoil, event.getPartialTick());
-		ItemInHandRenderer itemRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
 		ItemDisplayContext context = rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
 			: ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 		renderingTool = true;
 		try {
-			itemRenderer.renderItem(player, event.getItemStack(), context, poseStack, event.getSubmitNodeCollector(),
-				event.getPackedLight());
+			net.minecraft.client.renderer.item.ItemStackRenderState quasarItemState = new net.minecraft.client.renderer.item.ItemStackRenderState();
+			Minecraft.getInstance().getItemModelResolver().updateForLiving(quasarItemState, event.getItemStack(), context, player);
+			quasarItemState.submit(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
 		} finally {
 			renderingTool = false;
 		}

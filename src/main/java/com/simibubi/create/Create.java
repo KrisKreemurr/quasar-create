@@ -10,7 +10,6 @@ import com.mojang.logging.LogUtils;
 import com.simibubi.create.api.registrate.CreateRegistrateRegistrationCallback;
 import com.simibubi.create.compat.Mods;
 import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
-import com.simibubi.create.compat.curios.Curios;
 import com.simibubi.create.compat.inventorySorter.InventorySorterCompat;
 import com.simibubi.create.content.decoration.palettes.AllPaletteBlocks;
 import com.simibubi.create.content.equipment.armor.AllArmorMaterials;
@@ -36,8 +35,6 @@ import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.advancement.AllTriggers;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.networking.CreateExactVersionPayload;
-import com.simibubi.create.foundation.data.recipe.RecipeData26;
-import com.simibubi.create.infrastructure.data.CreateDataGen26;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
@@ -215,9 +212,7 @@ public class Create {
 
 	public static void onCtor(IEventBus modEventBus, ModContainer modContainer) {
 		CreateExactVersionPayload.register(modEventBus, CreateBuildInfo.VERSION);
-		modEventBus.addListener(EventPriority.HIGHEST, CreateDataGen26::prepareRegistrateData);
-		modEventBus.addListener(RecipeData26::gatherData);
-		modEventBus.addListener(CreateDataGen26::gatherData);
+		// Quasar MC: datagen is not ported to 26.3 (generated data is shipped as-is)
 		LOGGER.info("{} {} initializing! Commit hash: {}", NAME, CreateBuildInfo.VERSION, CreateBuildInfo.GIT_COMMIT);
 		ModLoadingContext modLoadingContext = ModLoadingContext.get();
 
@@ -282,7 +277,7 @@ public class Create {
 		modEventBus.addListener(AllSoundEvents::register);
 
 		// FIXME: this is not thread-safe
-		Mods.CURIOS.executeIfInstalled(() -> () -> Curios.init(modEventBus));
+		// Quasar MC: Curios compat left out (Curios targets the removed NeoForge item handler API)
 		Mods.INVENTORYSORTER.executeIfInstalled(() -> () -> InventorySorterCompat.init(modEventBus));
 	}
 

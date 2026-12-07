@@ -7,7 +7,6 @@ import com.simibubi.create.AllItems;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -90,12 +89,13 @@ public class ExtendoGripRenderHandler {
 
 		poseStack.pushPose();
 		poseStack.translate(flip * -.1f, 0, -.3f);
-		ItemInHandRenderer itemRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
 		ItemDisplayContext context = rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
 			: ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 		ItemStack gripStack = extendoInOffhand ? offhandStack : renderedStack;
-		itemRenderer.renderItem(player, gripStack, context, poseStack, event.getSubmitNodeCollector(),
-			event.getPackedLight());
+		// 26.3: ItemInHandRenderer is gone; resolve and submit the item model directly
+		net.minecraft.client.renderer.item.ItemStackRenderState quasarItemState = new net.minecraft.client.renderer.item.ItemStackRenderState();
+		Minecraft.getInstance().getItemModelResolver().updateForLiving(quasarItemState, gripStack, context, player);
+		quasarItemState.submit(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);
 
 		poseStack.popPose();
 		poseStack.popPose();

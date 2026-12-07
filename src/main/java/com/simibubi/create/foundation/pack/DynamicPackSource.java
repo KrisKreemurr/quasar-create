@@ -25,13 +25,13 @@ public record DynamicPackSource(String packId, PackType packType, Pack.Position 
 		PackSelectionConfig selectionConfig = new PackSelectionConfig(true, packPosition, true);
 		ResourcesSupplier resourcesSupplier = new ResourcesSupplier() {
 			@Override
-			public @NotNull PackResources openPrimary(@NotNull PackLocationInfo packLocationInfo) {
+			public @NotNull net.minecraft.server.packs.PackMetadataResources openMetadata(@NotNull PackLocationInfo packLocationInfo) {
 				return packResources;
 			}
 
 			@Override
-			public @NotNull PackResources openFull(@NotNull PackLocationInfo packLocationInfo, @NotNull Metadata metadata) {
-				return packResources;
+			public java.util.stream.@NotNull Stream<PackResources> openResources(@NotNull PackLocationInfo packLocationInfo, @NotNull Metadata metadata) {
+				return java.util.stream.Stream.of(packResources);
 			}
 		};
 		onLoad.accept(Pack.readMetaAndCreate(locationInfo, resourcesSupplier, packType, selectionConfig));

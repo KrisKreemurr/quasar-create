@@ -100,13 +100,13 @@ public class BaseConfigScreen extends ConfigScreen {
 		}
 
 		try {
-			commonSpec = net.createmod.catnip.api.config.ConfigHelper.findModConfigSpecFor(ModConfig.Type.COMMON, modID);
+			commonSpec = net.createmod.catnip.api.config.ConfigHelper.findModConfigSpecFor(net.createmod.catnip.config.QuasarConfigTypes.COMMON, modID);
 		} catch (ClassCastException | NullPointerException e) {
 			ConfigHelper.LOGGER.debug("Unable to find CommonConfigSpec for mod: {}", modID);
 		}
 
 		try {
-			serverSpec = net.createmod.catnip.api.config.ConfigHelper.findModConfigSpecFor(ModConfig.Type.SERVER, modID);
+			serverSpec = net.createmod.catnip.api.config.ConfigHelper.findModConfigSpecFor(net.createmod.catnip.config.QuasarConfigTypes.SERVER, modID);
 		} catch (ClassCastException | NullPointerException e) {
 			ConfigHelper.LOGGER.debug("Unable to find ServerConfigSpec for mod: {}", modID);
 		}
@@ -155,7 +155,7 @@ public class BaseConfigScreen extends ConfigScreen {
 		addRenderableWidget(commonConfigWidget = new BoxWidget(width / 2 - 100, height / 2 - 15, 200, 16).showingElement(commonText));
 
 		if (commonSpec != null) {
-			commonConfigWidget.withCallback(() -> linkTo(new SubMenuConfigScreen(this, ModConfig.Type.COMMON, commonSpec)));
+			commonConfigWidget.withCallback(() -> linkTo(new SubMenuConfigScreen(this, net.createmod.catnip.config.QuasarConfigTypes.COMMON, commonSpec)));
 			commonText.withElementRenderer(BoxWidget.gradientFactory.apply(commonConfigWidget));
 		} else {
 			commonConfigWidget.active = false;
@@ -179,7 +179,7 @@ public class BaseConfigScreen extends ConfigScreen {
 					Component.translatable("catnip.ui.server_config_unavailable_tooltip"),
 					Palette.ALL_GRAY));
 		} else {
-			serverConfigWidget.withCallback(() -> linkTo(new SubMenuConfigScreen(this, ModConfig.Type.SERVER, serverSpec)));
+			serverConfigWidget.withCallback(() -> linkTo(new SubMenuConfigScreen(this, net.createmod.catnip.config.QuasarConfigTypes.SERVER, serverSpec)));
 			serverText.withElementRenderer(BoxWidget.gradientFactory.apply(serverConfigWidget));
 		}
 

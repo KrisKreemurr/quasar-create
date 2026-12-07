@@ -175,7 +175,7 @@ public class ComponentItemHandler implements IItemHandlerModifiable {
      */
     protected ItemStack getStackFromContents(ItemContainerContents contents, int slot) {
         this.validateSlotIndex(slot);
-        return contents.getSlots() <= slot ? ItemStack.EMPTY : contents.getStackInSlot(slot);
+        return contents.size() <= slot ? ItemStack.EMPTY : contents.getTemplateInSlot(slot).map(net.minecraft.world.item.ItemStackTemplate::create).orElse(ItemStack.EMPTY);
     }
 
     /**
@@ -190,7 +190,7 @@ public class ComponentItemHandler implements IItemHandlerModifiable {
     protected void updateContents(ItemContainerContents contents, ItemStack stack, int slot) {
         this.validateSlotIndex(slot);
         // Use the max of the contents slots and the capability slots to avoid truncating
-        NonNullList<ItemStack> list = NonNullList.withSize(Math.max(contents.getSlots(), this.getSlots()), ItemStack.EMPTY);
+        NonNullList<ItemStack> list = NonNullList.withSize(Math.max(contents.size(), this.getSlots()), ItemStack.EMPTY);
         contents.copyInto(list);
         ItemStack oldStack = list.get(slot);
         list.set(slot, stack);

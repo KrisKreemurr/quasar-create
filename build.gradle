@@ -220,6 +220,47 @@ sourceSets.main {
         // ore generation (zinc, striated layers) is built on. Worldgen is left out for now; the pack
         // will place zinc through its own worldgen. See QUASAR-CHANGES.md.
         exclude("com/simibubi/create/infrastructure/worldgen/**")
+        exclude("com/simibubi/create/compat/curios/**")
+        // Quasar MC: Create's data generators (recipes, registry entries) target 26.2's datagen API,
+        // which 26.3 rewrote. They only run at build time, never in game; the generated JSON stays.
+        exclude("com/simibubi/create/infrastructure/data/**")
+        exclude("com/simibubi/create/api/data/recipe/BaseRecipeProvider.java")
+        exclude("com/simibubi/create/api/data/recipe/CompactingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/CrushingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/CuttingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/DeployingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/EmptyingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/FillingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/HauntingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/ItemApplicationRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/MechanicalCraftingRecipeBuilder.java")
+        exclude("com/simibubi/create/api/data/recipe/MechanicalCraftingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/MillingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/MixingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/PolishingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/PressingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/ProcessingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/SequencedAssemblyRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/StandardProcessingRecipeGen.java")
+        exclude("com/simibubi/create/api/data/recipe/WashingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateCompactingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateCrushingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateCuttingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateDeployingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateEmptyingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateFillingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateHauntingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateItemApplicationRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateMechanicalCraftingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateMillingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateMixingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreatePolishingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreatePressingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateRecipeProvider.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateSequencedAssemblyRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateStandardRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/CreateWashingRecipeGen.java")
+        exclude("com/simibubi/create/foundation/data/recipe/RecipeData26.java")
 		// The 26.2 server-data bridge restores registry entries, registry tags and
 		// data maps. Client/wiki/lang providers remain isolated for later ports.
         exclude("com/simibubi/create/infrastructure/command/CameraAngleCommand.java")
@@ -1326,7 +1367,7 @@ tasks.named("compileJava").configure {
 			it.name.startsWith("Registrate-") && it.name.endsWith(".jar")
 		}.each { registrateJar ->
 			patchRegistrateRegistryEntry(registrateJar)
-			remapResourceLocationClassReferences(registrateJar, false)
+			remapResourceLocationClassReferences(registrateJar, true)
 		}
 	}
 }

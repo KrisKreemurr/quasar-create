@@ -48,7 +48,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -439,7 +438,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
 	private ItemStack getAxeStrippingResult(ItemStack input) {
 		if (!(input.getItem() instanceof BlockItem blockItem))
 			return ItemStack.EMPTY;
-		BlockState strippedState = AxeItem.getAxeStrippingState(blockItem.getBlock()
+		BlockState strippedState = com.simibubi.create.foundation.utility.QuasarStripping.getStrippedState(blockItem.getBlock()
 			.defaultBlockState());
 		if (strippedState == null)
 			return ItemStack.EMPTY;

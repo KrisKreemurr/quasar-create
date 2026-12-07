@@ -337,12 +337,13 @@ public final class ExternalCreateAssets {
                   );
                   final FileResourcesSupplier delegate = new FileResourcesSupplier(jar);
                   ResourcesSupplier supplier = new ResourcesSupplier() {
-                     public PackResources openPrimary(PackLocationInfo info) {
-                        return new ExternalCreateAssets.AdaptedResources(delegate.openPrimary(info));
+                     // 26.3: suppliers open metadata and a stream of resource packs
+                     public net.minecraft.server.packs.PackMetadataResources openMetadata(PackLocationInfo info) {
+                        return delegate.openMetadata(info);
                      }
 
-                     public PackResources openFull(PackLocationInfo info, Metadata metadata) {
-                        return new ExternalCreateAssets.AdaptedResources(delegate.openFull(info, metadata));
+                     public java.util.stream.Stream<PackResources> openResources(PackLocationInfo info, Metadata metadata) {
+                        return delegate.openResources(info, metadata).map(ExternalCreateAssets.AdaptedResources::new);
                      }
                   };
                   Pack pack = Pack.readMetaAndCreate(location, supplier, PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Position.BOTTOM, false));

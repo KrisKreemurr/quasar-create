@@ -567,7 +567,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 		if (!(blockEntity instanceof SignBlockEntity sign))
 			return null;
 		for (boolean front : Iterate.trueAndFalse) {
-			SignText text = sign.getText(front);
+			SignText text = sign.getText(front ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK);
 			String address = "";
 			for (Component component : text.getMessages(false)) {
 				String string = component.getString();

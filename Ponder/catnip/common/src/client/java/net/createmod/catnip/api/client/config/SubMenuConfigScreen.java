@@ -140,7 +140,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 			configValue.set(change.value);
 			configValue.save();
 
-			if (type == ModConfig.Type.SERVER) {
+			if (type == net.createmod.catnip.config.QuasarConfigTypes.SERVER) {
 				assert ConfigScreen.modID != null;
 				NetworkHelper.INSTANCE.sendToServer(new ServerboundConfigPacket<>(ConfigScreen.modID, path, change.value));
 			}
@@ -317,7 +317,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 		list.search(highlights.stream().findFirst().orElse(""));
 
 		//extras for server configs
-		if (type != ModConfig.Type.SERVER)
+		if (type != net.createmod.catnip.config.QuasarConfigTypes.SERVER)
 			return;
 		if (minecraft.hasSingleplayerServer())
 			return;

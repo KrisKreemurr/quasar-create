@@ -6,7 +6,6 @@
   "plugin": "com.simibubi.create.foundation.mixin.CreateMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ArmorTrimMixin",
     "BeehiveBlockMixin",
     "BlockItemMixin",
     "BlockMixin",
@@ -36,7 +35,6 @@
     "accessor.MinecartFurnaceAccessor",
     "accessor.MobEffectInstanceAccessor",
     "accessor.NbtAccounterAccessor",
-    "accessor.PotionBrewingAccessor",
     "accessor.ProjectileDispenseBehaviorAccessor",
     "accessor.ServerLevelAccessor",
     "accessor.ShapedRecipeAccessor",

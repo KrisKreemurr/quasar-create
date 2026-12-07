@@ -189,9 +189,9 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		ScreenOpener.open(new ConfirmLinkScreen((p_213069_2_) -> {
 			if (p_213069_2_)
 				Util.getPlatform()
-					.openUri(url);
+					.openUri(java.net.URI.create(url));
 			this.minecraft.setScreenAndShow(this);
-		}, url, true));
+		}, java.net.URI.create(url), true));
 	}
 
 	@Override

@@ -113,13 +113,15 @@ public class CreateAdvancement {
 		if (createBuilder.func != null)
 			createBuilder.icon(createBuilder.func.apply(registries));
 
+		// Quasar MC: 26.3 advancements have no background in display() and are saved through a
+		// registry BootstrapContext; build the holder directly (datagen isn't ported anyway).
 		mcBuilder.display(createBuilder.icon.getItem(), Component.translatable(titleKey()),
 			Component.translatable(descriptionKey()).withStyle(s -> s.withColor(0xDBA213)),
-			id.equals("root") ? BACKGROUND : null, createBuilder.type.advancementType, createBuilder.type.toast,
+			createBuilder.type.advancementType, createBuilder.type.toast,
 			createBuilder.type.announce, createBuilder.type.hide);
 
-		datagenResult = mcBuilder.save(t, Create.asResource(id)
-			.toString());
+		datagenResult = mcBuilder.build(Create.asResource(id));
+		t.accept(datagenResult);
 	}
 
 	void provideLang(BiConsumer<String, String> consumer) {
@@ -203,7 +205,7 @@ public class CreateAdvancement {
 		}
 
 		Builder whenBlockPlaced(Block block) {
-			return externalTrigger(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block));
+			return externalTrigger(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(net.minecraft.core.registries.BuiltInRegistries.BLOCK, block));
 		}
 
 		Builder whenIconCollected() {

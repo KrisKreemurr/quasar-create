@@ -1131,8 +1131,7 @@ public class Train {
 
 			for (int slot = 0; slot < fuelItems.getSlots(); slot++) {
 				ItemStack stack = fuelItems.extractItem(slot, 1, true);
-				int burnTime = level.fuelValues()
-					.burnDuration(stack);
+				int burnTime = com.simibubi.create.foundation.utility.QuasarFuel.burnDuration(level, stack);
 				if (burnTime <= 0)
 					continue;
 

@@ -163,12 +163,12 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 		BlockPos pos = context.getClickedPos();
 		BlockState state = level.getBlockState(pos);
 
-		BlockState newState = state.getToolModifiedState(context, ItemAbilities.AXE_SCRAPE, false);
+		BlockState newState = com.simibubi.create.foundation.utility.QuasarStripping.getScrapedState(state);
 		if (newState != null) {
 			AllSoundEvents.SANDING_LONG.play(level, player, pos, 1, 1 + (level.getRandom().nextFloat() * 0.5f - 1f) / 5f);
 			level.levelEvent(player, LevelEvent.PARTICLES_SCRAPE, pos, 0); // Spawn particles
 		} else {
-			newState = state.getToolModifiedState(context, ItemAbilities.AXE_WAX_OFF, false);
+			newState = com.simibubi.create.foundation.utility.QuasarStripping.getUnwaxedState(state);
 			if (newState != null) {
 				AllSoundEvents.SANDING_LONG.play(level, player, pos, 1,
 					1 + (level.getRandom().nextFloat() * 0.5f - 1f) / 5f);
@@ -187,7 +187,8 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 	}
 
 	public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
-		return itemAbility == ItemAbilities.AXE_SCRAPE || itemAbility == ItemAbilities.AXE_WAX_OFF;
+		// Quasar MC: 26.3 has no AXE_SCRAPE / AXE_WAX_OFF abilities (scraping is a block transformer now)
+		return false;
 	}
 
 	@Override

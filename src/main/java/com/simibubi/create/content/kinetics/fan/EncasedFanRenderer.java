@@ -143,8 +143,10 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 				return quad;
 
 			BakedQuad.MaterialInfo material = quad.materialInfo();
+			// 26.3: shade=false is expressed as an UP shade override (full brightness)
 			BakedQuad.MaterialInfo shadedMaterial = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-				material.itemRenderType(), material.tintIndex(), false, material.lightEmission(),
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(),
+				material.tintIndex(), net.minecraft.core.Direction.UP, material.lightEmission(),
 				material.ambientOcclusion());
 			BakedColors colors = BakedColors.of(shadeColor(quad.bakedColors().color(0)),
 				shadeColor(quad.bakedColors().color(1)), shadeColor(quad.bakedColors().color(2)),

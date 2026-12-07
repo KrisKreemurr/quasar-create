@@ -45,7 +45,7 @@ public class BeltMovementHandler {
 
 		public void refresh(BlockPos collision, BlockState belt) {
 			ticksSinceLastCollision = 0;
-			lastCollidedPos = BlockPos.containing(collision).immutable();
+			lastCollidedPos = collision.immutable();
 			lastCollidedState = belt;
 		}
 

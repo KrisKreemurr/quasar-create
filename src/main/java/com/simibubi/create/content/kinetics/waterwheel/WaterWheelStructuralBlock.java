@@ -212,7 +212,7 @@ public class WaterWheelStructuralBlock extends DirectionalBlock implements IWren
 		}
 
 		@Override
-		public boolean addHitEffects(BlockState state, Level level, HitResult target, ParticleEngine manager) {
+		public boolean addHitEffects(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction face, ParticleEngine manager) {
 			return true;
 		}
 
