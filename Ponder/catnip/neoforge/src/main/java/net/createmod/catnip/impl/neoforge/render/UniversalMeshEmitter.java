@@ -38,7 +38,7 @@ class UniversalMeshEmitter implements VertexConsumer {
 
 	@Override
 	public void putMutableQuad(Pose pose, MutableQuad quad, QuadInstance instance) {
-		var buffer = bufferSource.getBuffer(quad.materialInfo().layer(), (quad.materialInfo().shadeDirectionOverride() != net.minecraft.core.Direction.UP));
+		var buffer = bufferSource.getBuffer(quad.chunkLayer(), (quad.shadeOverride() != net.minecraft.core.Direction.UP));
 		buffer.putMutableQuad(pose, quad, instance);
 	}
 
