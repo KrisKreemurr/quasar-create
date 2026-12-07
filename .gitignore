@@ -51,6 +51,7 @@ local.properties
 .codex/
 .tmp-mcsrc/
 META-INF/
+!src/main/templates/META-INF/
 net/
 patches/
 build-public.stdout.log
