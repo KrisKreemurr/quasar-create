@@ -1,4 +1,5 @@
-file:data/minecraft/damage_type/cactus.json
-file:data/minecraft/loot_table/blocks/oak_leaves.json
-file:data/minecraft/loot_table/blocks/copper_ore.json
-file:data/minecraft/loot_table/blocks/chest.json
+file:data/minecraft/loot_table/blocks/sea_pickle.json
+file:data/minecraft/loot_table/blocks/furnace.json
+grepdata:copy_name
+grepdata:bonus_rolls
+grepdata:"enchantments"
