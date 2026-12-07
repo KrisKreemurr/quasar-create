@@ -48,4 +48,5 @@ Fork of [AlexSensey/create-adapted](https://github.com/AlexSensey/create-adapted
   `functions` -> `modifier`, `block_state_property` -> `match_block`). Fixed the `potato_recovery`
   enchantment (its bad `requirements` stopped every world from loading) and converted all 640 generated
   loot tables with `tools/convert_loot_26_3.py`. Silk-touch checks now use `minecraft:tool/can_silk_touch`.
+- Data: recipe-unlock advancements use `"recipes"` (26.3) instead of `"recipe"` (1048 files).
 - CI: `tools/atcheck.sh` checks every mixin injection point against the real 26.3 bytecode.
