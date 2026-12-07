@@ -1,0 +1,62 @@
+name: Build
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Build with Gradle
+        id: gradle
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --continue --stacktrace -Porg.gradle.jvmargs=-Xmx6G 2>&1 | tee build.log
+
+      # Port helper: every compile error on one line each, so a port pass can be
+      # planned from one file instead of scrolling the whole log.
+      - name: Summarise compile errors
+        if: always()
+        run: |
+          grep -E "\.java:[0-9]+: error:" build.log | sort -u > errors.txt || true
+          echo "Compile errors: $(wc -l < errors.txt)"
+          echo "### Compile errors: $(wc -l < errors.txt)" >> "$GITHUB_STEP_SUMMARY"
+          sed -E 's/^.*\/(src|Ponder|Flywheel)\//\1\//; s/:[0-9]+: error:/: error:/' errors.txt \
+            | awk -F': error: ' '{print $2}' | sort | uniq -c | sort -rn | head -40 >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build.log
+            errors.txt
+
+      - name: Upload mod jar
+        if: steps.gradle.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quasar-create
+          path: build/libs/*.jar
+
+      - name: Fail if the build failed
+        if: steps.gradle.outcome != 'success'
+        run: exit 1

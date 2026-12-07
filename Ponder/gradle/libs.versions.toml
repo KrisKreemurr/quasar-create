@@ -1,9 +1,9 @@
 [versions]
-minecraft = "26.2"
+minecraft = "26.3"
 flywheel = "1.0.6"
 
 # https://neoforged.net/
-neoforge = "26.2.0.6-beta"
+neoforge = "26.3.0.115"
 mdg = "2.0.+"
 
 # https://fabricmc.net/develop/

@@ -302,8 +302,8 @@ tasks.named("processFlywheelProbeResources", ProcessResources).configure {
                 flywheel_name: "Flywheel",
                 flywheel_version: flywheel_version,
                 flywheel_description: "An overhauled entity and block entity rendering API.",
-                minecraft_maven_version_range: "[26.2,26.3)",
-                neoforge_version_range: "[26.2.0.0,)"
+                minecraft_maven_version_range: "[26.3,26.4)",
+                neoforge_version_range: "[26.3.0.0,)"
         )
     }
 }
