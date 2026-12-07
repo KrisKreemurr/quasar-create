@@ -188,8 +188,7 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		returnOnClose = false;
 		ScreenOpener.open(new ConfirmLinkScreen((p_213069_2_) -> {
 			if (p_213069_2_)
-				Util.getPlatform()
-					.openUri(java.net.URI.create(url));
+				com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create(url)); // 26.3: moved from Util.OS
 			this.minecraft.setScreenAndShow(this);
 		}, java.net.URI.create(url), true));
 	}
