@@ -91,12 +91,8 @@ public final class ModelUtil {
 			return Materials.TRANSLUCENT_ENTITY;
 		}
 
-		if (renderType == RenderTypes.glint() || renderType == RenderTypes.glintTranslucent()) {
-			return Materials.GLINT;
-		}
-		if (renderType == RenderTypes.entityGlint()) {
-			return Materials.GLINT_ENTITY;
-		}
+		// 26.3: glint render types are now created per texture (RenderTypes.itemCutoutGlint(id) etc.),
+		// so they can't be matched by identity any more; glint parts fall through to "no material".
 		return null;
 	}
 
