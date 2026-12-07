@@ -2,12 +2,12 @@ package net.createmod.catnip.api.client.render;
 
 import java.util.function.Consumer;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 
 import net.createmod.catnip.api.Catnip;
 import net.createmod.catnip.api.client.platform.ModClientHooksHelper;
@@ -62,35 +62,13 @@ public class CatnipRenderPipelines {
 	}
 
 	private static RenderPipeline registerWithoutDepthWrite(String name, RenderPipeline base) {
-		Builder builder = RenderPipeline.builder()
-			.withLocation(Catnip.id("pipeline/" + name))
-			.withVertexShader(base.getVertexShader())
-			.withFragmentShader(base.getFragmentShader())
-			.withPolygonMode(base.getPolygonMode())
-			.withCull(base.isCull())
-			.withPrimitiveTopology(base.getPrimitiveTopology());
-
-		base.getShaderDefines().flags().forEach(builder::withShaderDefine);
-		base.getShaderDefines().values().forEach((key, value) ->
-			builder.withShaderDefine(key, Float.parseFloat(value)));
-		base.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
-
-		var colorTargets = base.getColorTargetStates();
-		for (int i = 0; i < colorTargets.length; i++) {
-			if (colorTargets[i] == null)
-				builder.withUnusedColorTargetState(i);
-			else
-				builder.withColorTargetState(i, colorTargets[i]);
-		}
-
-		var vertexFormats = base.getVertexFormatBindings();
-		for (int i = 0; i < vertexFormats.length; i++)
-			if (vertexFormats[i] != null)
-				builder.withVertexBinding(i, vertexFormats[i]);
-
+		// 26.3: RenderPipeline#toBuilder copies shaders, defines, bind groups, targets and formats.
 		DepthStencilState depth = base.getDepthStencilState();
-		builder.withDepthStencilState(new DepthStencilState(depth.depthTest(), false,
-			depth.depthBiasScaleFactor(), depth.depthBiasConstant()));
+		Builder builder = base.toBuilder()
+			.withLocation(Catnip.id("pipeline/" + name));
+		if (depth != null)
+			builder.withDepthStencilState(new DepthStencilState(depth.depthTest(), false,
+				depth.depthBiasScaleFactor(), depth.depthBiasConstant(), depth.stencilTest()));
 
 		RenderPipeline pipeline = builder.build();
 		RenderPipelineRegistry.INSTANCE.register(pipeline);

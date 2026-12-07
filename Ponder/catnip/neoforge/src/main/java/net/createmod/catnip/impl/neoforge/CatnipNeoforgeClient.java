@@ -111,8 +111,16 @@ public final class CatnipNeoforgeClient {
 				GHOST_BUFFER.getVertexBuilder(draw), Minecraft.getInstance().gameRenderer.mainCamera().position());
 			GHOST_BUFFER.upload();
 			var executeInfo = GHOST_BUFFER.getExecuteInfo(draw);
-			if (executeInfo != null)
-				type.prepare().drawFromBuffer(executeInfo);
+			if (executeInfo != null) {
+				// 26.3: draws need an explicit render pass (into the main target, with depth)
+				var target = net.minecraft.client.Minecraft.getInstance().getMainRenderTarget();
+				var encoder = com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder();
+				try (var pass = encoder.createRenderPass(() -> "Catnip ghost blocks", target.getColorTextureView(), java.util.Optional.empty(),
+						target.getDepthTextureView(), java.util.OptionalDouble.empty())) {
+					type.prepare().drawFromBuffer(executeInfo, pass);
+				}
+				encoder.submit();
+			}
 			GHOST_BUFFER.endFrame();
 		}
 
