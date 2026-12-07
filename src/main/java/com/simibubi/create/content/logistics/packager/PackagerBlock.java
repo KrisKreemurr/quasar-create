@@ -128,7 +128,7 @@ public class PackagerBlock extends WrenchableDirectionalBlock implements IBE<Pac
 				return ItemInteractionResult.SUCCESS;
 			if (!level.isClientSide()) {
 				player.getInventory()
-					.placeItemBackInInventory(be.heldBox.copy());
+					.placeItemBackInInventory(be.heldBox.copy(), net.minecraft.util.Prediction.SERVER_ONLY);
 				AllSoundEvents.playItemPickup(player);
 				be.heldBox = ItemStack.EMPTY;
 				be.notifyUpdate();

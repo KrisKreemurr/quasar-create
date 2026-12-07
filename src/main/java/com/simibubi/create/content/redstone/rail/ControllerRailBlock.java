@@ -46,8 +46,6 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 	public static final BooleanProperty BACKWARDS = BooleanProperty.create("backwards");
 	public static final IntegerProperty POWER = BlockStateProperties.POWER;
 
-	public static final MapCodec<ControllerRailBlock> CODEC = simpleCodec(ControllerRailBlock::new);
-
 	public ControllerRailBlock(Properties properties) {
 		super(true, properties);
 		this.registerDefaultState(this.stateDefinition.any()
@@ -309,8 +307,4 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 		return state.getValue(SHAPE) == RailShape.ASCENDING_SOUTH || state.getValue(SHAPE) == RailShape.ASCENDING_EAST;
 	}
 
-	@Override
-	protected MapCodec<? extends BaseRailBlock> codec() {
-		return CODEC;
-	}
 }

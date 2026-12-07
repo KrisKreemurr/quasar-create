@@ -63,7 +63,7 @@ public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEn
 				if (!stackInSlot.isEmpty())
 					emptyOutput = false;
 				player.getInventory()
-					.placeItemBackInInventory(stackInSlot);
+					.placeItemBackInInventory(stackInSlot, net.minecraft.util.Prediction.SERVER_ONLY);
 				inv.setStackInSlot(slot, ItemStack.EMPTY);
 			}
 
@@ -71,7 +71,7 @@ public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEn
 				inv = millstone.inputInv;
 				for (int slot = 0; slot < inv.getSlots(); slot++) {
 					player.getInventory()
-						.placeItemBackInInventory(inv.getStackInSlot(slot));
+						.placeItemBackInInventory(inv.getStackInSlot(slot), net.minecraft.util.Prediction.SERVER_ONLY);
 					inv.setStackInSlot(slot, ItemStack.EMPTY);
 				}
 			}

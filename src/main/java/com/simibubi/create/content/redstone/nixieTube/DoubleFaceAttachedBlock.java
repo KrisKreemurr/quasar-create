@@ -17,8 +17,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class DoubleFaceAttachedBlock extends HorizontalDirectionalBlock {
 
-	public static final MapCodec<DoubleFaceAttachedBlock> CODEC = simpleCodec(DoubleFaceAttachedBlock::new);
-
 	public enum DoubleAttachFace implements StringRepresentable {
 		FLOOR("floor"), WALL("wall"), WALL_REVERSED("wall_reversed"), CEILING("ceiling");
 
@@ -86,8 +84,4 @@ public class DoubleFaceAttachedBlock extends HorizontalDirectionalBlock {
 		}
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

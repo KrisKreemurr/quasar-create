@@ -70,7 +70,7 @@ public class ChainPackageInteractionPacket extends BlockEntityConfigurationPacke
 			if (player.getMainHandItem().isEmpty()) {
 				player.setItemInHand(InteractionHand.MAIN_HAND, best.item.copy());
 			} else {
-				player.getInventory().placeItemBackInInventory(best.item.copy());
+				player.getInventory().placeItemBackInInventory(best.item.copy(), net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 
 			list.remove(best);

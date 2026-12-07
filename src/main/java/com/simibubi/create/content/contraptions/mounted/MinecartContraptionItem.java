@@ -273,7 +273,7 @@ public class MinecartContraptionItem extends Item {
 			AllAdvancements.CART_PICKUP.awardTo(player);
 
 		player.getInventory()
-			.placeItemBackInInventory(generatedStack);
+			.placeItemBackInInventory(generatedStack, net.minecraft.util.Prediction.SERVER_ONLY);
 		oce.discard();
 		entity.discard();
 		event.setCancellationResult(InteractionResult.SUCCESS);

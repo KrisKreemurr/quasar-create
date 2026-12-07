@@ -311,7 +311,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 			else {
 				player.setItemInHand(hand, copyOfHeld);
 				player.getInventory()
-					.placeItemBackInInventory(emptyingResult.getSecond());
+					.placeItemBackInInventory(emptyingResult.getSecond(), net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
 
@@ -344,7 +344,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(out);
+					.placeItemBackInInventory(out, net.minecraft.util.Prediction.SERVER_ONLY);
 			be.notifyUpdate();
 			return true;
 		}

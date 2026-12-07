@@ -110,7 +110,7 @@ public class DeployerFakePlayer extends FakePlayer {
 		if (trueSource != null && trueSource instanceof DeployerFakePlayer fakePlayer) {
 			event.getDrops()
 				.forEach(stack -> fakePlayer.getInventory()
-					.placeItemBackInInventory(stack.getItem()));
+					.placeItemBackInInventory(stack.getItem(), net.minecraft.util.Prediction.SERVER_ONLY));
 			event.setCanceled(true);
 		}
 	}

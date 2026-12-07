@@ -36,8 +36,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class StockTickerBlock extends HorizontalDirectionalBlock implements IBE<StockTickerBlockEntity>, IWrenchable {
 
-	public static final MapCodec<StockTickerBlock> CODEC = simpleCodec(StockTickerBlock::new);
-
 	public StockTickerBlock(Properties pProperties) {
 		super(pProperties);
 	}
@@ -69,7 +67,7 @@ public class StockTickerBlock extends HorizontalDirectionalBlock implements IBE<
 					player.getInventory()
 						.placeItemBackInInventory(
 							stbe.receivedPayments.extractItem(i, stbe.receivedPayments.getStackInSlot(i)
-								.getCount(), false));
+								.getCount(), false), net.minecraft.util.Prediction.SERVER_ONLY);
 				AllSoundEvents.playItemPickup(player);
 				return ItemInteractionResult.SUCCESS;
 			}
@@ -120,8 +118,4 @@ public class StockTickerBlock extends HorizontalDirectionalBlock implements IBE<
 		return false;
 	}
 
-	@Override
-	protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

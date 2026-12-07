@@ -33,7 +33,7 @@ public class StockKeeperCategoryRefundPacket extends BlockEntityConfigurationPac
 	protected void applySettings(ServerPlayer player, StockTickerBlockEntity be) {
 		if (!filter.isEmpty() && filter.getItem() instanceof FilterItem)
 			player.getInventory()
-				.placeItemBackInInventory(filter);
+				.placeItemBackInInventory(filter, net.minecraft.util.Prediction.SERVER_ONLY);
 	}
 
 }

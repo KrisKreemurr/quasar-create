@@ -437,10 +437,10 @@ public class BlueprintEntity extends HangingEntity
 							level().playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,
 								.2f, 1f + level().getRandom().nextFloat());
 						player.getInventory()
-							.placeItemBackInInventory(result);
+							.placeItemBackInInventory(result, net.minecraft.util.Prediction.SERVER_ONLY);
 						for (ItemStack itemStack : nonnulllist)
 							player.getInventory()
-								.placeItemBackInInventory(itemStack);
+								.placeItemBackInInventory(itemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 						firstPass = false;
 					}
 				}

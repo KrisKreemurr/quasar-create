@@ -65,7 +65,7 @@ public class BracketBlockItem extends BlockItem {
 				if (player == null)
 					Block.popResource(world, pos, returnedStack);
 				else
-					player.getInventory().placeItemBackInInventory(returnedStack);
+					player.getInventory().placeItemBackInInventory(returnedStack, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
 		return InteractionResult.SUCCESS;

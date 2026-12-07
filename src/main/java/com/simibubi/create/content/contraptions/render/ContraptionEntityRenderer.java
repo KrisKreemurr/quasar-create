@@ -344,7 +344,6 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity>
 		return parts;
 	}
 
-
 	private static void renderBlockEntities(Level level, VirtualRenderWorld renderWorld, ClientContraption clientContraption,
 		ContraptionMatrices matrices, MultiBufferSource buffer) {
 		var shouldRenderBlockEntities = clientContraption.getAndAdjustShouldRenderBlockEntities();

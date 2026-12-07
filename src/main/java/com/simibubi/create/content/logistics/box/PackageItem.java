@@ -308,7 +308,7 @@ public class PackageItem extends Item {
 				}
 
 				playerIn.getInventory()
-					.placeItemBackInInventory(itemstack.copy());
+					.placeItemBackInInventory(itemstack.copy(), net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
 

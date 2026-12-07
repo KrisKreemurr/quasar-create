@@ -630,7 +630,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 			if (!renderUpright) {
 				boolean tiltForward = (slope == BeltSlope.DOWNWARD
 					^ beltFacing.getAxisDirection() == Direction.AxisDirection.POSITIVE) == (beltFacing.getAxis() == Axis.Z);
-				ms.mulPose((beltFacing.getAxis() == Axis.X ? com.mojang.math.Axis.ZP : com.mojang.math.Axis.XP)
+				ms.rotate((beltFacing.getAxis() == Axis.X ? com.mojang.math.Axis.ZP : com.mojang.math.Axis.XP)
 					.rotationDegrees(tiltForward ? -45 : 45));
 			}
 			ms.translate(0, 1 / 8f, 0);

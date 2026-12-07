@@ -69,7 +69,6 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
 public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 	implements ProperWaterloggedBlock, IBE<FactoryPanelBlockEntity>, IWrenchable, SpecialBlockItemRequirement {
-    public static final MapCodec<FactoryPanelBlock> CODEC = simpleCodec(FactoryPanelBlock::new);
 
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
@@ -190,7 +189,7 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(AllBlocks.FACTORY_GAUGE.asStack());
+					.placeItemBackInInventory(AllBlocks.FACTORY_GAUGE.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 
 			IWrenchable.playRemoveSound(world, pos);
 			if (be.activePanels() == 0)
@@ -402,8 +401,4 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 		return ItemRequirement.NONE;
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

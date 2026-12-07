@@ -102,7 +102,7 @@ public class ArmBlock extends KineticBlock implements IBE<ArmBlockEntity>, ICogW
 			success.setTrue();
 			if (level.isClientSide())
 				return;
-			player.getInventory().placeItemBackInInventory(be.heldItem);
+			player.getInventory().placeItemBackInInventory(be.heldItem, net.minecraft.util.Prediction.SERVER_ONLY);
 			be.heldItem = ItemStack.EMPTY;
 			be.phase = Phase.SEARCH_INPUTS;
 			be.setChanged();

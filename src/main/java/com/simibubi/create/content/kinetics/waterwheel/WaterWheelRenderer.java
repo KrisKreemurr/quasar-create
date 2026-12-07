@@ -61,7 +61,7 @@ public class WaterWheelRenderer<T extends WaterWheelBlockEntity> extends Kinetic
 	protected void transformRotatingModel(T be, PoseStack ms, float partialTicks) {
 		Axis axis = getRotationAxisOf(be);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
+		ms.rotate(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
 		if (!large)
 			orientToAxis(axis, ms);
 		ms.translate(-.5, -.5, -.5);

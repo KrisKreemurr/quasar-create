@@ -156,7 +156,7 @@ public class BlazeBurnerBlockItem extends BlockItem {
 			return;
 		}
 		player.getInventory()
-			.placeItemBackInInventory(filled);
+			.placeItemBackInInventory(filled, net.minecraft.util.Prediction.SERVER_ONLY);
 	}
 
 	private void spawnCaptureEffects(Level world, Vec3 vec) {

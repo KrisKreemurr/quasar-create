@@ -127,7 +127,7 @@ public class SymmetryWandItemRenderer implements ItemModel {
 		private static BakedQuad light(BakedQuad quad) {
 			MaterialInfo material = quad.materialInfo();
 			MaterialInfo fullBrightMaterial = new MaterialInfo(material.sprite(), material.layer(),
-				material.itemRenderType(), material.tintIndex(), material.shade(), 15);
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), material.tintIndex(), material.shadeDirectionOverride(), 15);
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(),
 				fullBrightMaterial);

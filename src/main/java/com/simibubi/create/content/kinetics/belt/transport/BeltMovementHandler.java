@@ -196,7 +196,7 @@ public class BeltMovementHandler {
 			entityIn.setPos(entityIn.getX(), entityIn.getY() + movement.y, entityIn.getZ());
 		if (movedPastEndingSlope) {
 			entityIn.setDeltaMovement(movement);
-			entityIn.hurtMarked = true;
+			entityIn.syncVelocity = true;
 		}
 
 	}
@@ -204,7 +204,7 @@ public class BeltMovementHandler {
 	public static boolean shouldIgnoreBlocking(Entity me, Entity other) {
 		if (other instanceof HangingEntity)
 			return true;
-		if (other.getPistonPushReaction() == PushReaction.IGNORE)
+		if (other.getPistonPushReaction() == PushReaction.IGNORE_ENTITY)
 			return true;
 		return isRidingOrBeingRiddenBy(me, other);
 	}

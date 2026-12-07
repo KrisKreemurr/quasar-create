@@ -93,7 +93,7 @@ public class BeltSlicer {
 
 			if (!creative && AllBlocks.BELT.has(replacedState)
 				&& replacedState.getValue(BeltBlock.PART) == BeltPart.PULLEY)
-				player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack());
+				player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 
 			// Eject overshooting items
 			if (part == BeltPart.END && inventory != null) {
@@ -117,7 +117,7 @@ public class BeltSlicer {
 							pos.getZ() + .5f, transportedItemStack.stack);
 						entity.setDeltaMovement(Vec3.ZERO);
 						entity.setDefaultPickUpDelay();
-						entity.hurtMarked = true;
+						entity.syncVelocity = true;
 						world.addFreshEntity(entity);
 					} else
 						segmentBE.getInventory()
@@ -188,8 +188,8 @@ public class BeltSlicer {
 				}
 
 				if (!world.isClientSide()){
-					player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack(amountRetrieved));
-					if (beltFound) player.getInventory().placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack());
+					player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack(amountRetrieved), net.minecraft.util.Prediction.SERVER_ONLY);
+					if (beltFound) player.getInventory().placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 				}
 				return ItemInteractionResult.FAIL;
 			}
@@ -351,8 +351,8 @@ public class BeltSlicer {
 						.setValue(BeltBlock.PART, BeltPart.MIDDLE));
 
 				if (!creative) {
-					player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack(2));
-					player.getInventory().placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack());
+					player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack(2), net.minecraft.util.Prediction.SERVER_ONLY);
+					player.getInventory().placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 				}
 
 				for (BlockPos blockPos : BeltBlock.getBeltChain(world, controllerBE.getBlockPos())) {

@@ -397,11 +397,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 		return level.enabledFeatures();
 	}
 
-	@Override
-	public PotionBrewing potionBrewing() {
-		return level.potionBrewing();
-	}
-
 	public void setDayTimeFraction(float v) {
 	}
 
@@ -491,11 +486,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 	@Override
 	public EnvironmentAttributeSystem environmentAttributes() {
 		return level.environmentAttributes();
-	}
-
-	@Override
-	public FuelValues fuelValues() {
-		return level.fuelValues();
 	}
 
 	@Override

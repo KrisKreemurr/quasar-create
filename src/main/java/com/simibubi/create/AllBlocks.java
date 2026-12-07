@@ -687,7 +687,7 @@ public class AllBlocks {
 				.noLootTable()
 				.air()
 				.noCollision()
-				.pushReaction(PushReaction.BLOCK))
+				.pushReaction(PushReaction.IMMOVEABLE))
 			.blockstate((c, p) -> {})
 			.register();
 

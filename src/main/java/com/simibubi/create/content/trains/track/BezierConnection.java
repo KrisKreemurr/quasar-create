@@ -261,12 +261,12 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 		Inventory inv = player.getInventory();
 		int tracks = getTrackItemCost();
 		while (tracks > 0) {
-			inv.placeItemBackInInventory(new ItemStack(getMaterial().getBlock(), Math.min(64, tracks)));
+			inv.placeItemBackInInventory(new ItemStack(getMaterial().getBlock(), Math.min(64, tracks)), net.minecraft.util.Prediction.SERVER_ONLY);
 			tracks -= 64;
 		}
 		int girders = getGirderItemCost();
 		while (girders > 0) {
-			inv.placeItemBackInInventory(AllBlocks.METAL_GIRDER.asStack(Math.min(64, girders)));
+			inv.placeItemBackInInventory(AllBlocks.METAL_GIRDER.asStack(Math.min(64, girders)), net.minecraft.util.Prediction.SERVER_ONLY);
 			girders -= 64;
 		}
 	}

@@ -84,7 +84,7 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 		Axis axis = shaftSide.getAxis();
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
+		ms.rotate(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
 		rotateHalfShaftTo(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), shaft, BlockModelRenderState.EMPTY_TINTS,
@@ -101,7 +101,7 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 		float angle = bearingBE.getInterpolatedAngle(partialTicks - 1) / 180f * (float) Math.PI;
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(facing.getAxis(), angle));
+		ms.rotate(rotation(facing.getAxis(), angle));
 		if (facing.getAxis()
 			.isHorizontal())
 			ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing.getOpposite())));

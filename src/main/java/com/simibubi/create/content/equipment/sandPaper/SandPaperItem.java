@@ -122,7 +122,7 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 
 			Inventory playerInv = player.getInventory();
 			if (!polished.isEmpty()) {
-				playerInv.placeItemBackInInventory(polished);
+				playerInv.placeItemBackInInventory(polished, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 
 			stack.remove(AllDataComponents.SAND_PAPER_POLISHING);
@@ -148,7 +148,7 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 			ItemStack toPolish = stack.get(AllDataComponents.SAND_PAPER_POLISHING).item();
 			//noinspection DataFlowIssue - toPolish won't be null as we do call .has before calling .get
 			player.getInventory()
-				.placeItemBackInInventory(toPolish);
+				.placeItemBackInInventory(toPolish, net.minecraft.util.Prediction.SERVER_ONLY);
 			stack.remove(AllDataComponents.SAND_PAPER_POLISHING);
 			return true;
 		}

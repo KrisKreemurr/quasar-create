@@ -70,7 +70,7 @@ public class HandCrankRenderer extends KineticBlockEntityRenderer<HandCrankBlock
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(facing.getAxis(), angle));
+		ms.rotate(rotation(facing.getAxis(), angle));
 		if (be.getBlockState()
 			.getBlock() instanceof ValveHandleBlock)
 			ms.rotate(new Quaternionf().rotateTo(0, 1, 0, facing.getStepX(), facing.getStepY(), facing.getStepZ()));

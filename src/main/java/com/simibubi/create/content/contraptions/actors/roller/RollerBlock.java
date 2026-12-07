@@ -36,8 +36,6 @@ import org.jetbrains.annotations.NotNull;
 public class RollerBlock extends AttachedActorBlock implements IBE<RollerBlockEntity> {
 	private static final IPlacementHelper placementHelper = PlacementHelpers.register(new PlacementHelper());
 
-	public static final MapCodec<RollerBlock> CODEC = simpleCodec(RollerBlock::new);
-
 	public RollerBlock(Properties p_i48377_1_) {
 		super(p_i48377_1_);
 	}
@@ -99,11 +97,6 @@ public class RollerBlock extends AttachedActorBlock implements IBE<RollerBlockEn
 			return AllBlocks.MECHANICAL_ROLLER::isIn;
 		}
 
-	}
-
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
 	}
 
 }

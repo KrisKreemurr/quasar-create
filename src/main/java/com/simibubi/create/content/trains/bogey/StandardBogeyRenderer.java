@@ -241,7 +241,7 @@ public class StandardBogeyRenderer implements BogeyRenderer {
 
 	private static void rotateCentered(PoseStack transform, com.mojang.math.Axis axis, float degrees) {
 		transform.translate(.5f, .5f, .5f);
-		transform.mulPose(axis.rotationDegrees(degrees));
+		transform.rotate(axis.rotationDegrees(degrees));
 		transform.translate(-.5f, -.5f, -.5f);
 	}
 

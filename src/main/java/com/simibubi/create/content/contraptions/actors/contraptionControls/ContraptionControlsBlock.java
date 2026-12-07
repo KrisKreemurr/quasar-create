@@ -26,8 +26,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class ContraptionControlsBlock extends ControlsBlock implements IBE<ContraptionControlsBlockEntity> {
 
-	public static final MapCodec<ContraptionControlsBlock> CODEC = simpleCodec(ContraptionControlsBlock::new);
-
 	public ContraptionControlsBlock(Properties pProperties) {
 		super(pProperties);
 	}
@@ -74,8 +72,4 @@ public class ContraptionControlsBlock extends ControlsBlock implements IBE<Contr
 		return AllBlockEntityTypes.CONTRAPTION_CONTROLS.get();
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

@@ -54,8 +54,6 @@ public class ElevatorContactBlock extends WrenchableDirectionalBlock
 	public static final BooleanProperty CALLING = BooleanProperty.create("calling");
 	public static final BooleanProperty POWERING = BrassDiodeBlock.POWERING;
 
-	public static final MapCodec<ElevatorContactBlock> CODEC = simpleCodec(ElevatorContactBlock::new);
-
 	public ElevatorContactBlock(Properties pProperties) {
 		super(pProperties);
 		registerDefaultState(defaultBlockState().setValue(CALLING, false)
@@ -238,8 +236,4 @@ public class ElevatorContactBlock extends WrenchableDirectionalBlock
 		return state.getValue(POWERING) ? 10 : 0;
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends DirectionalBlock> codec() {
-		return CODEC;
-	}
 }

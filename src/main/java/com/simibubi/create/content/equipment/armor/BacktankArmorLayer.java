@@ -93,7 +93,7 @@ public class BacktankArmorLayer<S extends LivingEntityRenderState, M extends Ent
 
 	private static void rotateCentered(PoseStack ms, Axis axis, float degrees) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(axis.rotationDegrees(degrees));
+		ms.rotate(axis.rotationDegrees(degrees));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 

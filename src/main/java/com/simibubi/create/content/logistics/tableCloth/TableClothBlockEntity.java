@@ -238,7 +238,7 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 					player.setItemInHand(InteractionHand.MAIN_HAND, prevListItem);
 				else
 					player.getInventory()
-						.placeItemBackInInventory(prevListItem);
+						.placeItemBackInInventory(prevListItem, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 
 			return ItemInteractionResult.SUCCESS;
@@ -284,7 +284,7 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 			player.setItemInHand(InteractionHand.MAIN_HAND, newListItem);
 		else
 			player.getInventory()
-				.placeItemBackInInventory(newListItem);
+				.placeItemBackInInventory(newListItem, net.minecraft.util.Prediction.SERVER_ONLY);
 
 		return ItemInteractionResult.SUCCESS;
 	}

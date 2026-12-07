@@ -501,7 +501,7 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 		if (sender != null && sender.getMainHandItem()
 			.isEmpty()) {
 			sender.getInventory()
-				.placeItemBackInInventory(schedule);
+				.placeItemBackInInventory(schedule, net.minecraft.util.Prediction.SERVER_ONLY);
 			return;
 		}
 

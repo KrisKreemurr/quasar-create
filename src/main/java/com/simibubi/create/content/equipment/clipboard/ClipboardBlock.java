@@ -46,8 +46,6 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	public static final BooleanProperty WRITTEN = BooleanProperty.create("written");
 
-	public static final MapCodec<ClipboardBlock> CODEC = simpleCodec(ClipboardBlock::new);
-
 	public ClipboardBlock(Properties pProperties) {
 		super(pProperties);
 		registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false)
@@ -116,7 +114,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (selected.isEmpty()) {
 				inv.setItem(inv.getSelectedSlot(), cloneItemStack);
 			} else {
-				inv.placeItemBackInInventory(cloneItemStack);
+				inv.placeItemBackInInventory(cloneItemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
 	}
@@ -188,8 +186,4 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 		return AllBlockEntityTypes.CLIPBOARD.get();
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

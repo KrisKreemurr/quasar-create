@@ -54,7 +54,7 @@ public class SharedDepotBlockMethods {
 		ItemStack mainItemStack = behaviour.getHeldItemStack();
 		if (!mainItemStack.isEmpty()) {
 			player.getInventory()
-				.placeItemBackInInventory(mainItemStack);
+				.placeItemBackInInventory(mainItemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 			behaviour.removeHeldItem();
 			level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f,
 				1f + level.getRandom().nextFloat());
@@ -62,7 +62,7 @@ public class SharedDepotBlockMethods {
 		ItemStackHandler outputs = behaviour.processingOutputBuffer;
 		for (int i = 0; i < outputs.getSlots(); i++)
 			player.getInventory()
-				.placeItemBackInInventory(outputs.extractItem(i, 64, false));
+				.placeItemBackInInventory(outputs.extractItem(i, 64, false), net.minecraft.util.Prediction.SERVER_ONLY);
 
 		if (!wasEmptyHanded && !shouldntPlaceItem) {
 			TransportedItemStack transported = new TransportedItemStack(stack.copy());

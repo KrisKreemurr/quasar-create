@@ -105,7 +105,7 @@ public class CuckooClockRenderer extends KineticBlockEntityRenderer<CuckooClockB
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(shaftSide.getAxis(),
+		ms.rotate(rotation(shaftSide.getAxis(),
 			getAngleForBe(be, be.getBlockPos(), shaftSide.getAxis(), partialTicks)));
 		rotateHalfShaftTo(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);

@@ -55,8 +55,6 @@ public class SteamEngineBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	private static final IPlacementHelper placementHelper = PlacementHelpers.register(new PlacementHelper());
 
-	public static final MapCodec<SteamEngineBlock> CODEC = simpleCodec(SteamEngineBlock::new);
-
 	public SteamEngineBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(FACE, AttachFace.FLOOR).setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
@@ -233,11 +231,6 @@ public class SteamEngineBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	public static Direction getConnectedDirection(BlockState state) {
 		return FaceAttachedHorizontalDirectionalBlock.getConnectedDirection(state);
-	}
-
-	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
 	}
 
 }

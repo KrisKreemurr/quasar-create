@@ -319,7 +319,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			controllerBelt.getInventory()
 				.applyToEachWithin(belt.index + .5f, .55f, (transportedItemStack) -> {
 					player.getInventory()
-						.placeItemBackInInventory(transportedItemStack.stack);
+						.placeItemBackInInventory(transportedItemStack.stack, net.minecraft.util.Prediction.SERVER_ONLY);
 					success.setTrue();
 					return TransportedResult.removeItem();
 				});
@@ -391,7 +391,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			KineticBlockEntity.switchToBlockState(world, pos, state.setValue(PART, BeltPart.MIDDLE));
 			if (player != null && !player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(AllBlocks.SHAFT.asStack());
+					.placeItemBackInInventory(AllBlocks.SHAFT.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 			return InteractionResult.SUCCESS;
 		}
 
@@ -593,7 +593,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			beltChain.add(pos);
 		if (dropConnector && player != null && !player.isCreative())
 			player.getInventory()
-				.placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack());
+				.placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 		removeBeltChain(world, null, beltChain);
 	}
 

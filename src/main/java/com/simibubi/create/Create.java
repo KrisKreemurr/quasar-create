@@ -44,8 +44,6 @@ import com.simibubi.create.foundation.item.TooltipModifier;
 import com.simibubi.create.foundation.recipe.AllIngredients;
 import com.simibubi.create.infrastructure.command.ServerLagger;
 import com.simibubi.create.infrastructure.config.AllConfigs;
-import com.simibubi.create.infrastructure.worldgen.AllFeatures;
-import com.simibubi.create.infrastructure.worldgen.AllPlacementModifiers;
 
 import net.createmod.catnip.api.client.lang.FontHelper;
 import net.createmod.catnip.api.lang.LangBuilder;
@@ -248,8 +246,7 @@ public class Create {
 		AllStructureProcessorTypes.register(modEventBus);
 		AllEntityDataSerializers.register(modEventBus);
 		AllPackets.register();
-		AllFeatures.register(modEventBus);
-		AllPlacementModifiers.register(modEventBus);
+		// Quasar MC: Create worldgen disabled on 26.3 (feature system replaced)
 		AllIngredients.register(modEventBus);
 		AllAttachmentTypes.register(modEventBus);
 		AllDataComponents.register(modEventBus);

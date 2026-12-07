@@ -57,7 +57,7 @@ public interface IWrenchable {
 			Block.getDrops(state, serverLevel, pos, world.getBlockEntity(pos), player, context.getItemInHand())
 				.forEach(itemStack -> {
 					player.getInventory()
-						.placeItemBackInInventory(itemStack);
+						.placeItemBackInInventory(itemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 				});
 		}
 

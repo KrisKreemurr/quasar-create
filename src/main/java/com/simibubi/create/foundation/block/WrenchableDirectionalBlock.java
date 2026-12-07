@@ -16,8 +16,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class WrenchableDirectionalBlock extends DirectionalBlock implements IWrenchable {
 
-	public static final MapCodec<WrenchableDirectionalBlock> CODEC = simpleCodec(WrenchableDirectionalBlock::new);
-
 	public WrenchableDirectionalBlock(Properties properties) {
 		super(properties);
 	}
@@ -54,11 +52,6 @@ public class WrenchableDirectionalBlock extends DirectionalBlock implements IWre
 	@SuppressWarnings("deprecation")
 	public BlockState mirror(BlockState state, Mirror mirrorIn) {
 		return state.rotate(mirrorIn.getRotation(state.getValue(FACING)));
-	}
-
-	@Override
-	protected @NotNull MapCodec<? extends DirectionalBlock> codec() {
-		return CODEC;
 	}
 
 }

@@ -24,8 +24,6 @@ public class DirectedDirectionalBlock extends HorizontalDirectionalBlock impleme
 
 	public static final EnumProperty<AttachFace> TARGET = EnumProperty.create("target", AttachFace.class);
 
-	public static final MapCodec<DirectedDirectionalBlock> CODEC = simpleCodec(DirectedDirectionalBlock::new);
-
 	public DirectedDirectionalBlock(Properties pProperties) {
 		super(pProperties);
 		registerDefaultState(defaultBlockState().setValue(TARGET, AttachFace.WALL));
@@ -99,8 +97,4 @@ public class DirectedDirectionalBlock extends HorizontalDirectionalBlock impleme
 			.setValue(FACING, newFacing);
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

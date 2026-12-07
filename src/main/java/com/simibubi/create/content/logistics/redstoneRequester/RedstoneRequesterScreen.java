@@ -69,8 +69,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 		setWindowOffset(-45, 0);
 		super.init();
 		clearWidgets();
-		int x = getGuiLeft();
-		int y = getGuiTop();
+		int x = getLeftPos();
+		int y = getTopPos();
 
 		if (addressBox == null) {
 			addressBox = new AddressEditBox(this, new NoShadowFontWrapper(font), x + 55, y + 68, 110, 10, false);
@@ -107,8 +107,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 
 	@Override
 	protected void renderBg(GuiGraphicsExtractor graphics, float partialTick, int mouseX, int mouseY) {
-		int x = getGuiLeft();
-		int y = getGuiTop();
+		int x = getLeftPos();
+		int y = getTopPos();
 		AllGuiTextures.REDSTONE_REQUESTER.render(graphics, x + 3, y);
 		renderPlayerInventory(graphics, x - 3, y + 124);
 
@@ -125,8 +125,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 	@Override
 	protected void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
 		super.renderForeground(graphics, mouseX, mouseY, partialTicks);
-		int x = getGuiLeft();
-		int y = getGuiTop();
+		int x = getLeftPos();
+		int y = getTopPos();
 
 		for (int i = 0; i < amounts.size(); i++) {
 			int inputX = x + 27 + i * 20;
@@ -191,8 +191,8 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		int x = getGuiLeft();
-		int y = getGuiTop();
+		int x = getLeftPos();
+		int y = getTopPos();
 
 		if (addressBox.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
 			return true;

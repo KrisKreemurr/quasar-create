@@ -216,6 +216,10 @@ sourceSets.main {
         // Create screen spacing and Stock Keeper JEI GUI handlers have been ported to JEI 30.
         exclude("com/simibubi/create/compat/trainmap/FTBChunksTrainMap.java")
         exclude("com/simibubi/create/infrastructure/gametest/**")
+        // Quasar MC: Minecraft 26.3 replaced the configured/placed feature system that Create's
+        // ore generation (zinc, striated layers) is built on. Worldgen is left out for now; the pack
+        // will place zinc through its own worldgen. See QUASAR-CHANGES.md.
+        exclude("com/simibubi/create/infrastructure/worldgen/**")
 		// The 26.2 server-data bridge restores registry entries, registry tags and
 		// data maps. Client/wiki/lang providers remain isolated for later ports.
         exclude("com/simibubi/create/infrastructure/command/CameraAngleCommand.java")
@@ -1374,6 +1378,8 @@ tasks.withType(JavaCompile).configureEach {
 // for the public external-assets edition.
 def createProcessedLanguageDirectory = layout.buildDirectory.dir("resources/main/assets/create/lang")
 tasks.named("processResources").configure {
+    // Quasar MC: worldgen data for the old 26.2 feature system (would fail to load on 26.3)
+    exclude("data/create/worldgen/**", "data/create/neoforge/biome_modifier/**")
     doLast {
         File langDirectory = createProcessedLanguageDirectory.get().asFile
         if (!langDirectory.isDirectory())

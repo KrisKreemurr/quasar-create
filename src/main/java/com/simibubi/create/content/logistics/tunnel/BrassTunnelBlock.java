@@ -35,7 +35,7 @@ public class BrassTunnelBlock extends BeltTunnelBlock {
 			if (level.isClientSide())
 				return InteractionResult.SUCCESS;
 			for (ItemStack itemStack : stacksOfGroup)
-				player.getInventory().placeItemBackInInventory(itemStack.copy());
+				player.getInventory().placeItemBackInInventory(itemStack.copy(), net.minecraft.util.Prediction.SERVER_ONLY);
 			level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f,
 				1f + level.getRandom().nextFloat());
 			return InteractionResult.SUCCESS;

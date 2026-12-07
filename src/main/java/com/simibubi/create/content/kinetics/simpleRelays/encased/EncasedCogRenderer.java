@@ -90,7 +90,7 @@ public class EncasedCogRenderer extends KineticBlockEntityRenderer<SimpleKinetic
 			return;
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(direction.getAxis(), angle));
+		ms.rotate(rotation(direction.getAxis(), angle));
 		rotateHalfShaftTo(ms, direction);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), model, BlockModelRenderState.EMPTY_TINTS,

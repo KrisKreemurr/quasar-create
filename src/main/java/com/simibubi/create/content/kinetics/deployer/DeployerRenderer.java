@@ -158,7 +158,7 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(switch (rotationAxis) {
+		ms.rotate(switch (rotationAxis) {
 			case X -> Axis.XP.rotation(angle);
 			case Y -> Axis.YP.rotation(angle);
 			case Z -> Axis.ZP.rotation(angle);

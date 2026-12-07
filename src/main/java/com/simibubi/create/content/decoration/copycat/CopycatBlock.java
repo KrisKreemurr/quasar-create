@@ -73,7 +73,7 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 			Player player = context.getPlayer();
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(consumedItem);
+					.placeItemBackInInventory(consumedItem, net.minecraft.util.Prediction.SERVER_ONLY);
 			context.getLevel()
 				.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), Block.getId(ufte.getBlockState()));
 			ufte.setMaterial(AllBlocks.COPYCAT_BASE.getDefaultState());

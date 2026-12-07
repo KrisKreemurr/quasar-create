@@ -86,7 +86,7 @@ public class GirderEncasedShaftBlock extends HorizontalAxisKineticBlock
 		Player player = context.getPlayer();
 		if (onWrenched == InteractionResult.SUCCESS && player != null && !player.isCreative())
 			player.getInventory()
-				.placeItemBackInInventory(AllBlocks.SHAFT.asStack());
+				.placeItemBackInInventory(AllBlocks.SHAFT.asStack(), net.minecraft.util.Prediction.SERVER_ONLY);
 		return onWrenched;
 	}
 

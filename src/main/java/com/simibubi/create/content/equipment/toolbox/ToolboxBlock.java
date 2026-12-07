@@ -49,8 +49,6 @@ public class ToolboxBlock extends HorizontalDirectionalBlock implements SimpleWa
 
 	protected final DyeColor color;
 
-	public static final MapCodec<ToolboxBlock> CODEC = simpleCodec(p -> new ToolboxBlock(p, DyeColor.WHITE));
-
 	public ToolboxBlock(Properties properties, DyeColor color) {
 		super(properties);
 		this.color = color;
@@ -108,7 +106,7 @@ public class ToolboxBlock extends HorizontalDirectionalBlock implements SimpleWa
 			});
 			world.destroyBlock(pos, false);
 			if (world.getBlockState(pos) != state)
-				player.getInventory().placeItemBackInInventory(cloneItemStack);
+				player.getInventory().placeItemBackInInventory(cloneItemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
 	}
 
@@ -207,8 +205,4 @@ public class ToolboxBlock extends HorizontalDirectionalBlock implements SimpleWa
 		return ItemHelper.calcRedstoneFromBlockEntity(this, pLevel, pPos);
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

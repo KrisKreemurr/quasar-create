@@ -62,7 +62,7 @@ public class ItemDrainBlock extends Block implements IWrenchable, IBE<ItemDrainB
 			ItemStack heldItemStack = be.getHeldItemStack();
 			if (!level.isClientSide() && !heldItemStack.isEmpty()) {
 				player.getInventory()
-					.placeItemBackInInventory(heldItemStack);
+					.placeItemBackInInventory(heldItemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 				be.heldItem = null;
 				be.notifyUpdate();
 			}

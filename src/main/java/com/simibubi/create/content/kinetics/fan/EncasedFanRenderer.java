@@ -71,7 +71,7 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(shaftSide.getAxis(),
+		ms.rotate(rotation(shaftSide.getAxis(),
 			getAngleForBe(be, be.getBlockPos(), shaftSide.getAxis(), kineticState.partialTicks)));
 		rotateToFacing(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
@@ -81,7 +81,7 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(direction.getAxis(), getFanAngle(be, kineticState.partialTicks)));
+		ms.rotate(rotation(direction.getAxis(), getFanAngle(be, kineticState.partialTicks)));
 		rotateToFacing(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), fanInner,

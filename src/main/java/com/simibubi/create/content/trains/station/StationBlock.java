@@ -138,7 +138,7 @@ public class StationBlock extends Block implements IBE<StationBlockEntity>, IWre
 			if (level.isClientSide())
 				return InteractionResult.SUCCESS;
 			player.getInventory()
-				.placeItemBackInInventory(autoSchedule.copy());
+				.placeItemBackInInventory(autoSchedule.copy(), net.minecraft.util.Prediction.SERVER_ONLY);
 			station.depotBehaviour.removeHeldItem();
 			station.notifyUpdate();
 			AllSoundEvents.playItemPickup(player);

@@ -209,7 +209,7 @@ public abstract class AbstractChuteBlock extends Block implements IWrenchable, I
 			if (be.item.isEmpty())
 				return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 			player.getInventory()
-				.placeItemBackInInventory(be.item);
+				.placeItemBackInInventory(be.item, net.minecraft.util.Prediction.SERVER_ONLY);
 			be.setItem(ItemStack.EMPTY);
 			return ItemInteractionResult.SUCCESS;
 		}) == ItemInteractionResult.SUCCESS ? InteractionResult.SUCCESS : InteractionResult.PASS;

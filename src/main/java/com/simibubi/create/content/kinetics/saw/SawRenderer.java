@@ -132,7 +132,7 @@ public class SawRenderer extends KineticBlockEntityRenderer<SawBlockEntity> {
 			.getOpposite();
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(shaftDirection.getAxis(), getAngleForBe(be, be.getBlockPos(), shaftDirection.getAxis(),
+		ms.rotate(rotation(shaftDirection.getAxis(), getAngleForBe(be, be.getBlockPos(), shaftDirection.getAxis(),
 			partialTicks)));
 		rotateHalfShaftTo(ms, shaftDirection);
 		ms.translate(-.5, -.5, -.5);

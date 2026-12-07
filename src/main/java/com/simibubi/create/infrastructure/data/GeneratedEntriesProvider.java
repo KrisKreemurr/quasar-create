@@ -8,9 +8,6 @@ import com.simibubi.create.AllEnchantments;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.equipment.potatoCannon.AllPotatoProjectileTypes;
-import com.simibubi.create.infrastructure.worldgen.AllBiomeModifiers;
-import com.simibubi.create.infrastructure.worldgen.AllConfiguredFeatures;
-import com.simibubi.create.infrastructure.worldgen.AllPlacedFeatures;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -24,9 +21,6 @@ public class GeneratedEntriesProvider extends DatapackBuiltinEntriesProvider {
 	private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
 		.add(Registries.ENCHANTMENT, AllEnchantments::bootstrap)
 		.add(Registries.DAMAGE_TYPE, AllDamageTypes::bootstrap)
-		.add(Registries.CONFIGURED_FEATURE, AllConfiguredFeatures::bootstrap)
-		.add(Registries.PLACED_FEATURE, AllPlacedFeatures::bootstrap)
-		.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, AllBiomeModifiers::bootstrap)
 		.add(CreateRegistries.POTATO_PROJECTILE_TYPE, AllPotatoProjectileTypes::bootstrap);
 
 	public GeneratedEntriesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {

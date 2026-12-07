@@ -231,8 +231,8 @@ public class WorldshaperItemRenderer implements ItemModel {
 					tintIndex = tints.size();
 					tints.add(tint);
 				}
-				MaterialInfo lit = new MaterialInfo(material.sprite(), material.layer(), material.itemRenderType(),
-					tintIndex, material.shade(), emission);
+				MaterialInfo lit = new MaterialInfo(material.sprite(), material.layer(), material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(),
+					tintIndex, material.shadeDirectionOverride(), emission);
 				return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 					quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), lit);
 		}

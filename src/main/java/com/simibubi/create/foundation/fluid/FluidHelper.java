@@ -150,7 +150,7 @@ public class FluidHelper {
 			else {
 				player.setItemInHand(handIn, copyOfHeld);
 				player.getInventory()
-					.placeItemBackInInventory(emptyingResult.getSecond());
+					.placeItemBackInInventory(emptyingResult.getSecond(), net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 		}
 		be.notifyUpdate();
@@ -204,7 +204,7 @@ public class FluidHelper {
 
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(out);
+					.placeItemBackInInventory(out, net.minecraft.util.Prediction.SERVER_ONLY);
 			be.notifyUpdate();
 			return true;
 		}

@@ -160,7 +160,7 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 				ItemStack heldItemStack = be.inventory.getStackInSlot(i);
 				if (!level.isClientSide() && !heldItemStack.isEmpty())
 					player.getInventory()
-						.placeItemBackInInventory(heldItemStack);
+						.placeItemBackInInventory(heldItemStack, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 			be.inventory.clear();
 			be.notifyUpdate();
@@ -209,7 +209,7 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.NORMAL;
+		return PushReaction.PUSH_PULL;
 	}
 
 	public static boolean isHorizontal(BlockState state) {

@@ -432,7 +432,7 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 					ItemEntity entity = new ItemEntity(level, outPos.x, outPos.y + 6 / 16f, outPos.z, ejected);
 					entity.setDeltaMovement(outMotion);
 					entity.setDefaultPickUpDelay();
-					entity.hurtMarked = true;
+					entity.syncVelocity = true;
 					level.addFreshEntity(entity);
 				}
 

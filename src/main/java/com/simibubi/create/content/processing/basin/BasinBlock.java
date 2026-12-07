@@ -130,7 +130,7 @@ public class BasinBlock extends Block implements IBE<BasinBlockEntity>, IWrencha
 				if (stackInSlot.isEmpty())
 					continue;
 				player.getInventory()
-					.placeItemBackInInventory(stackInSlot);
+					.placeItemBackInInventory(stackInSlot, net.minecraft.util.Prediction.SERVER_ONLY);
 				inv.setStackInSlot(slot, ItemStack.EMPTY);
 				success = true;
 			}

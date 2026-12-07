@@ -141,7 +141,7 @@ public class SlidingDoorRenderer extends SafeBlockEntityRenderer<SlidingDoorBloc
 
 	private static void rotateCentered(PoseStack ms, com.mojang.math.Axis axis, float degrees) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(axis.rotationDegrees(degrees));
+		ms.rotate(axis.rotationDegrees(degrees));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 

@@ -73,8 +73,6 @@ public class CartAssemblerBlock extends BaseRailBlock
 	public static final Property<CartAssembleRailType> RAIL_TYPE =
 		EnumProperty.create("rail_type", CartAssembleRailType.class);
 
-	public static final MapCodec<CartAssemblerBlock> CODEC = simpleCodec(CartAssemblerBlock::new);
-
 	public CartAssemblerBlock(Properties properties) {
 		super(true, properties);
 		registerDefaultState(defaultBlockState().setValue(POWERED, false)
@@ -182,7 +180,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 			if (!player.isCreative()) {
 				stack.shrink(1);
 				player.getInventory()
-					.placeItemBackInInventory(new ItemStack(previousItem));
+					.placeItemBackInInventory(new ItemStack(previousItem), net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -235,7 +233,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 	@Override
 	@NotNull
 	public PushReaction getPistonPushReaction(@NotNull BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 	@Override
@@ -290,7 +288,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 		if (player != null && !player.isCreative())
 			getDropsNoRail(state, (ServerLevel) world, pos, world.getBlockEntity(pos), player, context.getItemInHand())
 				.forEach(itemStack -> player.getInventory()
-					.placeItemBackInInventory(itemStack));
+					.placeItemBackInInventory(itemStack, net.minecraft.util.Prediction.SERVER_ONLY));
 		if (world instanceof ServerLevel)
 			state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true);
 		world.setBlockAndUpdate(pos, getRailBlock(state));
@@ -373,8 +371,4 @@ public class CartAssemblerBlock extends BaseRailBlock
 		}
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends BaseRailBlock> codec() {
-		return CODEC;
-	}
 }

@@ -76,7 +76,7 @@ public class GearboxRenderer extends KineticBlockEntityRenderer<GearboxBlockEnti
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(direction.getAxis(), getGearboxAngle(be, direction, partialTicks)));
+		ms.rotate(rotation(direction.getAxis(), getGearboxAngle(be, direction, partialTicks)));
 		rotateHalfShaftTo(ms, direction);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), shaftHalf, BlockModelRenderState.EMPTY_TINTS,

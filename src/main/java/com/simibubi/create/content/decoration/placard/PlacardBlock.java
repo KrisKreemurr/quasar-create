@@ -51,8 +51,6 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-	public static final MapCodec<PlacardBlock> CODEC = simpleCodec(PlacardBlock::new);
-
 	public PlacardBlock(Properties p_53182_) {
 		super(p_53182_);
 		registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false)
@@ -216,7 +214,7 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (heldItem.isEmpty())
 				return;
 			pPlayer.getInventory()
-				.placeItemBackInInventory(heldItem);
+				.placeItemBackInInventory(heldItem, net.minecraft.util.Prediction.SERVER_ONLY);
 			pLevel.playSound(null, pPos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1, 1);
 			pte.setHeldItem(ItemStack.EMPTY);
 		});
@@ -245,11 +243,6 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 	@Override
 	public BlockEntityType<? extends PlacardBlockEntity> getBlockEntityType() {
 		return AllBlockEntityTypes.PLACARD.get();
-	}
-
-	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
 	}
 
 }

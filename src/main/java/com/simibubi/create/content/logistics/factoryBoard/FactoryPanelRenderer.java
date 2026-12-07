@@ -271,7 +271,7 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 			return cache.computeIfAbsent(direction, side -> wrapped.getQuads(side).stream().map(quad -> {
 				BakedQuad.MaterialInfo material = quad.materialInfo();
 				BakedQuad.MaterialInfo tinted = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-					material.itemRenderType(), 0, material.shade(), material.lightEmission(), material.ambientOcclusion());
+					material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), 0, material.shadeDirectionOverride(), material.lightEmission(), material.ambientOcclusion());
 				return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 					quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), tinted,
 					quad.bakedNormals(), quad.bakedColors());
@@ -302,7 +302,7 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 			TextureAtlasSprite target = AllSpriteShifts.FACTORY_PANEL_CONNECTIONS.getTarget();
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo shifted = new BakedQuad.MaterialInfo(target, material.layer(),
-				material.itemRenderType(), material.tintIndex(), material.shade(), material.lightEmission(),
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), material.tintIndex(), material.shadeDirectionOverride(), material.lightEmission(),
 				material.ambientOcclusion());
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				remap(quad.packedUV0(), source, target), remap(quad.packedUV1(), source, target),
