@@ -77,6 +77,9 @@ jobs:
           echo "=== mods.toml"; unzip -p "$j" META-INF/neoforge.mods.toml | head -40 || echo "NO neoforge.mods.toml"
           echo "=== top-level"; unzip -Z1 "$j" | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head -30
 
+      - name: Check mixin injection points
+        if: steps.gradle.outcome == 'success'
+        run: bash tools/atcheck.sh | tail -n +1
       - name: List API references (for runtime linkage check)
         if: steps.gradle.outcome == 'success'
         run: bash tools/refs.sh | tail -n +1

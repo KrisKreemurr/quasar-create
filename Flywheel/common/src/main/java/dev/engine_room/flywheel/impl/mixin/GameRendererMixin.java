@@ -16,13 +16,16 @@ import net.minecraft.client.renderer.GameRenderer;
 @Mixin(GameRenderer.class)
 abstract class GameRendererMixin {
 	@ModifyArg(
-		method = "renderLevel(Lnet/minecraft/client/DeltaTracker;)V",
+		method = "renderLevel()V",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;",
+			target = "Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;",
 			ordinal = 0
 		),
-		index = 0
+		index = 0,
+		// Quasar MC 26.3: renderLevel() lost its DeltaTracker argument. Optional so a further
+		// vanilla change only loses the projection capture instead of crashing the game.
+		require = 0
 	)
 	private Matrix4f flywheel$captureLevelProjection(Matrix4f projection) {
 		LevelRenderMatrices.captureProjection(projection);
