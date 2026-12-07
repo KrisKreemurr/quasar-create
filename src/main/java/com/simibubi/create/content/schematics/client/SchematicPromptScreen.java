@@ -1,5 +1,7 @@
 package com.simibubi.create.content.schematics.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.CreateClient;

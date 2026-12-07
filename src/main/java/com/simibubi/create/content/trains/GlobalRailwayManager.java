@@ -1,5 +1,7 @@
 package com.simibubi.create.content.trains;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

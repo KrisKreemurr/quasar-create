@@ -1,5 +1,7 @@
 package com.simibubi.create.content.logistics.filter;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 
 import com.simibubi.create.content.logistics.AddressEditBox;
 import com.simibubi.create.content.logistics.box.PackageStyles;

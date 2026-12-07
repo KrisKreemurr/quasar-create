@@ -1,5 +1,7 @@
 package com.simibubi.create.foundation.gui.menu;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;

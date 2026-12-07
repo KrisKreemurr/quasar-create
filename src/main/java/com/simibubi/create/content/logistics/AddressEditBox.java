@@ -1,5 +1,7 @@
 package com.simibubi.create.content.logistics;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import java.util.function.Consumer;
 
 
