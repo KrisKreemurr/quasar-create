@@ -411,6 +411,10 @@ public final class ExternalCreateAssets {
             }
 
             if (source == null) {
+               source = this.itemDefinitionFor(type, location.getPath());
+            }
+
+            if (source == null) {
                String generated = ExternalCreateAssets.GENERATED_JSON.get(location.getPath());
                if (generated != null) {
                   source = () -> new ByteArrayInputStream(generated.getBytes(StandardCharsets.UTF_8));
@@ -444,6 +448,7 @@ public final class ExternalCreateAssets {
                   }
                }
             });
+            this.listItemDefinitions(type, path, output);
             ExternalCreateAssets.GENERATED_JSON
                .forEach(
                   (resource, json) -> {
@@ -456,6 +461,50 @@ public final class ExternalCreateAssets {
                   }
                );
          }
+      }
+
+      // Quasar MC: 26.x needs an item definition (assets/create/items/<item>.json) for every item, and the
+      // official 1.21.1 jar has none. Upstream generated them at build time from datagen output that is not
+      // in the repository, so the fork shipped only 24 and every other Create item rendered as a missing
+      // model. Derive "<item> -> create:item/<item>" from the jar's own models/item files instead, exactly
+      // like the build's generateItemModelDefinitions task did. Definitions in the mod jar still win.
+      private static final Map<String, String> FLAT_ITEM_MODELS = Map.of(
+         "schematic", "create:item/schematic_flat",
+         "empty_schematic", "create:item/empty_schematic_flat",
+         "schematic_and_quill", "create:item/schematic_and_quill_flat"
+      );
+
+      private static String itemDefinitionJson(String itemName) {
+         String model = FLAT_ITEM_MODELS.getOrDefault(itemName, "create:item/" + itemName);
+         return "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + model + "\"}}";
+      }
+
+      @Nullable
+      private IoSupplier<InputStream> itemDefinitionFor(PackType type, String path) {
+         if (!path.startsWith("items/") || !path.endsWith(".json"))
+            return null;
+         String itemName = path.substring("items/".length(), path.length() - ".json".length());
+         if (itemName.isEmpty() || itemName.contains("/"))
+            return null;
+         if (this.delegate.getResource(type, Identifier.fromNamespaceAndPath("create", "models/item/" + itemName + ".json")) == null)
+            return null;
+         String json = itemDefinitionJson(itemName);
+         return () -> new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8));
+      }
+
+      private void listItemDefinitions(PackType type, String path, ResourceOutput output) {
+         if (!isUnder("items/x.json", path) && !path.equals("items"))
+            return;
+         this.delegate.listResources(type, "create", "models/item", (location, source) -> {
+            String modelPath = location.getPath();
+            String rest = modelPath.substring("models/item/".length());
+            if (!rest.endsWith(".json") || rest.contains("/"))
+               return;
+            String itemName = rest.substring(0, rest.length() - ".json".length());
+            String json = itemDefinitionJson(itemName);
+            output.accept(Identifier.fromNamespaceAndPath("create", "items/" + rest),
+               (IoSupplier<InputStream>) () -> new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)));
+         });
       }
 
       private static boolean isUnder(String resource, String path) {
