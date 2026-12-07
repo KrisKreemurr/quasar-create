@@ -68,12 +68,19 @@ public interface CatnipStreamCodecs {
 	StreamCodec<FriendlyByteBuf, ListTag> COMPOUND_LIST_TAG = new StreamCodec<>() {
 		@Override
 		public ListTag decode(FriendlyByteBuf buffer) {
-			return buffer.readCollection(size -> new ListTag(), COMPOUND_AS_TAG);
+			// 26.3: FriendlyByteBuf#readCollection is gone; same wire format (VarInt size + entries)
+			int size = buffer.readVarInt();
+			ListTag list = new ListTag();
+			for (int i = 0; i < size; i++)
+				list.add(COMPOUND_AS_TAG.decode(buffer));
+			return list;
 		}
 
 		@Override
 		public void encode(FriendlyByteBuf buffer, ListTag value) {
-			buffer.writeCollection(value, COMPOUND_AS_TAG);
+			buffer.writeVarInt(value.size());
+			for (net.minecraft.nbt.Tag tag : value)
+				COMPOUND_AS_TAG.encode(buffer, tag);
 		}
 	};
 
