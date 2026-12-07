@@ -99,7 +99,12 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 			.multiply(1, .25f, 1);
 	}
 
-	public boolean isControlledByLocalInstance() {
+	// Quasar: 26.x renamed Entity#isControlledByLocalInstance to isLocalClientAuthoritative.
+	// The old name no longer overrode anything, so vanilla kept applying the server's
+	// position packets on top of the client-side carriage movement -> trains shuddered
+	// back and forth. Bearings/gantries already used the new name.
+	@Override
+	protected boolean isLocalClientAuthoritative() {
 		return true;
 	}
 
