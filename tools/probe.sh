@@ -19,6 +19,8 @@ while IFS= read -r line; do
     find:*)  r=${line#find:}; echo "=== PROBE find $r"; unzip -Z1 "$JAR" | grep -E "\.class$" | grep -E "$r" | head -40 ;;
     list:*)  r=${line#list:}; echo "=== PROBE list $r"; unzip -Z1 "$JAR" | grep -E "\.class$" | grep -E "$r" | grep -v '\$[0-9]' | sed 's/^/CLS /' ;;
     body:*)  rest=${line#body:}; c=${rest%%:*}; m=${rest#*:}; echo "=== PROBE body $c.$m"; javap -c -p -cp "$JAR:$CP" "$c" 2>&1 | awk -v m="$m" '/^  [^ ]/{inm=index($0," " m "(")>0; if(inm)print; next} inm{print}' | grep -E "^  [^ ]|invoke|getfield|putfield|getstatic" | head -120 ;;
+    file:*)  f=${line#file:}; echo "=== PROBE file $f"; unzip -p "$JAR" "$f" 2>&1 | head -80 ;;
+    grepdata:*) r=${line#grepdata:}; echo "=== PROBE grepdata $r"; d=$(mktemp -d); (cd $d && unzip -q -o "$OLDPWD/$JAR" "data/*" 2>/dev/null; grep -rlE "$r" data | head -15) ;;
     grep:*)  rest=${line#grep:}; c=${rest%%:*}; r=${rest#*:}; echo "=== PROBE $c ~ $r"; javap -p -cp "$JAR:$CP" "$c" 2>&1 | grep -iE "$r" | head -60 ;;
   esac
 done < .quasar/probe.txt

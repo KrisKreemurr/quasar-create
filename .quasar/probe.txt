@@ -1,4 +1,3 @@
-body:net.minecraft.world.entity.Entity:move
-body:net.minecraft.world.entity.LivingEntity:travelInLava
-body:net.minecraft.world.entity.Mob:getAttackBoundingBox
-grep:net.minecraft.world.entity.Entity:OnPos|onPos|blockPosBelow
+file:data/minecraft/enchantment/multishot.json
+file:data/minecraft/enchantment/infinity.json
+grepdata:requirements
