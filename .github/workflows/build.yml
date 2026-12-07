@@ -69,6 +69,14 @@ jobs:
             errors.txt
             probe.log
 
+      - name: Inspect mod jar
+        if: steps.gradle.outcome == 'success'
+        run: |
+          for j in build/libs/*.jar; do echo "=== $j"; unzip -l "$j" | tail -3; unzip -l "$j" | grep -E "META-INF/(neoforge.mods.toml|MANIFEST|jarjar)" ; done
+          j=$(ls build/libs/create-26.3-*.jar | grep -v compat | head -1)
+          echo "=== mods.toml"; unzip -p "$j" META-INF/neoforge.mods.toml | head -40 || echo "NO neoforge.mods.toml"
+          echo "=== top-level"; unzip -Z1 "$j" | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head -30
+
       - name: Upload mod jar
         if: steps.gradle.outcome == 'success'
         uses: actions/upload-artifact@v4
