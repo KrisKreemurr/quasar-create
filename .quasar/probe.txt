@@ -1,3 +1,2 @@
-file:data/minecraft/enchantment/multishot.json
-file:data/minecraft/enchantment/infinity.json
-grepdata:requirements
+file:data/minecraft/loot_table/blocks/oak_slab.json
+file:data/minecraft/loot_table/blocks/wheat.json
