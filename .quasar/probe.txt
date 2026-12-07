@@ -1,5 +1,0 @@
-file:data/minecraft/loot_table/blocks/sea_pickle.json
-file:data/minecraft/loot_table/blocks/furnace.json
-grepdata:copy_name
-grepdata:bonus_rolls
-grepdata:"enchantments"

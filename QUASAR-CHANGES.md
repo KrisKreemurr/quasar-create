@@ -44,3 +44,8 @@ Fork of [AlexSensey/create-adapted](https://github.com/AlexSensey/create-adapted
   (`fromIdentifier` / `asIdentifier`), which otherwise became calls to methods that do not exist.
 - CI's `tools/refs.sh` lists every Minecraft/NeoForge field and method our jar and its bundled libraries
   touch, tagged with the calling class, so missing members can be found before the game hits them.
+- Data: 26.3 renamed loot JSON keys (`condition`/`function` -> `type`, `conditions` -> `condition`,
+  `functions` -> `modifier`, `block_state_property` -> `match_block`). Fixed the `potato_recovery`
+  enchantment (its bad `requirements` stopped every world from loading) and converted all 640 generated
+  loot tables with `tools/convert_loot_26_3.py`. Silk-touch checks now use `minecraft:tool/can_silk_touch`.
+- CI: `tools/atcheck.sh` checks every mixin injection point against the real 26.3 bytecode.
