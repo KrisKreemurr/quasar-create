@@ -1,0 +1,4 @@
+body:net.minecraft.world.entity.Entity:move
+body:net.minecraft.world.entity.LivingEntity:travelInLava
+body:net.minecraft.world.entity.Mob:getAttackBoundingBox
+grep:net.minecraft.world.entity.Entity:OnPos|onPos|blockPosBelow

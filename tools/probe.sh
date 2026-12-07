@@ -18,6 +18,7 @@ while IFS= read -r line; do
     class:*) c=${line#class:}; echo "=== PROBE $c"; javap -p -cp "$JAR:$CP" "$c" 2>&1 | head -200 ;;
     find:*)  r=${line#find:}; echo "=== PROBE find $r"; unzip -Z1 "$JAR" | grep -E "\.class$" | grep -E "$r" | head -40 ;;
     list:*)  r=${line#list:}; echo "=== PROBE list $r"; unzip -Z1 "$JAR" | grep -E "\.class$" | grep -E "$r" | grep -v '\$[0-9]' | sed 's/^/CLS /' ;;
+    body:*)  rest=${line#body:}; c=${rest%%:*}; m=${rest#*:}; echo "=== PROBE body $c.$m"; javap -c -p -cp "$JAR:$CP" "$c" 2>&1 | awk -v m="$m" '/^  [^ ]/{inm=index($0," " m "(")>0; if(inm)print; next} inm{print}' | grep -E "^  [^ ]|invoke|getfield|putfield|getstatic" | head -120 ;;
     grep:*)  rest=${line#grep:}; c=${rest%%:*}; r=${rest#*:}; echo "=== PROBE $c ~ $r"; javap -p -cp "$JAR:$CP" "$c" 2>&1 | grep -iE "$r" | head -60 ;;
   esac
 done < .quasar/probe.txt
