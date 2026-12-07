@@ -1,0 +1,6 @@
+find:(FuelValues|PotionBrewing)\.class
+grep:net.minecraft.world.level.Level:fuel|potion|brew
+grep:net.minecraft.world.level.LevelReader:fuel|potion|brew
+grep:net.minecraft.network.FriendlyByteBuf:Collection|List
+grep:net.minecraft.world.level.block.entity.SignText:CODEC
+grep:net.minecraft.core.BlockPos:BlockPos\(|containing|of\(
