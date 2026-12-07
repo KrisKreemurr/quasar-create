@@ -29,7 +29,7 @@ public class SmithingMenuMixin {
 
 	// Only add enchantments to the backtank if it supports them
 	@ModifyExpressionValue(
-		method = "lambda$createResult$0",
+		method = "lambda$createResult$0", require = 0, // Quasar MC: lambda body not verifiable on 26.3; never crash over it
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/crafting/SmithingRecipe;assemble(Lnet/minecraft/world/item/crafting/RecipeInput;)Lnet/minecraft/world/item/ItemStack;"

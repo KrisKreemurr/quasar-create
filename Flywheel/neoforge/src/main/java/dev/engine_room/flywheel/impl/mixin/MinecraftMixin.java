@@ -29,7 +29,7 @@ abstract class MinecraftMixin {
 		FlwImpl.freezeRegistries();
 	}
 
-	@Inject(method = "lambda$new$4", at = @At("HEAD"), remap = false)
+	@Inject(method = "lambda$new$3", at = @At("HEAD"), remap = false) // Quasar MC: 26.3 renumbered the initial-reload lambda
 	private void flywheel$onEndInitialResourceReload(@Coerce Object gameLoadCookie, Optional<Throwable> error, CallbackInfo ci) {
 		ModLoader.postEvent(new EndClientResourceReloadEvent((Minecraft) (Object) this, resourceManager, true, error));
 	}

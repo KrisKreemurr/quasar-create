@@ -16,19 +16,21 @@ public abstract class IntegratedServerChatThreadMixin {
 
 	@Shadow @Final private Minecraft minecraft;
 
+	// Quasar MC: 26.3 renamed updatePermissionAndChatAbilities(LocalPlayer) to updatePermissions()
 	@Shadow
-	private void updatePermissionAndChatAbilities(LocalPlayer player) {
+	private void updatePermissions() {
 		throw new AssertionError();
 	}
 
-	@Inject(method = "updatePermissionAndChatAbilities", at = @At("HEAD"), cancellable = true)
-	private void create$updateChatOnClientThread(LocalPlayer player, CallbackInfo ci) {
+	@Inject(method = "updatePermissions", at = @At("HEAD"), cancellable = true)
+	private void create$updateChatOnClientThread(CallbackInfo ci) {
 		if (minecraft.isSameThread())
 			return;
+		LocalPlayer player = minecraft.player;
 		minecraft.execute(() -> {
 			// A queued shutdown update must not touch a player from a different session.
 			if (minecraft.player == player)
-				updatePermissionAndChatAbilities(player);
+				updatePermissions();
 		});
 		ci.cancel();
 	}
