@@ -1,2 +1,5 @@
-class:net.minecraft.client.renderer.rendertype.PreparedRenderType
-grep:com.mojang.renderpearl.api.pipeline.RenderPipeline$Builder:public
+list:^(com/mojang|net/minecraft|net/neoforged)/
+class:net.minecraft.client.renderer.block.model.BakedQuad
+class:com.mojang.renderpearl.api.pipeline.RenderPipeline
+grep:net.minecraft.client.renderer.rendertype.RenderTypes:glint|Glint
+class:net.minecraft.client.renderer.StagedVertexBuffer
