@@ -638,7 +638,27 @@ def remapResourceLocationClassReferences = { File jarFile, boolean includeResour
                         && !entry.name.startsWith("com/mojang/")) {
                     def reader = new org.objectweb.asm.ClassReader(bytes)
                     def writer = new org.objectweb.asm.ClassWriter(reader, 0)
-                    def visitor = new org.objectweb.asm.commons.ClassRemapper(writer, remapper)
+                    // Quasar MC: once ResourceLocation is remapped to Identifier, the shim's
+                    // ResourceLocation.fromIdentifier / asIdentifier conversions become
+                    // Identifier -> Identifier calls that do not exist at runtime. They are
+                    // identity conversions, so drop the instruction and keep the value on the stack.
+                    def identityStripper = new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, writer) {
+                        @Override
+                        org.objectweb.asm.MethodVisitor visitMethod(int access, String mName, String mDesc, String sig, String[] exc) {
+                            def mv = super.visitMethod(access, mName, mDesc, sig, exc)
+                            return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9, mv) {
+                                @Override
+                                void visitMethodInsn(int opcode, String owner, String name, String desc, boolean itf) {
+                                    if (owner == "net/minecraft/resources/Identifier"
+                                            && ((name == "fromIdentifier" && desc == "(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/resources/Identifier;")
+                                            || (name == "asIdentifier" && desc == "()Lnet/minecraft/resources/Identifier;")))
+                                        return
+                                    super.visitMethodInsn(opcode, owner, name, desc, itf)
+                                }
+                            }
+                        }
+                    }
+                    def visitor = new org.objectweb.asm.commons.ClassRemapper(identityStripper, remapper)
                     reader.accept(visitor, 0)
                     bytes = writer.toByteArray()
                     remapped = true

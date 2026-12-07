@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 /**
@@ -30,6 +31,11 @@ public final class QuasarFuel {
 		LootContext context = new LootContext.Builder(new LootParams.Builder(serverLevel).create(LootContextParamSets.EMPTY))
 			.create(Optional.empty());
 		return ResolvableInt.getFromItem(stack, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
+	}
+
+	/** A COOKING_FUEL component burning for a fixed number of ticks at normal speed (replaces Registrate's burnTime). */
+	public static CookingFuel fuel(int ticks) {
+		return new CookingFuel(new ResolvableInt.Constant(ticks), new ResolvableFloat.Constant(1f));
 	}
 
 	public static boolean isFuel(ItemStack stack) {

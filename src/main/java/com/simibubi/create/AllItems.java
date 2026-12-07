@@ -106,7 +106,7 @@ public class AllItems {
 
 	public static final ItemEntry<Item> CARDBOARD = REGISTRATE.item("cardboard", Item::new)
 		.tag(AllItemTags.CARDBOARD_PLATES.tag, PLATES.tag)
-		.burnTime(1000)
+		.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(1000)))
 		.register();
 
 	public static final ItemEntry<SequencedAssemblyItem>
@@ -123,14 +123,14 @@ public class AllItems {
 	public static final ItemEntry<Item> BLAZE_CAKE = REGISTRATE.item("blaze_cake", Item::new)
 		.tag(AllItemTags.UPRIGHT_ON_BELT.tag)
 		.dataMap(CreateDataMaps.SUPERHEATED_BLAZE_BURNER_FUELS, new BlazeBurnerFuel(3200))
-		.burnTime(6400)
+		.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(6400)))
 		.register();
 
 	public static final ItemEntry<Item> CREATIVE_BLAZE_CAKE =
 		REGISTRATE.item("creative_blaze_cake", Item::new)
 			.properties(p -> p.rarity(Rarity.EPIC))
 			.tag(AllItemTags.UPRIGHT_ON_BELT.tag)
-			.burnTime(Integer.MAX_VALUE)
+			.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(Integer.MAX_VALUE)))
 			.register();
 
 	public static final ItemEntry<Item> BAR_OF_CHOCOLATE = REGISTRATE.item("bar_of_chocolate", Item::new)
@@ -178,7 +178,7 @@ public class AllItems {
 
 	public static final ItemEntry<CardboardSwordItem> CARDBOARD_SWORD =
 		REGISTRATE.item("cardboard_sword", CardboardSwordItem::new)
-			.burnTime(1000)
+			.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(1000)))
 			.properties(p -> p.stacksTo(1))
 			.model(AssetLookup.itemModelWithPartials())
 			.register();
@@ -342,7 +342,7 @@ public class AllItems {
 		CARDBOARD_HELMET = REGISTRATE.item("cardboard_helmet", p -> new CardboardArmorItem(ArmorType.HELMET, p))
 		.properties(p -> p.durability(11 * 4))
 		.tag(ItemTags.HEAD_ARMOR)
-		.burnTime(1000)
+		.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(1000)))
 		.onRegisterAfter(Registries.ITEM, v -> ItemDescription.useKey(v, "item.create.cardboard_armor"))
 		.model(TrimmableArmorModelGenerator::generate)
 		.clientExtension(() -> () -> new CardboardArmorStealthOverlay())
@@ -352,7 +352,7 @@ public class AllItems {
 		REGISTRATE.item("cardboard_chestplate", p -> new CardboardArmorItem(ArmorType.CHESTPLATE, p))
 			.properties(p -> p.durability(16 * 4))
 			.tag(ItemTags.CHEST_ARMOR)
-			.burnTime(1000)
+			.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(1000)))
 			.onRegisterAfter(Registries.ITEM, v -> ItemDescription.useKey(v, "item.create.cardboard_armor"))
 			.model(TrimmableArmorModelGenerator::generate)
 			.register(),
@@ -361,7 +361,7 @@ public class AllItems {
 		REGISTRATE.item("cardboard_leggings", p -> new CardboardArmorItem(ArmorType.LEGGINGS, p))
 			.properties(p -> p.durability(15 * 4))
 			.tag(ItemTags.LEG_ARMOR)
-			.burnTime(1000)
+			.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(1000)))
 			.onRegisterAfter(Registries.ITEM, v -> ItemDescription.useKey(v, "item.create.cardboard_armor"))
 			.model(TrimmableArmorModelGenerator::generate)
 			.register(),
@@ -369,7 +369,7 @@ public class AllItems {
 	CARDBOARD_BOOTS = REGISTRATE.item("cardboard_boots", p -> new CardboardArmorItem(ArmorType.BOOTS, p))
 		.properties(p -> p.durability(13 * 4))
 		.tag(ItemTags.FOOT_ARMOR)
-		.burnTime(1000)
+		.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(1000)))
 		.onRegisterAfter(Registries.ITEM, v -> ItemDescription.useKey(v, "item.create.cardboard_armor"))
 		.model(TrimmableArmorModelGenerator::generate)
 		.register();
