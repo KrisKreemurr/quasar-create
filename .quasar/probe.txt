@@ -1,2 +1,4 @@
-file:data/minecraft/loot_table/blocks/oak_slab.json
-file:data/minecraft/loot_table/blocks/wheat.json
+file:data/minecraft/damage_type/cactus.json
+file:data/minecraft/loot_table/blocks/oak_leaves.json
+file:data/minecraft/loot_table/blocks/copper_ore.json
+file:data/minecraft/loot_table/blocks/chest.json
