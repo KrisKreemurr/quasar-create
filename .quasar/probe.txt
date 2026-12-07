@@ -1,1 +1,5 @@
-file:data/minecraft/advancement/recipes/building_blocks/oak_slab.json
+file:data/minecraft/recipe/oak_slab.json
+file:data/minecraft/recipe/andesite_slab_from_andesite_stonecutting.json
+file:data/minecraft/recipe/iron_ingot_from_smelting_raw_iron.json
+file:data/minecraft/recipe/netherite_sword_smithing.json
+file:data/minecraft/recipe/oak_planks.json
