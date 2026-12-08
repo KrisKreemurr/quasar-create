@@ -847,7 +847,9 @@ public class Carriage {
 					.getLevel(other.getKey());
 				if (level == null)
 					continue;
-				sp.teleportTo(level, loc.x, loc.y, loc.z, Set.of(), sp.getYRot(), sp.getXRot(), false);
+				// Quasar: seamless crossing through Immersive Portals when it's installed
+				if (!com.simibubi.create.content.trains.track.ImmersivePortalTracks.teleportPlayer(sp, level, loc))
+					sp.teleportTo(level, loc.x, loc.y, loc.z, Set.of(), sp.getYRot(), sp.getXRot(), false);
 				sp.setPortalCooldown();
 				AllAdvancements.TRAIN_PORTAL.awardTo(sp);
 			}

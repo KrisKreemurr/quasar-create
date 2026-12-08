@@ -49,6 +49,36 @@ public final class ImmersivePortalTracks {
 		Create.LOGGER.info("[Quasar] Train track through Immersive Portals portals enabled");
 	}
 
+	private static Method portalApiTeleport;
+	private static boolean teleportLookupDone;
+
+	/**
+	 * Moves a riding player to the carriage's part in another dimension through Immersive Portals' own teleport
+	 * (seamless, no loading screen). Vanilla's dimension change confuses Immersive Portals' client worlds and left the
+	 * player stuck on "Loading terrain". Returns false if Immersive Portals isn't there (caller teleports the vanilla way).
+	 */
+	public static boolean teleportPlayer(net.minecraft.server.level.ServerPlayer player, ServerLevel target, Vec3 pos) {
+		if (!teleportLookupDone) {
+			teleportLookupDone = true;
+			try {
+				Class<?> api = Class.forName("qouteall.imm_ptl.core.api.PortalAPI", false,
+					ImmersivePortalTracks.class.getClassLoader());
+				portalApiTeleport = api.getMethod("teleportEntity", Entity.class, ServerLevel.class, Vec3.class);
+			} catch (Throwable t) {
+				portalApiTeleport = null;
+			}
+		}
+		if (portalApiTeleport == null)
+			return false;
+		try {
+			portalApiTeleport.invoke(null, player, target, pos);
+			return true;
+		} catch (Throwable t) {
+			Create.LOGGER.warn("[Quasar] Immersive Portals teleport failed, using the vanilla one", t);
+			return false;
+		}
+	}
+
 	@Nullable
 	private static PortalTrackProvider.Exit findExit(ServerLevel level, BlockFace inboundTrack) {
 		try {
