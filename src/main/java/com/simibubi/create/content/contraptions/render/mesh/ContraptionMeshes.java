@@ -184,9 +184,11 @@ public final class ContraptionMeshes {
 				verts += mesh.vertexCount;
 			}
 		}
-		if (count == 0 && buildsShown == 0)
+		int curves = com.simibubi.create.content.trains.track.TrackCurveMeshes.curveCount();
+		if (count == 0 && buildsShown == 0 && curves == 0)
 			return null;
-		return String.format(java.util.Locale.ROOT, "Create contraptions: %d cached meshes, %dk vertices on GPU, %d rebuilds in 2 s (%.2f ms each)",
-			count, verts / 1000, buildsShown, buildsShown == 0 ? 0 : buildNanosShown / 1e6 / buildsShown);
+		return String.format(java.util.Locale.ROOT, "Create contraptions: %d cached meshes, %d vertices on GPU, %d rebuilds in 2 s (%.2f ms each) | curved track baked: %d %s",
+			count, verts, buildsShown, buildsShown == 0 ? 0 : buildNanosShown / 1e6 / buildsShown, curves,
+			com.simibubi.create.content.trains.track.TrackCurveMeshes.enabled ? "" : "(OFF, see log)");
 	}
 }

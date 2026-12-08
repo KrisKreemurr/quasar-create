@@ -230,13 +230,18 @@ public class TrackBlockEntity extends SmartBlockEntity implements TransformableB
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
+		// Quasar: curved track is baked into chunk meshes; tell the baker which sections to rebuild
+		if (clientPacket)
+			TrackCurveMeshes.beforeChange(this);
 		connections.clear();
 		for (Tag t : tag.getListOrEmpty("Connections")) {
 			if (!(t instanceof CompoundTag))
-				return;
+				break;
 			BezierConnection connection = new BezierConnection((CompoundTag) t, worldPosition);
 			connections.put(connection.getKey(), connection);
 		}
+		if (clientPacket)
+			TrackCurveMeshes.afterChange(this);
 		boolean smoothingPreviously = tilt.smoothingAngle.isPresent();
 		tilt.smoothingAngle = tag.contains("Smoothing")
 			? Optional.of(tag.getDoubleOr("Smoothing", 0))
@@ -342,8 +347,10 @@ public class TrackBlockEntity extends SmartBlockEntity implements TransformableB
 	@Override
 	public void invalidate() {
 		super.invalidate();
-		if (level.isClientSide())
+		if (level.isClientSide()) {
 			removeFromCurveInteraction();
+			TrackCurveMeshes.removed(this);
+		}
 	}
 
 	@Override

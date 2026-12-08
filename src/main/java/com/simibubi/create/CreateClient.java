@@ -130,6 +130,7 @@ public class CreateClient {
 		modEventBus.addListener(AllBlockEntityRenderers::register);
 		// RegisterFeatureRenderersEvent is a game-bus event in 26.3 (not a mod-bus event)
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.simibubi.create.content.contraptions.render.mesh.ContraptionMeshes::register);
+		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.simibubi.create.content.trains.track.TrackCurveMeshes::onAddSectionGeometry);
 		modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers event) ->
 			com.simibubi.create.content.equipment.armor.BacktankArmorLayer.register(event));
 		modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers event) ->

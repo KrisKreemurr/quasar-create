@@ -71,6 +71,8 @@ public class TrackRenderer extends SafeBlockEntityRenderer<TrackBlockEntity> {
 			return;
 		if (VisualizationManager.supportsVisualization(be.getLevel()))
 			return;
+		if (TrackCurveMeshes.bakes(be))
+			return; // Quasar: baked into the chunk mesh
 		Level level = level(be);
 		be.connections.values()
 			.forEach(bc -> submitBezierTurn(level, bc, ms, collector, this, cameraRenderState.pos));
