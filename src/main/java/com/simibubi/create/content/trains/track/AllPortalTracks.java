@@ -97,6 +97,7 @@ public class AllPortalTracks {
 	 */
 	public static void registerDefaults() {
 		tryRegisterSimpleInteraction(Blocks.NETHER_PORTAL, Level.NETHER);
+		ImmersivePortalTracks.register(); // Quasar: Quasar Portals / Immersive Portals
 
 		if (Mods.AETHER.isLoaded()) {
 			tryRegisterSimpleInteraction(Mods.AETHER.rl("aether_portal"), Mods.AETHER.rl("the_aether"));
