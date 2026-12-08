@@ -117,10 +117,7 @@ public class CarriageSounds {
 		approachFactor.tickChaser();
 		seatCrossfade.tickChaser();
 
-		minecartEsqueSound = playIfMissing(mc, minecartEsqueSound, AllSoundEvents.TRAIN.getMainEvent());
-		sharedWheelSound = playIfMissing(mc, sharedWheelSound, closestBogeySound);
-		sharedWheelSoundSeated = playIfMissing(mc, sharedWheelSoundSeated, AllSoundEvents.TRAIN3.getMainEvent());
-
+		// Quasar: the looping sounds are started in submitSharedSoundVolume, only while audible
 		float volume = Math.min(Math.min(speedFactor.getValue(), distanceFactor.getValue() / 100),
 			approachFactor.getValue() / 300 + .0125f);
 
@@ -151,7 +148,8 @@ public class CarriageSounds {
 		float pitch = Mth.clamp(speedFactor.getValue() * 2 + .25f, .75f, 1.95f) - pitchModifier;
 //		float pitch2 = Mth.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
 
-		minecartEsqueSound.setPitch(pitch * 1.5f);
+		if (minecartEsqueSound != null)
+			minecartEsqueSound.setPitch(pitch * 1.5f);
 
 		volume = Math.min(volume, distanceFactor.getValue() / 1000);
 
@@ -220,7 +218,7 @@ public class CarriageSounds {
 	}
 
 	private LoopingSound playIfMissing(Minecraft mc, LoopingSound loopingSound, SoundEvent sound, boolean continuouslyShowSubtitle) {
-		if (loopingSound == null) {
+		if (loopingSound == null || loopingSound.isStopped()) {
 			loopingSound = new LoopingSound(sound, SoundSource.NEUTRAL, continuouslyShowSubtitle);
 			mc.getSoundManager()
 				.play(loopingSound);
@@ -228,18 +226,28 @@ public class CarriageSounds {
 		return loopingSound;
 	}
 
+	// Quasar: below this the train's looping sounds are stopped instead of kept playing at ~0 volume
+	// (a parked train kept three silent loops alive; sound mods still traced and logged them)
+	private static final float SILENT = 0.002f;
+
 	public void submitSharedSoundVolume(Vec3 location, float volume) {
+		boolean firstThisTick = tick != prevSharedTick;
+		if (firstThisTick)
+			prevSharedTick = tick;
+
+		if (volume < SILENT) {
+			if (firstThisTick)
+				stopLoops();
+			return;
+		}
+
 		Minecraft mc = Minecraft.getInstance();
 		minecartEsqueSound = playIfMissing(mc, minecartEsqueSound, AllSoundEvents.TRAIN.getMainEvent());
 		sharedWheelSound = playIfMissing(mc, sharedWheelSound, closestBogeySound);
 		sharedWheelSoundSeated = playIfMissing(mc, sharedWheelSoundSeated, AllSoundEvents.TRAIN3.getMainEvent());
 
-		boolean approach = true;
-
-		if (tick != prevSharedTick) {
-			prevSharedTick = tick;
-			approach = false;
-		} else if (sharedWheelSound.getVolume() > volume)
+		boolean approach = !firstThisTick;
+		if (approach && sharedWheelSound.getVolume() > volume)
 			return;
 
 		Vec3 currentLoc = new Vec3(minecartEsqueSound.getX(), minecartEsqueSound.getY(), minecartEsqueSound.getZ());
@@ -252,7 +260,21 @@ public class CarriageSounds {
 		finalizeSharedVolume(volume);
 	}
 
+	private void stopLoops() {
+		if (minecartEsqueSound != null)
+			minecartEsqueSound.stopSound();
+		if (sharedWheelSound != null)
+			sharedWheelSound.stopSound();
+		if (sharedWheelSoundSeated != null)
+			sharedWheelSoundSeated.stopSound();
+		minecartEsqueSound = null;
+		sharedWheelSound = null;
+		sharedWheelSoundSeated = null;
+	}
+
 	public void finalizeSharedVolume(float volume) {
+		if (minecartEsqueSound == null || sharedWheelSound == null || sharedWheelSoundSeated == null)
+			return;
 		float crossfade = seatCrossfade.getValue();
 		minecartEsqueSound.setVolume((1 - crossfade * .65f) * volume / 2);
 		volume = Math.min(volume, Math.max((speedFactor.getValue() - .25f) / 4 + 0.01f, 0));

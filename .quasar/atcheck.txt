@@ -52,3 +52,5 @@ net.minecraft.world.level.saveddata.maps.MapItemSavedData checkBanners - req Map
 net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction run - req EnchantedCountIncreaseFunctionMixin.java
 net.minecraft.client.Camera alignWithEntity net/minecraft/client/Camera.setPosition opt CameraMixin.java
 net.minecraft.client.renderer.entity.EntityRenderer createRenderState - req ContraptionPassengerRenderMixin.java
+net.minecraft.server.network.ServerGamePacketListenerImpl handleMoveVehicle net/minecraft/network/protocol/PacketUtils.ensureRunningOnSameThread req ContraptionVehicleMoveMixin.java
+net.minecraft.client.multiplayer.ClientPacketListener handleMoveVehicle net/minecraft/network/protocol/PacketUtils.ensureRunningOnSameThread req ContraptionVehicleSnapMixin.java
