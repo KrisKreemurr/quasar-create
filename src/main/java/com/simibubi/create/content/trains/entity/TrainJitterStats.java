@@ -36,11 +36,15 @@ public final class TrainJitterStats {
 	private static int frames;
 	private static double drawnMin = Double.MAX_VALUE, drawnMax;
 	private static double shakeMax;
+	private static double camMin = Double.MAX_VALUE, camMax;
+	private static int orderSlips, otherPass;
+	private static int lastTickDiff = Integer.MIN_VALUE;
 
 	// per-frame state
 	private static double lastFrameTime = Double.NaN;
 	private static Vec3 lastDrawn;
 	private static Vec3 lastOffset;
+	private static Vec3 lastCam;
 
 	private static String line;
 
@@ -76,6 +80,8 @@ public final class TrainJitterStats {
 		lastFrameTime = Double.NaN;
 		lastDrawn = null;
 		lastOffset = null;
+		lastCam = null;
+		lastTickDiff = Integer.MIN_VALUE;
 		return true;
 	}
 
@@ -84,6 +90,14 @@ public final class TrainJitterStats {
 		if (!select(e))
 			return;
 		double step = Math.sqrt(e.distanceToSqr(e.xo, e.yo, e.zo));
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player != null) {
+			// carriage and player each tick once per client tick; a changed difference = one of them ticked twice or skipped
+			int diff = player.tickCount - e.tickCount;
+			if (lastTickDiff != Integer.MIN_VALUE && diff != lastTickDiff)
+				orderSlips++;
+			lastTickDiff = diff;
+		}
 		ticks++;
 		stepSum += step;
 		stepMin = Math.min(stepMin, step);
@@ -101,23 +115,32 @@ public final class TrainJitterStats {
 	public static void onFrame(CarriageContraptionEntity e, float partialTicks) {
 		if (tracked.get() != e)
 			return;
-		double time = e.level().getGameTime() + partialTicks;
+		Minecraft mc = Minecraft.getInstance();
+		float main = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		float mainNoFreeze = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+		if (partialTicks != main && partialTicks != mainNoFreeze) {
+			otherPass++; // drawn by another pass (portal view, shadows) with its own timing
+			return;
+		}
+		double time = e.tickCount + partialTicks;
 		if (time == lastFrameTime)
-			return; // same frame drawn again (portal view, shadow pass)
+			return; // same frame drawn again
 		Vec3 drawn = new Vec3(Mth.lerp(partialTicks, e.xOld, e.getX()), Mth.lerp(partialTicks, e.yOld, e.getY()),
 			Mth.lerp(partialTicks, e.zOld, e.getZ()));
-		Vec3 offset = null;
-		if (riding) {
-			Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
-			offset = drawn.subtract(cam);
-		}
+		Vec3 cam = mc.gameRenderer.mainCamera().position();
+		Vec3 offset = riding ? drawn.subtract(cam) : null;
 		if (lastDrawn != null && !Double.isNaN(lastFrameTime)) {
 			double dt = time - lastFrameTime;
 			if (dt > 1e-4 && dt < 2) {
-				double speed = drawn.distanceTo(lastDrawn) / dt;
 				frames++;
+				double speed = drawn.distanceTo(lastDrawn) / dt;
 				drawnMin = Math.min(drawnMin, speed);
 				drawnMax = Math.max(drawnMax, speed);
+				if (riding && lastCam != null) {
+					double camSpeed = cam.distanceTo(lastCam) / dt;
+					camMin = Math.min(camMin, camSpeed);
+					camMax = Math.max(camMax, camSpeed);
+				}
 				if (offset != null && lastOffset != null)
 					shakeMax = Math.max(shakeMax, offset.distanceTo(lastOffset));
 			}
@@ -125,6 +148,7 @@ public final class TrainJitterStats {
 		lastFrameTime = time;
 		lastDrawn = drawn;
 		lastOffset = offset;
+		lastCam = cam;
 		rotateIfDue();
 	}
 
@@ -146,11 +170,14 @@ public final class TrainJitterStats {
 			if (avg > 0.01)
 				sb.append(String.format(Locale.ROOT, " (±%.0f%%)", 50 * (stepMax - stepMin) / avg));
 		}
+		sb.append(String.format(Locale.ROOT, ", tick slips %d", orderSlips));
 		if (frames > 0)
-			sb.append(String.format(Locale.ROOT, ", drawn %.2f-%.2f b/t", drawnMin, drawnMax));
-		if (riding && frames > 0)
-			sb.append(String.format(Locale.ROOT, ", seat shake %.0f mm", shakeMax * 1000));
-		sb.append(String.format(Locale.ROOT, ", syncs %.1f/s, server speed %.2f", syncs / seconds,
+			sb.append(String.format(Locale.ROOT, " | frames: train %.2f-%.2f b/t", drawnMin, drawnMax));
+		if (riding && frames > 0 && camMax > 0)
+			sb.append(String.format(Locale.ROOT, ", camera %.2f-%.2f b/t, seat shake %.0f mm", camMin, camMax,
+				shakeMax * 1000));
+		sb.append(String.format(Locale.ROOT, ", other passes %.0f/s |", otherPass / seconds));
+		sb.append(String.format(Locale.ROOT, " syncs %.1f/s, server speed %.2f", syncs / seconds,
 			ServerSpeedProvider.get()));
 		line = sb.toString();
 		resetWindow();
@@ -168,6 +195,10 @@ public final class TrainJitterStats {
 		drawnMin = Double.MAX_VALUE;
 		drawnMax = 0;
 		shakeMax = 0;
+		camMin = Double.MAX_VALUE;
+		camMax = 0;
+		orderSlips = 0;
+		otherPass = 0;
 	}
 
 	/** F3 line, or null when no carriage is near. */
