@@ -126,10 +126,11 @@ public class CarriageSounds {
 
 		if (entity.carriageIndex == 0) {
 			float v = volume * (1 - seatCrossfade.getValue() * .35f) * .75f;
-			if ((3 + tick) % 4 == 0)
+			// Quasar: no steam puffs from a parked train (were played at ~0 volume every 4 ticks)
+			if (v > 0.005f && (3 + tick) % 4 == 0)
 				AllSoundEvents.STEAM.playAt(entity.level(), soundLocation, v * ((tick + 7) % 8 == 0 ? 0.75f : .45f),
 					1.17f, false);
-			if (tick % 16 == 0)
+			if (v > 0.005f && tick % 16 == 0)
 				AllSoundEvents.STEAM.playAt(entity.level(), soundLocation, v * 1.5f, .8f, false);
 		}
 
