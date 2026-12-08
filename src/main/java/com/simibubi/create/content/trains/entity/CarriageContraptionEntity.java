@@ -143,6 +143,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 			if (carriage == null)
 				return;
 			carriageData.apply(this, carriage);
+			TrainJitterStats.onSync(this);
 		}
 	}
 
@@ -289,6 +290,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		zOld = zo = getZ();
 
 		dce.alignEntity(this);
+		TrainJitterStats.onClientTick(this); // Quasar: F3 train smoothness line
 
 		if (sounds == null)
 			sounds = new CarriageSounds(this);

@@ -21,6 +21,13 @@ public class CarriageContraptionEntityRenderer extends ContraptionEntityRenderer
 	}
 
 	@Override
+	public void extractRenderState(CarriageContraptionEntity entity, ContraptionRenderState<CarriageContraptionEntity> state,
+		float partialTicks) {
+		super.extractRenderState(entity, state, partialTicks);
+		TrainJitterStats.onFrame(entity, partialTicks); // Quasar: F3 train smoothness line
+	}
+
+	@Override
 	public boolean shouldRender(CarriageContraptionEntity entity, Frustum clippingHelper, double cameraX,
 		double cameraY, double cameraZ, float partialTick) {
 		Carriage carriage = entity.getCarriage();
