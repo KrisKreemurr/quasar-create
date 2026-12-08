@@ -81,7 +81,7 @@ public class ContraptionCollider {
 		CollisionList denseViableColliders = new CollisionList();
 
 		List<Entity> entitiesWithinAABB = world.getEntitiesOfClass(Entity.class, bounds.inflate(2)
-			.expandTowards(0, 32, 0), contraptionEntity::canCollideWith);
+			.expandTowards(0, 32, 0), e -> contraptionEntity.canCollideWith(e) && !isImmovable(e));
 		for (Entity entity : entitiesWithinAABB) {
 			if (!entity.isAlive() || world.tickRateManager().isEntityFrozen(entity))
 				continue;
@@ -557,6 +557,19 @@ public class ContraptionCollider {
 		}
 
 		return false;
+	}
+
+	// Quasar: things a moving contraption must never shove (Immersive Portals' portals are entities too)
+	private static final java.util.Map<Class<?>, Boolean> IMMOVABLE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	public static boolean isImmovable(Entity entity) {
+		return IMMOVABLE.computeIfAbsent(entity.getClass(), c -> {
+			for (Class<?> k = c; k != null; k = k.getSuperclass())
+				if (k.getName()
+					.equals("qouteall.imm_ptl.core.portal.Portal"))
+					return true;
+			return false;
+		});
 	}
 
 	public static boolean isCollidingWithWorld(Level world, TranslatingContraption contraption, BlockPos anchor,
