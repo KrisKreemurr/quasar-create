@@ -47,7 +47,8 @@ public record ContraptionSeatMappingPacket(int entityId, Map<UUID, Integer> mapp
 						.put("ContraptionDismountLocation", VecHelper.writeNBT(transformedVector));
 		}
 
-		contraptionEntity.getContraption().setSeatMapping(mapping);
+		if (contraptionEntity.getContraption() != null)
+			contraptionEntity.getContraption().setSeatMapping(mapping);
 	}
 
 	@Override
