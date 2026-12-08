@@ -1,9 +1,0 @@
-body:com.mojang.blaze3d.vertex.VertexConsumer:putBlockBakedQuad
-body:net.minecraft.client.renderer.rendertype.RenderTypes:createMovingBlockSetup
-grep:com.mojang.blaze3d.systems.RenderSystem:getDevice|tryGetDevice
-class:com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer
-class:com.mojang.blaze3d.vertex.MeshData$DrawState
-grep:net.minecraft.client.renderer.RenderPipelines:MOVING|BLOCK
-body:net.minecraft.client.renderer.StagedVertexBuffer$ExecuteInfo:indexBuffer
-grep:net.minecraft.client.Minecraft:useAmbientOcclusion|getBlockColors|ambient
-grep:net.minecraft.client.renderer.block.BlockModelLighter:static

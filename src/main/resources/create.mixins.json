@@ -48,6 +48,7 @@
     "IntegratedServerChatThreadMixin",
     "accessor.EntityRenderDispatcherAccessor",
     "accessor.FontAccessor",
+    "accessor.RenderTypeAccessor",
     "accessor.HudAccessor",
     "accessor.MinecraftAccessor",
     "accessor.MouseHandlerAccessor",

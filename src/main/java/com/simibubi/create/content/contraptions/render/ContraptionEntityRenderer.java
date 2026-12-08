@@ -138,8 +138,13 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity>
 		VirtualRenderWorld renderWorld = clientContraption.getRenderLevel();
 		ms.pushPose();
 		entity.applyLocalTransforms(ms, state.partialTicks);
-		if (!CreateVisualizationManager.supportsVisualization(entity.level()))
-			submitStructure(entity, renderWorld, clientContraption.getRenderedBlocks(), ms, collector, state.partialTicks);
+		if (!CreateVisualizationManager.supportsVisualization(entity.level())) {
+			// Quasar: blocks come from a mesh cached on the GPU; the old per-frame path is the fallback
+			if (!com.simibubi.create.content.contraptions.render.mesh.ContraptionMeshes.submit(entity, renderWorld,
+				clientContraption, ContraptionEntityRenderer::renderStateFor,
+				getRealLevelLight(entity, BlockPos.ZERO, state.partialTicks), ms, collector))
+				submitStructure(entity, renderWorld, clientContraption.getRenderedBlocks(), ms, collector, state.partialTicks);
+		}
 		submitBlockEntities(entity, renderWorld, clientContraption, ms, collector, cameraRenderState,
 			state.partialTicks);
 		submitActors(entity, renderWorld, contraption, ms, collector, state.partialTicks);
@@ -198,6 +203,12 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity>
 		int virtualLight = LightCoordsUtil.getLightCoords(renderWorld, localPos);
 		int realLight = getRealLevelLight(entity, localPos, partialTicks);
 		return maxLight(virtualLight, realLight);
+	}
+
+	private static BlockState renderStateFor(BlockState state) {
+		if (MovementBehaviour.REGISTRY.get(state) instanceof ControlsMovementBehaviour)
+			return renderStateForControls(state);
+		return state;
 	}
 
 	private static BlockState renderStateForControls(BlockState state) {
