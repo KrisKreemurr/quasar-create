@@ -234,7 +234,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			return null;
 		double ySize = passenger.getBoundingBox()
 			.getYsize();
-		float seatOffset = SeatEntity.getCustomEntitySeatOffset(passenger);
+		double seatOffset = SeatEntity.getCustomEntitySeatOffset(passenger);
 		Vec3 local = Vec3.atLowerCornerOf(seat)
 			.add(.5, -passenger.getVehicleAttachmentPoint(this).y + ySize + .125 - seatOffset, .5);
 		Vec3 now = toGlobalVector(local, partialTicks, false);
