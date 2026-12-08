@@ -221,6 +221,30 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			transformedVector.y + SeatEntity.getCustomEntitySeatOffset(passenger) + offset, transformedVector.z);
 	}
 
+	/**
+	 * Quasar: where a seated passenger's feet are drawn this frame. Uses the interpolated anchor (getPassengerPosition
+	 * uses the current one) so the camera and the passenger's body move exactly with the drawn contraption, whatever
+	 * order things ticked in. Returns null when the passenger has no seat.
+	 */
+	public Vec3 getRenderPassengerFeet(Entity passenger, float partialTicks) {
+		if (contraption == null || passenger instanceof OrientedContraptionEntity)
+			return null;
+		BlockPos seat = contraption.getSeatOf(passenger.getUUID());
+		if (seat == null)
+			return null;
+		double ySize = passenger.getBoundingBox()
+			.getYsize();
+		float seatOffset = SeatEntity.getCustomEntitySeatOffset(passenger);
+		Vec3 local = Vec3.atLowerCornerOf(seat)
+			.add(.5, -passenger.getVehicleAttachmentPoint(this).y + ySize + .125 - seatOffset, .5);
+		Vec3 now = toGlobalVector(local, partialTicks, false);
+		Vec3 before = toGlobalVector(local, partialTicks, true);
+		return before.lerp(now, partialTicks)
+			.add(VecHelper.getCenterOf(BlockPos.ZERO))
+			.subtract(0.5, ySize, 0.5)
+			.add(0, seatOffset - 1 / 8f, 0);
+	}
+
 	public Vec3 getPassengerPosition(Entity passenger, float partialTicks) {
 		if (contraption == null)
 			return null;
