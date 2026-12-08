@@ -45,6 +45,8 @@ public final class TrainJitterStats {
 	private static Vec3 lastDrawn;
 	private static Vec3 lastOffset;
 	private static Vec3 lastCam;
+	private static long lastFrameNanos;
+	private static int timingJumps;
 
 	private static String line;
 
@@ -105,6 +107,21 @@ public final class TrainJitterStats {
 		rotateIfDue();
 	}
 
+	private static int outsideMoves;
+	private static int outsideLogged;
+
+	/** Called when something moves a client carriage outside its own tick. Logs the first few with a stack trace. */
+	public static void onOutsideMove(CarriageContraptionEntity e, double dx, double dy, double dz) {
+		if (tracked.get() == e)
+			outsideMoves++;
+		if (outsideLogged < 5) {
+			outsideLogged++;
+			com.simibubi.create.Create.LOGGER.warn("[Quasar train debug] carriage {} moved {} blocks outside its tick on thread '{}'",
+				e.getId(), String.format(Locale.ROOT, "%.3f", Math.sqrt(dx * dx + dy * dy + dz * dz)),
+				Thread.currentThread().getName(), new Throwable("who moved the carriage"));
+		}
+	}
+
 	/** Called when the server's carriage position update arrives. */
 	public static void onSync(CarriageContraptionEntity e) {
 		if (tracked.get() == e)
@@ -131,6 +148,11 @@ public final class TrainJitterStats {
 		Vec3 offset = riding ? drawn.subtract(cam) : null;
 		if (lastDrawn != null && !Double.isNaN(lastFrameTime)) {
 			double dt = time - lastFrameTime;
+			long nowNanos = System.nanoTime();
+			// game time (ticks + partial) should advance like the wall clock at 20 ticks/s
+			double expected = (nowNanos - lastFrameNanos) / 50_000_000.0;
+			if (lastFrameNanos != 0 && Math.abs(dt - expected) > 0.25)
+				timingJumps++;
 			if (dt > 1e-4 && dt < 2) {
 				frames++;
 				double speed = drawn.distanceTo(lastDrawn) / dt;
@@ -149,6 +171,7 @@ public final class TrainJitterStats {
 		lastDrawn = drawn;
 		lastOffset = offset;
 		lastCam = cam;
+		lastFrameNanos = System.nanoTime();
 		rotateIfDue();
 	}
 
@@ -170,7 +193,8 @@ public final class TrainJitterStats {
 			if (avg > 0.01)
 				sb.append(String.format(Locale.ROOT, " (±%.0f%%)", 50 * (stepMax - stepMin) / avg));
 		}
-		sb.append(String.format(Locale.ROOT, ", tick slips %d", orderSlips));
+		sb.append(String.format(Locale.ROOT, ", tick slips %d, moved outside tick %d, timing jumps %d", orderSlips,
+			outsideMoves, timingJumps));
 		if (frames > 0)
 			sb.append(String.format(Locale.ROOT, " | frames: train %.2f-%.2f b/t", drawnMin, drawnMax));
 		if (riding && frames > 0 && camMax > 0)
@@ -199,6 +223,8 @@ public final class TrainJitterStats {
 		camMax = 0;
 		orderSlips = 0;
 		otherPass = 0;
+		outsideMoves = 0;
+		timingJumps = 0;
 	}
 
 	/** F3 line, or null when no carriage is near. */

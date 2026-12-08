@@ -187,8 +187,28 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		return entity;
 	}
 
+	// Quasar: debug — find what moves the client carriage between its own ticks (train shake)
+	private boolean quasar$inTick;
+
+	@Override
+	public void setPos(double x, double y, double z) {
+		if (!quasar$inTick && level() != null && level().isClientSide() && validForRender && !firstPositionUpdate
+			&& (x != getX() || y != getY() || z != getZ()))
+			TrainJitterStats.onOutsideMove(this, x - getX(), y - getY(), z - getZ());
+		super.setPos(x, y, z);
+	}
+
 	@Override
 	public void tick() {
+		quasar$inTick = true;
+		try {
+			quasar$tick();
+		} finally {
+			quasar$inTick = false;
+		}
+	}
+
+	private void quasar$tick() {
 		super.tick();
 
 		if (contraption instanceof CarriageContraption cc)
