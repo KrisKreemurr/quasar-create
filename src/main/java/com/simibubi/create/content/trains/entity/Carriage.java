@@ -789,6 +789,10 @@ public class Carriage {
 					if (!passengerDimension.equals(sLevel.dimension()) && passenger instanceof ServerPlayer sp)
 						continue;
 					cce.addSittingPassenger(passenger, seatId);
+					// Quasar: a rider who just came through a portal may never have been shown this carriage
+					// (it spawned while they were still on the other side), so send it to them again
+					if (passenger instanceof ServerPlayer sp)
+						resendTo(sLevel, cce, sp);
 				}
 
 				loadedPassengers.add(seatId);
@@ -818,6 +822,19 @@ public class Carriage {
 				passenger.discard();
 			}
 
+		}
+
+		private static void resendTo(ServerLevel sLevel, Entity entity, ServerPlayer sp) {
+			try {
+				Object tracked = ((com.simibubi.create.foundation.mixin.accessor.ChunkMapAccessor) sLevel.getChunkSource().chunkMap)
+					.create$getEntityMap()
+					.get(entity.getId());
+				if (tracked instanceof com.simibubi.create.foundation.mixin.accessor.TrackedEntityAccessor t) {
+					t.create$removePlayer(sp);
+					t.create$updatePlayer(sp);
+				}
+			} catch (Throwable ignored) {
+			}
 		}
 
 		private void dismountPlayer(ServerLevel sLevel, ServerPlayer sp, Integer seat, boolean capture) {

@@ -21,6 +21,8 @@
     "SmithingMenuMixin",
     "WaterWheelFluidSpreadMixin",
     "accessor.BlockBehaviourAccessor",
+    "accessor.ChunkMapAccessor",
+    "accessor.TrackedEntityAccessor",
     "accessor.BlockLootSubProviderAccessor",
     "accessor.ConcretePowderBlockAccessor",
     "accessor.CropBlockAccessor",
