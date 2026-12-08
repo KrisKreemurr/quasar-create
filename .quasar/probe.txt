@@ -1,0 +1,16 @@
+body:net.minecraft.server.network.ServerGamePacketListenerImpl:handleMoveVehicle
+body:net.minecraft.client.multiplayer.ClientPacketListener:handleMoveVehicle
+body:net.minecraft.client.player.LocalPlayer:sendPosition
+body:net.minecraft.client.multiplayer.ClientLevel:tickEntities
+body:net.minecraft.client.multiplayer.ClientLevel:tickNonPassenger
+body:net.minecraft.client.multiplayer.ClientLevel:tickPassenger
+body:net.minecraft.world.entity.Entity:isLocalInstanceAuthoritative
+body:net.minecraft.world.entity.Entity:isClientAuthoritative
+body:net.minecraft.world.entity.Entity:canSimulateMovement
+body:net.minecraft.world.entity.Entity:rideTick
+body:net.minecraft.world.entity.Entity:setOldPosAndRot
+body:net.minecraft.world.entity.Entity:setOldPos
+grep:net.minecraft.client.Camera:void|Vec3
+body:net.minecraft.client.multiplayer.ClientPacketListener:handleMoveEntity
+body:net.minecraft.client.multiplayer.ClientPacketListener:handleTeleportEntity
+body:net.minecraft.client.multiplayer.ClientPacketListener:handleEntityPositionSync
