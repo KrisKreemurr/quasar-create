@@ -74,8 +74,12 @@ public class OpenCreateMenuButton extends Button {
 	}
 
 	public static class OpenConfigButtonHandler {
+		private static final boolean QUASAR_MOVED_TO_VIDEO_SETTINGS = true;
 
 		public static void onGuiInit(ScreenEvent.Init.Post event) {
+			// Quasar MC: the Create menu moved to Video Settings (a "Create" page in the sidebar); no goggles button
+			// on the title or pause screen any more.
+			if (QUASAR_MOVED_TO_VIDEO_SETTINGS) return;
 			Screen screen = event.getScreen();
 
 			MenuRows menu;
