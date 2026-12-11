@@ -49,7 +49,8 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 
 	public static final String CURSEFORGE_LINK = "https://www.curseforge.com/minecraft/mc-mods/create";
 	public static final String MODRINTH_LINK = "https://modrinth.com/mod/create";
-	public static final String ISSUE_TRACKER_LINK = "https://github.com/Creators-of-Create/Create/issues";
+	// Quasar MC: issues in this build go to the Quasar MC fork (most fixes and breakage are ours); support still goes to Create's team
+	public static final String ISSUE_TRACKER_LINK = "https://github.com/KrisKreemurr/quasar-create/issues";
 	public static final String SUPPORT_LINK = "https://github.com/Creators-of-Create/Create/wiki/Supporting-the-Project";
 
 	protected final Screen parent;
@@ -166,11 +167,13 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 			b -> linkTo(MODRINTH_LINK),
 			Tooltip.create(MODRINTH_TOOLTIP)));
 
-		addRenderableWidget(Button.builder(CreateLang.translateDirect("menu.report_bugs"), $ -> linkTo(ISSUE_TRACKER_LINK))
+		addRenderableWidget(Button.builder(Component.literal("Report Issues"), $ -> linkTo(ISSUE_TRACKER_LINK))
 			.bounds(center + 2, yStart + 68, bShortWidth, bHeight)
+			.tooltip(Tooltip.create(Component.literal("Quasar MC's Create (this build is heavily changed, so issues go to the Quasar MC fork)")))
 			.build());
-		addRenderableWidget(Button.builder(CreateLang.translateDirect("menu.support"), $ -> linkTo(SUPPORT_LINK))
+		addRenderableWidget(Button.builder(Component.literal("Support Create"), $ -> linkTo(SUPPORT_LINK))
 			.bounds(center - 100, yStart + 68, bShortWidth, bHeight)
+			.tooltip(Tooltip.create(Component.literal("Support the Create team, who made Create")))
 			.build());
 	}
 
