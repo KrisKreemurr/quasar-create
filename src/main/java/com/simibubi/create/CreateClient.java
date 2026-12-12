@@ -135,6 +135,10 @@ public class CreateClient {
 			var registrar = new com.simibubi.create.foundation.render.BlockEntityRendererRegistrar(event);
 			if (registrar.isBlockEntityRendererRegistry())
 				AllBlockEntityRenderers.register(registrar);
+			// 26.4: entity renderers likewise (see AllEntityTypes.RENDERERS).
+			if (event.getRegistryKey().equals(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER))
+				registerEntityRenderers(event);
+			AllMenuTypes.registerScreens(event); // 26.4: menu screens are a client registry
 			// 26.4: map decoration renderers are a NeoForge client registry keyed by decoration type.
 			event.register(net.neoforged.neoforge.client.registries.NeoForgeClientRegistries.Keys.MAP_DECORATION_RENDERER,
 				AllMapDecorationTypes.STATION_MAP_DECORATION.unwrapKey().orElseThrow().identifier(),
@@ -191,6 +195,17 @@ public class CreateClient {
 		event.registerBlock(copycatExtensions, AllBlocks.COPYCAT_PANEL.get(), AllBlocks.COPYCAT_STEP.get());
 		// Invisible wheel parts have an air model and must not emit terrain fragments.
 		event.registerBlock(new WaterWheelStructuralBlock.RenderProperties(), AllBlocks.WATER_WHEEL_STRUCTURAL.get());
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private static void registerEntityRenderers(net.neoforged.neoforge.registries.RegisterEvent event) {
+		for (var entry : AllEntityTypes.RENDERERS.entrySet()) {
+			com.tterrag.registrate.util.nullness.NonNullSupplier supplier = entry.getValue();
+			net.minecraft.client.renderer.entity.EntityRendererProvider provider =
+				context -> (net.minecraft.client.renderer.entity.EntityRenderer) ((com.tterrag.registrate.util.nullness.NonNullFunction) supplier.get()).apply(context);
+			event.register((net.minecraft.resources.ResourceKey) net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
+				net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entry.getKey()), () -> provider);
+		}
 	}
 
 	private static void registerItemDecorations(RegisterItemDecorationsEvent event) {

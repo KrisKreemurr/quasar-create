@@ -17,7 +17,7 @@ public abstract class ConfigureConfigCommand {
 
 	ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal(this.commandLiteral)
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.then(Commands.literal("on")
 				.executes(ctx -> {
 					ServerPlayer player = ctx.getSource()

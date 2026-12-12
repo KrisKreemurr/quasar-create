@@ -14,7 +14,7 @@ import net.minecraft.network.chat.MutableComponent;
 public class ToggleDebugCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("rainbowDebug")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.then(Commands.argument("status", net.minecraft.commands.arguments.BooleanArgument.bool())
 				.executes(ctx -> {
 					KineticDebugger.rainbowDebug = net.minecraft.commands.arguments.BooleanArgument.getBool(ctx, "status");

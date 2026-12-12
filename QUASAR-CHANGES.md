@@ -50,3 +50,33 @@ Fork of [AlexSensey/create-adapted](https://github.com/AlexSensey/create-adapted
   loot tables with `tools/convert_loot_26_3.py`. Silk-touch checks now use `minecraft:tool/can_silk_touch`.
 - Data: recipe-unlock advancements use `"recipes"` (26.3) instead of `"recipe"` (1048 files).
 - CI: `tools/atcheck.sh` checks every mixin injection point against the real 26.3 bytecode.
+
+## Port to 26.4 (branch `quasar/26.4`)
+- Build: MC 26.4, NeoForge 26.4.0.21-beta. CI artifact `quasar-create-26.4`; API dumps go to branch `api-26.4`.
+- **Fluids:** 26.4 has one `Fluid` per liquid (source/level states) and no `FluidType`. Registrate's fluid builder
+  is no longer used. `AllFluids` registers with `DeferredRegister`; there are new `CreateFlowingFluid` and
+  `CreateFluidEntry` classes, and `RemapHelper` keeps the old `flowing_*` ids loading.
+  The `flowing_*` entries are gone from the fluid tags.
+  Losses: no lighter-than-air fluids, and no custom honey/chocolate fog.
+- **Sounds:** block sounds are data-driven `block_sound_set`s (`data/create/block_sound_set`, `BlockSounds`).
+- **Dispensers:** data-driven dispense-behaviour lists (`DispenserBehaviorConverter`). The minecart contraption
+  has no dispenser behaviour for now.
+- **Client registries:** BE renderers, entity renderers, menu screens, particles and the train map decoration
+  are registered through `RegisterEvent` (`CreateClient`). `AllMenuTypes` uses `DeferredRegister`, and menus open
+  through `MenuOpening`.
+- **Registrate (bytecode patch in build.gradle):**
+  - `DeferredHolder.getKey()` → `key()`.
+  - The one-argument `DeferredHolder` constructor → `(key.registryKey(), key)`.
+  - The `DeferredHolder` class patched into the dev classpath doesn't exist in production NeoForge, so a dev run
+    alone doesn't prove Registrate links. Boot the jar on a real server.
+- **Commands:** 26.4 only accepts `Commands.hasPermission(...)` requirements. Create's commands had been opened up
+  to everyone (`cs -> true`) in earlier ports. They are back at upstream levels: gamemaster (2) for anything that
+  changes the world (`/create train|glue|coupling|passenger|dumpRailways`, clone, killtps…), and everyone for
+  client/info ones (`/createoverlay`…).
+- **Catnip/Ponder:** GUI pipelines are derived from `RenderPipelines.gui(...)` and return `GuiPipeline`.
+  Ghost blocks use the block pipeline with depth writes off.
+- **Flywheel:** backend/light-smoothness/debug-mode commands removed (their arguments no longer exist).
+- Removed: `EntityRenderersThreadSafetyMixin` (its target is gone), the toolbox hover-slot override, and the
+  cardboard flammability override (flammability is data-driven now).
+- Checked: compiles, mixin targets resolve, bytecode link check is clean, and the dedicated server boots.
+  Not yet tested in game (needs a GPU client).

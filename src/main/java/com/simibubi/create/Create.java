@@ -233,7 +233,7 @@ public class Create {
 		AllDisplayTargets.register();
 		AllFluids.register(modEventBus);
 		AllPaletteBlocks.register();
-		AllMenuTypes.register();
+		AllMenuTypes.register(modEventBus);
 		AllEntityTypes.register();
 		AllBlockEntityTypes.register();
 		AllRecipeTypes.register(modEventBus);

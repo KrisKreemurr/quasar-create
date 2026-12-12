@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 public class FixLightingCommand {
 	static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("fixLighting")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.executes(ctx -> {
 				Minecraft.getInstance().levelRenderer.allChanged();
 

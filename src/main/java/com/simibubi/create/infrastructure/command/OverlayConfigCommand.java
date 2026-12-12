@@ -25,7 +25,7 @@ public class OverlayConfigCommand {
 
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("overlay")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.then(Commands.literal("reset")
 				.executes(ctx -> {
 					return reset(ctx.getSource());

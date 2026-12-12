@@ -46,7 +46,7 @@ public class CouplingCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 
 		return Commands.literal("coupling")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.literal("add")
 				.then(Commands.argument("cart1", EntityArgument.entity())
 					.then(Commands.argument("cart2", EntityArgument.entity())

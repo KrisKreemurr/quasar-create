@@ -22,7 +22,7 @@ import net.minecraft.world.item.DyeColor;
 public class DebugHatsCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("debugHats")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.argument("pos", BlockPosArgument.blockPos())
 				.executes((ctx) -> {
 					BlockPos origin = BlockPosArgument.getLoadedBlockPos(ctx, "pos");

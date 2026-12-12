@@ -44,20 +44,20 @@ jobs:
           sed -E 's/^.*\/(src|Ponder|Flywheel)\//\1\//; s/:[0-9]+: error:/: error:/' errors.txt \
             | awk -F': error: ' '{print $2}' | sort | uniq -c | sort -rn | head -40 >> "$GITHUB_STEP_SUMMARY" || true
 
-      - name: Probe 26.3 API (.quasar/probe.txt)
+      - name: Probe 26.4 API (.quasar/probe.txt)
         if: always()
         run: bash tools/probe.sh 2>&1 | tee probe.log
 
-      # Port helper: full 26.3 API dump pushed to branch api-26.3 (only when .quasar/dump-api exists)
-      - name: Dump 26.3 API to branch api-26.3
+      # Port helper: full 26.4 API dump pushed to branch api-26.4 (only when .quasar/dump-api exists)
+      - name: Dump 26.4 API to branch api-26.4
         if: always() && hashFiles('.quasar/dump-api') != ''
         run: |
           bash tools/dump-api.sh
           cd api
-          git init -q -b api-26.3
+          git init -q -b api-26.4
           git add -A
-          git -c user.name=ci -c user.email=ci@localhost commit -qm "26.3 API dump"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" api-26.3
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "26.4 API dump"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" api-26.4
 
       - name: Upload logs
         if: always()
@@ -73,7 +73,7 @@ jobs:
         if: steps.gradle.outcome == 'success'
         run: |
           for j in build/libs/*.jar; do echo "=== $j"; unzip -l "$j" | tail -3; unzip -l "$j" | grep -E "META-INF/(neoforge.mods.toml|MANIFEST|jarjar)" ; done
-          j=$(ls build/libs/create-26.3-*.jar | grep -v compat | head -1)
+          j=$(ls build/libs/create-26.4-*.jar | grep -v compat | head -1)
           echo "=== mods.toml"; unzip -p "$j" META-INF/neoforge.mods.toml | head -40 || echo "NO neoforge.mods.toml"
           echo "=== top-level"; unzip -Z1 "$j" | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head -30
 
@@ -88,7 +88,7 @@ jobs:
         if: steps.gradle.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: quasar-create
+          name: quasar-create-26.4
           path: build/libs/*.jar
 
       - name: Fail if the build failed

@@ -109,8 +109,17 @@ public class AllEntityTypes {
 				if (immuneToFire)
 					b.fireImmune();
 			})
-			.renderer((NonNullSupplier) renderer);
+			.onRegister(type -> RENDERERS.put(type, renderer));
 	}
+
+	/**
+	 * 26.4: entity renderers are entries of a client registry ({@code ClientRegistries.ENTITY_RENDERER},
+	 * keyed by entity type id) filled through RegisterEvent; Registrate's {@code renderer(...)} used the
+	 * removed {@code EntityRenderersEvent.RegisterRenderers}. The suppliers only touch client classes
+	 * when called, on the client.
+	 */
+	public static final java.util.Map<EntityType<?>, NonNullSupplier<? extends NonNullFunction<EntityRendererProvider.Context, ? extends EntityRenderer<?, ?>>>> RENDERERS =
+		new java.util.LinkedHashMap<>();
 
 	public static void registerEntityAttributes(EntityAttributeCreationEvent event) {
 		event.put(PACKAGE.get(), PackageEntity.createPackageAttributes()

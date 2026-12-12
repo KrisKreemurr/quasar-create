@@ -11,7 +11,7 @@ public class AllCommands {
 
 	public static void registerClient(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("createoverlay")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.then(Commands.literal("reset")
 				.executes(ctx -> OverlayConfigCommand.reset(ctx.getSource())))
 			.executes(ctx -> OverlayConfigCommand.open(ctx.getSource()));
@@ -22,7 +22,7 @@ public class AllCommands {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("create")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.then(DumpRailwaysCommand.register())
 			.then(PassengerCommand.register())
 			.then(CouplingCommand.register())

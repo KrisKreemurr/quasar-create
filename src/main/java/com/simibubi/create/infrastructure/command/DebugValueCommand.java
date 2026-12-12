@@ -13,7 +13,7 @@ public class DebugValueCommand {
 
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("debugValue")
-			.requires(cs -> true)
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.argument("value", net.minecraft.commands.arguments.FloatArgument.floatArg())
 				.executes((ctx) -> {
 					value = net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "value");

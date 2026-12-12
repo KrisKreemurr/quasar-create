@@ -1087,6 +1087,28 @@ def patchRegistrateRegistryEntry = { File registrateJar ->
                                         // Registrate. patchNeoForgeRegisterHelper installs the converting bridge.
                                         methodDescriptor = "(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/Object;)V"
                                     }
+                                    // Quasar MC (26.4): stock NeoForge's DeferredHolder constructor also takes the registry key.
+                                    // Registrate passes only the entry key, so derive the registry key from it:
+                                    // [this, key] -> [this, key.registryKey(), key] -> <init>(registryKey, key).
+                                    if (opcode == org.objectweb.asm.Opcodes.INVOKESPECIAL
+                                            && owner == "net/neoforged/neoforge/registries/DeferredHolder"
+                                            && methodName == "<init>"
+                                            && methodDescriptor == "(Lnet/minecraft/resources/ResourceKey;)V") {
+                                        patched = true
+                                        super.visitInsn(org.objectweb.asm.Opcodes.DUP)
+                                        super.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL,
+                                                "net/minecraft/resources/ResourceKey", "registryKey",
+                                                "()Lnet/minecraft/resources/ResourceKey;", false)
+                                        super.visitInsn(org.objectweb.asm.Opcodes.SWAP)
+                                        methodDescriptor = "(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)V"
+                                    }
+                                    // Quasar MC (26.4): DeferredHolder.getKey() is gone; Holder.Reference.key() returns the same key.
+                                    if (owner == "net/neoforged/neoforge/registries/DeferredHolder"
+                                            && methodName == "getKey"
+                                            && methodDescriptor == "()Lnet/minecraft/resources/ResourceKey;") {
+                                        patched = true
+                                        methodName = "key"
+                                    }
                                     if (owner == "net/neoforged/neoforge/registries/DeferredHolder"
                                             && methodName == "create"
                                             && (methodDescriptor == "(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/neoforged/neoforge/registries/DeferredHolder;"
