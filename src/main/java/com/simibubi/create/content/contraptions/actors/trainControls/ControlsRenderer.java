@@ -103,7 +103,7 @@ public class ControlsRenderer {
 
 		double yOffset = Mth.lerp(equipAnimation * equipAnimation, -0.15f, 0.05f);
 		for (boolean first : Iterate.trueAndFalse) {
-			float vAngle = Mth.clamp(first ? firstLever * 70 - 25 : secondLever * 15, -45, 45);
+			float vAngle = Math.clamp(first ? firstLever * 70 - 25 : secondLever * 15, -45, 45);
 			ms.pushPose();
 			transformLever(ms, hAngle, vAngle, yOffset, first);
 			collector.submitBlockModel(ms, RenderTypes.solidMovingBlock(), List.of(lever),

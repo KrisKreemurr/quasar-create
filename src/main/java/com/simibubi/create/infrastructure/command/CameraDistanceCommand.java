@@ -17,9 +17,9 @@ public class CameraDistanceCommand {
 
 					return Command.SINGLE_SUCCESS;
 				})
-			).then(Commands.argument("multiplier", FloatArgumentType.floatArg(1))
+			).then(Commands.argument("multiplier", net.minecraft.commands.arguments.FloatArgument.floatArg(1))
 				.executes(ctx -> {
-					float multiplier = FloatArgumentType.getFloat(ctx, "multiplier");
+					float multiplier = net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "multiplier");
 					CameraDistanceModifier.zoomOut(multiplier);
 
 					return Command.SINGLE_SUCCESS;

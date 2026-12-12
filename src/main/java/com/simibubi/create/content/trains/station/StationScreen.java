@@ -30,7 +30,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -306,7 +306,7 @@ public class StationScreen extends AbstractStationScreen {
 		AllGuiTextures.STATION_TEXTBOX_TOP.render(graphics, left + 21, top + 42);
 		UIRenderHelper.drawStretched(graphics, left + 21, top + 60, 150, 26, AllGuiTextures.STATION_TEXTBOX_MIDDLE);
 		AllGuiTextures.STATION_TEXTBOX_BOTTOM.render(graphics, left + 21, top + 86);
-		AllGuiTextures.STATION_TEXTBOX_SPEECH.render(graphics, left + Mth.clamp(Math.round(position) + offset - 13, 25, 159),
+		AllGuiTextures.STATION_TEXTBOX_SPEECH.render(graphics, left + Math.clamp(Math.round(position) + offset - 13, 25, 159),
 			top + 38);
 
 		text = trainNameBox.getValue();
@@ -334,7 +334,7 @@ public class StationScreen extends AbstractStationScreen {
 			int sheetX = col * 16 + colorCol * 128;
 			int sheetY = row * 16 + colorRow * 64;
 
-			graphics.blit(RenderPipelines.GUI_TEXTURED, sprite.location, positionX, positionY, sheetX, sheetY, 16, 16,
+			graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite.location, positionX, positionY, sheetX, sheetY, 16, 16,
 				sprite.getWidth(), sprite.getHeight());
 		}
 	}

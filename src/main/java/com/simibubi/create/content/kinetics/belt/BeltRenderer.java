@@ -611,7 +611,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 			.scale(offset);
 		BeltSlope slope = be.getBlockState().getValue(BeltBlock.SLOPE);
 		int verticality = slope == BeltSlope.UPWARD ? 1 : slope == BeltSlope.DOWNWARD ? -1 : 0;
-		float height = verticality * Mth.clamp(offset - .5f, 0, be.beltLength - 1);
+		float height = verticality * Math.clamp(offset - .5f, 0, be.beltLength - 1);
 		offsetVec = offsetVec.add(0, height, 0);
 		boolean onSlope = slope.isDiagonal() && offset >= .5f && offset <= be.beltLength - .5f;
 		ms.pushPose();

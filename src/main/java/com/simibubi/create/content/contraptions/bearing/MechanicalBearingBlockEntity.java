@@ -123,7 +123,7 @@ public class MechanicalBearingBlockEntity extends GeneratingKineticBlockEntity
 			partialTicks = 0;
 		float angularSpeed = getAngularSpeed();
 		if (sequencedAngleLimit >= 0)
-			angularSpeed = (float) Mth.clamp(angularSpeed, -sequencedAngleLimit, sequencedAngleLimit);
+			angularSpeed = (float) Math.clamp(angularSpeed, -sequencedAngleLimit, sequencedAngleLimit);
 		return Mth.lerp(partialTicks, angle, angle + angularSpeed);
 	}
 
@@ -271,7 +271,7 @@ public class MechanicalBearingBlockEntity extends GeneratingKineticBlockEntity
 		if (!(movedContraption != null && movedContraption.isStalled())) {
 			float angularSpeed = getAngularSpeed();
 			if (sequencedAngleLimit >= 0) {
-				angularSpeed = (float) Mth.clamp(angularSpeed, -sequencedAngleLimit, sequencedAngleLimit);
+				angularSpeed = (float) Math.clamp(angularSpeed, -sequencedAngleLimit, sequencedAngleLimit);
 				sequencedAngleLimit = Math.max(0, sequencedAngleLimit - Math.abs(angularSpeed));
 			}
 			float newAngle = angle + angularSpeed;

@@ -162,7 +162,7 @@ public class ConfigModListScreen extends ConfigScreen {
 			button.setX(getX() + getWidth() - 108);
 			button.setY(getY() + 10);
 			button.setHeight(getHeight() - 20);
-			button.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			button.extractRenderState(graphics);
 		}
 
 		@Override

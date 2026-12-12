@@ -107,7 +107,10 @@ public class SymmetryWandScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		layout();
 		background.render(graphics, left, top);
 		graphics.text(font, title, left + (background.getWidth() - font.width(title)) / 2, top + 4,
@@ -117,7 +120,7 @@ public class SymmetryWandScreen extends AbstractSimiScreen {
 			// 26.2 anchors scaled GUI items at their top-left instead of their centre.
 			.at(left + background.getWidth() + 8, top + 18, 100)
 			.submit(graphics);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	private void renderMirrorPreview(GuiGraphicsExtractor graphics) {

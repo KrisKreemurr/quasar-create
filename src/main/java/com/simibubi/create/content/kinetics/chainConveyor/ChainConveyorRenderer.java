@@ -110,9 +110,9 @@ public class ChainConveyorRenderer extends KineticBlockEntityRenderer<ChainConve
 		double yawRadians = Math.toRadians(-yaw);
 		double rotatedX = dangle.x * Math.cos(yawRadians) + dangle.z * Math.sin(yawRadians);
 		double rotatedZ = -dangle.x * Math.sin(yawRadians) + dangle.z * Math.cos(yawRadians);
-		float zRot = Mth.clamp(Mth.wrapDegrees((float) Mth.atan2(-rotatedX, dangle.y) * Mth.RAD_TO_DEG) / 2,
+		float zRot = Math.clamp(Mth.wrapDegrees((float) Mth.atan2(-rotatedX, dangle.y) * Mth.RAD_TO_DEG) / 2,
 			-25, 25);
-		float xRot = Mth.clamp(Mth.wrapDegrees((float) Mth.atan2(rotatedZ, dangle.y) * Mth.RAD_TO_DEG) / 2,
+		float xRot = Math.clamp(Mth.wrapDegrees((float) Mth.atan2(rotatedZ, dangle.y) * Mth.RAD_TO_DEG) / 2,
 			-25, 25);
 
 		int light = getLight(be.getLevel(), BlockPos.containing(position));

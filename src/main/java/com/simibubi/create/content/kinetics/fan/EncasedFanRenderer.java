@@ -189,9 +189,9 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 		float time = getRenderTime(be, partialTicks);
 		float speed = be.getSpeed() * 5;
 		if (speed > 0)
-			speed = Mth.clamp(speed, 80, 64 * 20);
+			speed = Math.clamp(speed, 80, 64 * 20);
 		if (speed < 0)
-			speed = Mth.clamp(speed, -64 * 20, -80);
+			speed = Math.clamp(speed, -64 * 20, -80);
 		return ((time * speed * 3 / 10f) % 360) / 180f * (float) Math.PI;
 	}
 

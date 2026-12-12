@@ -322,7 +322,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 		if (minecraft.hasSingleplayerServer())
 			return;
 
-		boolean canEdit = minecraft.player != null && Commands.LEVEL_GAMEMASTERS.check(minecraft.player.permissions());
+		boolean canEdit = minecraft.player != null && net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS.check(minecraft.player.permissions());
 
 		Couple<Color> red = AbstractSimiWidget.COLOR_FAIL;
 		Couple<Color> green = AbstractSimiWidget.COLOR_SUCCESS;

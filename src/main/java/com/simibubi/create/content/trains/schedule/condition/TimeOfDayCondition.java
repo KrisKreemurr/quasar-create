@@ -15,7 +15,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.api.data.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -101,8 +101,8 @@ public class TimeOfDayCondition extends ScheduleWaitCondition {
 		int displayHr = (intData("Hour") + 12) % 24;
 		float progress = (displayHr * 60f + intData("Minute")) / (24 * 60);
 		Identifier location = Identifier.withDefaultNamespace("textures/item/clock_"
-			+ twoDigits(Mth.clamp((int) (progress * 64), 0, 63)) + ".png");
-		graphics.blit(RenderPipelines.GUI_TEXTURED, location, x, y, 0, 0, 16, 16, 16, 16);
+			+ twoDigits(Math.clamp((int) (progress * 64), 0, 63)) + ".png");
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, location, x, y, 0, 0, 16, 16, 16, 16);
 		return true;
 	}
 

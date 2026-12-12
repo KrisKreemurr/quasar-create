@@ -127,16 +127,16 @@ public class WorldshaperItemRenderer implements ItemModel {
 		if (player == null)
 			return 0;
 		if (displayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
-			return Mth.clamp(CreateClient.ZAPPER_RENDER_HANDLER.getAnimation(true, partialTicks) * 5, 0, 1);
+			return Math.clamp(CreateClient.ZAPPER_RENDER_HANDLER.getAnimation(true, partialTicks) * 5, 0, 1);
 		if (displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
-			return Mth.clamp(CreateClient.ZAPPER_RENDER_HANDLER.getAnimation(false, partialTicks) * 5, 0, 1);
+			return Math.clamp(CreateClient.ZAPPER_RENDER_HANDLER.getAnimation(false, partialTicks) * 5, 0, 1);
 		boolean mainHand = player.getMainHandItem() == stack;
 		boolean offHand = player.getOffhandItem() == stack;
 		if (!mainHand && !offHand)
 			return 0;
 		boolean leftHanded = player.getMainArm() == HumanoidArm.LEFT;
 		float value = CreateClient.ZAPPER_RENDER_HANDLER.getAnimation(mainHand ^ leftHanded, partialTicks);
-		return Mth.clamp(value * 5, 0, 1);
+		return Math.clamp(value * 5, 0, 1);
 	}
 
 	private static void render(ItemModel model, Matrix4f transform, ItemStackRenderState state, ItemStack stack,

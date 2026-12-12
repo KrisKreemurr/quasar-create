@@ -53,11 +53,14 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		// Each visible slot represents a whole four-stack compartment. Suppress the
 		// vanilla slot pass, which would display only the first stack (at most 64).
 		menu.renderPass = true;
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 		menu.renderPass = false;
 		renderTitle(graphics);
 	}

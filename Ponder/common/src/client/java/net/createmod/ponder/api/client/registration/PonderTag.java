@@ -8,7 +8,7 @@ import net.createmod.catnip.api.client.gui.element.ScreenElement;
 import net.createmod.ponder.api.Ponder;
 import net.createmod.ponder.api.client.PonderIndex;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -73,7 +73,7 @@ public class PonderTag implements ScreenElement {
 		poseStack.translate(x, y);
 		if (textureIconLocation != null) {
 			poseStack.scale(0.25f, 0.25f);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, textureIconLocation, 0, 0, 0, 0, 0, 64, 64, 64, 64);
+			graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, textureIconLocation, 0, 0, 0, 0, 0, 64, 64, 64, 64);
 		} else if (!getItemIcon().isEmpty()) {
 			GuiGameElement.of(getItemIcon())
 				.scale(1.25f)

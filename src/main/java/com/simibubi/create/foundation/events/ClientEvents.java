@@ -66,13 +66,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @EventBusSubscriber(Dist.CLIENT)
@@ -241,24 +241,24 @@ public class ClientEvents {
 			event.getLevelRenderState().cameraRenderState.pos);
 	}
 
-	public static void registerGuiOverlays(RegisterGuiLayersEvent event) {
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("goggle_overlay"),
+	public static void registerGuiOverlays(RegisterHudLayersEvent event) {
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("goggle_overlay"),
 			GoggleOverlayRenderer.OVERLAY);
-		event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Create.asResource("remaining_air"),
+		event.registerAbove(VanillaHudLayers.AIR_LEVEL, Create.asResource("remaining_air"),
 			RemainingAirOverlay.OVERLAY);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("train_hud"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("train_hud"),
 			TrainHUD.OVERLAY);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("track_placement"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("track_placement"),
 			TrackPlacementOverlay.INSTANCE);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("value_settings"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("value_settings"),
 			CreateClient.VALUE_SETTINGS_HANDLER);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("linked_controller"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("linked_controller"),
 			LinkedControllerClientHandler.OVERLAY);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("blueprint_overlay"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("blueprint_overlay"),
 			BlueprintOverlayRenderer.OVERLAY);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("schematic"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("schematic"),
 			CreateClient.SCHEMATIC_HANDLER);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("toolbox"),
+		event.registerAbove(VanillaHudLayers.HOTBAR, Create.asResource("toolbox"),
 			ToolboxHandlerClient.OVERLAY);
 	}
 }

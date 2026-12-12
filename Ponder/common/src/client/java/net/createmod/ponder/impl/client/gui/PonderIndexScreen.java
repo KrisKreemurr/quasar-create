@@ -82,8 +82,8 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 
 		int centerX = width / 2;
 		int centerY = height / 2;
-		int targetWidth = Mth.clamp(width - 180, 250, 400);
-		int targetHeight = Mth.clamp(height - 140, 150, 300);
+		int targetWidth = Math.clamp(width - 180, 250, 400);
+		int targetHeight = Math.clamp(height - 140, 150, 300);
 
 		maxScreenArea = new Rect2i(centerX - targetWidth / 2, centerY - targetHeight / 2, targetWidth, targetHeight);
 
@@ -125,7 +125,7 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 		paginatedWidgets.forEach(this::removeWidget);
 
 		int itemCount = paginationState.getCurrentPageElementCount();
-		int actualItemRows = Mth.clamp((int) Math.ceil((double) itemCount / maxItemsPerRow), 1, maxItemRows);
+		int actualItemRows = Math.clamp((int) Math.ceil((double) itemCount / maxItemsPerRow), 1, maxItemRows);
 		LayoutHelper layoutHelper = LayoutHelper.centeredHorizontal(itemCount, actualItemRows, 28, 28, 8);
 		usedArea = layoutHelper.getArea();
 

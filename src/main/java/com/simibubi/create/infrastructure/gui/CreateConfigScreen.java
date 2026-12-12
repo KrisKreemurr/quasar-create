@@ -83,15 +83,21 @@ public class CreateConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTick = graphics.partialTicks();
 		CreateMainMenuScreen.extractCreateBackground(graphics, width, height);
 		graphics.fillGradient(0, 0, width, height, 0x90000000, 0xb0000000);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTick = graphics.partialTicks();
 		graphics.centeredText(font, title, width / 2, height / 2 - 105, 0xFFE4BB67);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

@@ -205,7 +205,7 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 			double distance = context.position.distanceTo(center);
 			double nextDistance = context.position.add(context.motion)
 				.distanceTo(center);
-			factor = .5f - Mth.clamp(Mth.lerp(AnimationTickHolder.getPartialTicks(), distance, nextDistance), 0, 1);
+			factor = .5f - Math.clamp(Mth.lerp(AnimationTickHolder.getPartialTicks(), distance, nextDistance), 0, 1);
 		}
 
 		if (context.disabled)
@@ -293,7 +293,7 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 
 		float handLength = state.handPose == AllPartialModels.DEPLOYER_HAND_POINTING ? 0
 			: state.handPose == AllPartialModels.DEPLOYER_HAND_HOLDING ? 4 / 16f : 3 / 16f;
-		return Math.min(Mth.clamp(progress, 0, 1) * (state.reach + handLength), 21 / 16f);
+		return Math.min(Math.clamp(progress, 0, 1) * (state.reach + handLength), 21 / 16f);
 	}
 
 	private static void applyComponentTransform(PoseStack ms, BlockState deployerState, boolean axisDirectionMatters) {

@@ -111,7 +111,7 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
 		}
 
 		float breakSpeed = getBreakSpeed();
-		destroyProgress += Mth.clamp((int) (breakSpeed / blockHardness), 1, 10 - destroyProgress);
+		destroyProgress += Math.clamp((int) (breakSpeed / blockHardness), 1, 10 - destroyProgress);
 		level.playSound(null, worldPosition, stateToBreak.getSoundType()
 			.getHitSound(), SoundSource.BLOCKS, .25f, 1);
 

@@ -102,8 +102,8 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 			BlockModelRenderState.EMPTY_TINTS, glow > .125f ? LightCoordsUtil.FULL_BRIGHT : light,
 			OverlayTexture.NO_OVERLAY, 0);
 		if (glow >= .125f) {
-			float pulse = Mth.clamp((float) (1 - 2 * Math.pow(glow - .75f, 2)), -1, 1);
-			int shade = Mth.clamp((int) (200 * pulse), 0, 255);
+			float pulse = Math.clamp((float) (1 - 2 * Math.pow(glow - .75f, 2)), -1, 1);
+			int shade = Math.clamp((int) (200 * pulse), 0, 255);
 			int color = 0xff000000 | shade << 16 | shade << 8 | shade;
 			collector.submitBlockModel(ms, RenderTypes.translucentMovingBlock(),
 				List.of(tintedModels.computeIfAbsent(part, TintedBlockStateModelPart::new)), new int[] { color },

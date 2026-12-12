@@ -39,7 +39,7 @@ public class FluidRenderer {
 		float min = -radius;
 		float max = radius;
 		float y = inbound ? 1 : .5f;
-		float yMin = y - Mth.clamp(progress * .5f, 0, 1);
+		float yMin = y - Math.clamp(progress * .5f, 0, 1);
 		float yMax = y;
 
 		VertexConsumer builder = FluidRenderHelper.getFluidBuilder(buffer);
@@ -69,7 +69,7 @@ public class FluidRenderer {
 		float min = -radius;
 		float max = radius;
 		float y = inbound ? 1 : .5f;
-		float yMin = y - Mth.clamp(progress * .5f, 0, 1);
+		float yMin = y - Math.clamp(progress * .5f, 0, 1);
 		float yMax = y;
 
 		int packedLight = light;
@@ -101,7 +101,7 @@ public class FluidRenderer {
 		float min = -radius;
 		float max = radius;
 		float y = inbound ? 1 : .5f;
-		float yMin = y - Mth.clamp(progress * .5f, 0, 1);
+		float yMin = y - Math.clamp(progress * .5f, 0, 1);
 		float yMax = y;
 
 		for (int i = 0; i < 4; i++) {

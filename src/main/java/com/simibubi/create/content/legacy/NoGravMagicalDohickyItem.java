@@ -51,7 +51,7 @@ public class NoGravMagicalDohickyItem extends Item {
 	}
 
 	protected float getIdleParticleChance(ItemEntity entity) {
-		return Mth.clamp(entity.getItem()
+		return Math.clamp(entity.getItem()
 			.getCount() - 10, 5, 100) / 64f;
 	}
 

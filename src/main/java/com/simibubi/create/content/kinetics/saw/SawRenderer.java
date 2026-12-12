@@ -267,9 +267,9 @@ public class SawRenderer extends KineticBlockEntityRenderer<SawBlockEntity> {
 		float duration = be.inventory.recipeDuration;
 		boolean moving = duration != 0;
 		float offset = moving ? be.inventory.remainingTime / duration : 0;
-		float processingSpeed = Mth.clamp(Math.abs(be.getSpeed()) / 32, 1, 128);
+		float processingSpeed = Math.clamp(Math.abs(be.getSpeed()) / 32, 1, 128);
 		if (moving) {
-			offset = Mth.clamp(offset + ((-partialTicks + .5f) * processingSpeed) / duration, .125f, 1f);
+			offset = Math.clamp(offset + ((-partialTicks + .5f) * processingSpeed) / duration, .125f, 1f);
 			if (!be.inventory.appliedRecipe)
 				offset += 1;
 			offset /= 2;

@@ -187,12 +187,12 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity
 	}
 
 	protected int getGridOffset(float offset) {
-		return Mth.clamp((int) (offset + .5f), 0, getExtensionRange());
+		return Math.clamp((int) (offset + .5f), 0, getExtensionRange());
 	}
 
 	public float getInterpolatedOffset(float partialTicks) {
 		float interpolatedOffset =
-			Mth.clamp(offset + (partialTicks - .5f) * getMovementSpeed(), 0, getExtensionRange());
+			Math.clamp(offset + (partialTicks - .5f) * getMovementSpeed(), 0, getExtensionRange());
 		return interpolatedOffset;
 	}
 
@@ -352,11 +352,11 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity
 	}
 
 	public float getMovementSpeed() {
-		float movementSpeed = Mth.clamp(convertToLinear(getSpeed()), -.49f, .49f) + clientOffsetDiff / 2f;
+		float movementSpeed = Math.clamp(convertToLinear(getSpeed()), -.49f, .49f) + clientOffsetDiff / 2f;
 		if (shouldUseClientSpeedProvider())
 			movementSpeed *= ServerSpeedProvider.get();
 		if (sequencedOffsetLimit >= 0)
-			movementSpeed = (float) Mth.clamp(movementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
+			movementSpeed = (float) Math.clamp(movementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
 		return movementSpeed;
 	}
 

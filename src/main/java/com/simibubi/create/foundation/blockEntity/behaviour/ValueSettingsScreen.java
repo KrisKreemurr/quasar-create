@@ -17,7 +17,7 @@ import net.createmod.catnip.api.client.network.ClientNetworkHelper;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -135,13 +135,16 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
+		super.extractRenderState(graphics);
 		layout();
 
 		int milestoneCount = board.maxValue() / board.milestoneInterval() + 1;
 		int scale = board.maxValue() > 128 ? 1 : 2;
-		double fadeIn = Mth.clamp((ticksOpen + partialTicks) / 4.0, 0, 1);
+		double fadeIn = Math.clamp((ticksOpen + partialTicks) / 4.0, 0, 1);
 
 		Component title = board.title();
 		Component tip = CreateLang.translateDirect("gui.value_settings.release_to_confirm", Component.keybind("key.use"));
@@ -270,14 +273,14 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 	private void drawCropped(GuiGraphicsExtractor graphics, int x, int y, int width, int height, AllGuiTextures texture) {
 		if (width <= 0 || height <= 0)
 			return;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getId(), x, y, texture.getStartX(), texture.getStartY(),
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture.getId(), x, y, texture.getStartX(), texture.getStartY(),
 			width, height, 256, 256);
 	}
 
 	private void drawStretched(GuiGraphicsExtractor graphics, int x, int y, int width, int height, AllGuiTextures texture) {
 		if (width <= 0 || height <= 0)
 			return;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture.getId(), x, y, texture.getStartX(), texture.getStartY(),
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture.getId(), x, y, texture.getStartX(), texture.getStartY(),
 			width, height, texture.getWidth(), texture.getHeight(), 256, 256);
 	}
 

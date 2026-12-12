@@ -52,7 +52,7 @@ public class DestinationSuggestions extends CommandSuggestions {
 	@Override
 	public void updateCommandInfo() {
 		String text = textBox.getValue();
-		int cursor = Mth.clamp(textBox.getCursorPosition(), 0, text.length());
+		int cursor = Math.clamp(textBox.getCursorPosition(), 0, text.length());
 		String trimmed = text.substring(0, cursor);
 		
 		final String value = trimmed;
@@ -87,7 +87,7 @@ public class DestinationSuggestions extends CommandSuggestions {
 		int width = 0;
 		for (Suggestion suggestion : currentSuggestions)
 			width = Math.max(width, this.font.width(suggestion.getText()));
-		int x = Mth.clamp(textBox.getScreenX(0), 0, textBox.getScreenX(0) + textBox.getInnerWidth() - width);
+		int x = Math.clamp(textBox.getScreenX(0), 0, textBox.getScreenX(0) + textBox.getInnerWidth() - width);
 		suggestions = new CommandSuggestions.SuggestionsList(x, 72 + yOffset, width, currentSuggestions, false);
 	}
 

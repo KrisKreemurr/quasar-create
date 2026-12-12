@@ -70,7 +70,7 @@ public class PonderTagScreen extends AbstractPonderScreen {
 		if (!tag.getMainItem().isEmpty())
 			items.removeIf(entry -> entry.item == tag.getMainItem().getItem());
 
-		int rowCount = Mth.clamp((int) Math.ceil(items.size() / 11d), 1, 3);
+		int rowCount = Math.clamp((int) Math.ceil(items.size() / 11d), 1, 3);
 		LayoutHelper layout = LayoutHelper.centeredHorizontal(items.size(), rowCount, 28, 28, 8);
 		itemArea = layout.getArea();
 		int itemCenterX = (int) (width * itemXmult);

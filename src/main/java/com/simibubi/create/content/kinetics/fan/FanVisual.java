@@ -48,9 +48,9 @@ public class FanVisual extends KineticBlockEntityVisual<EncasedFanBlockEntity> {
     private float getFanSpeed() {
         float speed = blockEntity.getSpeed() * 5;
         if (speed > 0)
-            speed = Mth.clamp(speed, 80, 64 * 20);
+            speed = Math.clamp(speed, 80, 64 * 20);
         if (speed < 0)
-            speed = Mth.clamp(speed, -64 * 20, -80);
+            speed = Math.clamp(speed, -64 * 20, -80);
         return speed;
     }
 

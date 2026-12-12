@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.GameType;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 public class TrackPlacementOverlay implements GuiLayer {
 	public static final TrackPlacementOverlay INSTANCE = new TrackPlacementOverlay();
@@ -33,7 +33,7 @@ public class TrackPlacementOverlay implements GuiLayer {
 				.withStyle(active ? ChatFormatting.WHITE : ChatFormatting.GRAY));
 		int x = (guiGraphics.guiWidth() - mc.font.width(text)) / 2;
 		int y = guiGraphics.guiHeight() - 61;
-		int alpha = Mth.floor(Mth.clamp((TrackPlacement.extraTipWarmup - 4) / 3f, .1f, 1) * 255);
+		int alpha = Mth.floor(Math.clamp((TrackPlacement.extraTipWarmup - 4) / 3f, .1f, 1) * 255);
 		guiGraphics.text(mc.font, text, x, y, alpha << 24 | 0x4ADB4A, false);
 	}
 }

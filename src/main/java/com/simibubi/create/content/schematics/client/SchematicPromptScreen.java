@@ -66,7 +66,10 @@ public class SchematicPromptScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		int x = (width - background.getWidth()) / 2;
 		int y = (height - background.getHeight()) / 2;
 		background.render(graphics, x, y);
@@ -80,7 +83,7 @@ public class SchematicPromptScreen extends AbstractSimiScreen {
 			.scale(3)
 			.at(x + background.getWidth() + 6, y + background.getHeight() - 38, -200)
 			.submit(graphics);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

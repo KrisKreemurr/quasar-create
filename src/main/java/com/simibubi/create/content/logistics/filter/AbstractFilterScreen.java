@@ -133,7 +133,7 @@ public abstract class AbstractFilterScreen<F extends AbstractFilterMenu> extends
 	}
 
 	private void fillToolTip(IconButton button, Component tooltip) {
-		if (!button.isHoveredOrFocused())
+		if (!(button.isHovered() || button.isFocused()))
 			return;
 		button.getToolTip()
 			.addAll(TooltipHelper.cutTextComponent(tooltip, Palette.ALL_GRAY));

@@ -431,7 +431,7 @@ public class TrackRenderer extends SafeBlockEntityRenderer<TrackBlockEntity> {
 		double dot = diff.cross(normal)
 			.normalize()
 			.dot(yawPitchNormal);
-		double roll = Math.acos(Mth.clamp(dot, -1, 1)) * signum;
+		double roll = Math.acos(Math.clamp(dot, -1, 1)) * signum;
 		return new Vec3(pitch, yaw, roll);
 	}
 

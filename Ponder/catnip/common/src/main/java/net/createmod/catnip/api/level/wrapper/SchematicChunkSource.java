@@ -110,8 +110,8 @@ public class SchematicChunkSource extends ChunkSource {
 							   RegistryAccess pRegistryAccess, Holder<DimensionType> pDimensionTypeRegistration,
 							   boolean pIsClientSide, boolean pIsDebug, long pBiomeZoomSeed,
 							   int pMaxChainedNeighborUpdates) {
-				super(pLevelData, pDimension, pRegistryAccess, pDimensionTypeRegistration, pIsClientSide, pIsDebug,
-					pBiomeZoomSeed, pMaxChainedNeighborUpdates);
+				// 26.4: no debug flag or biome zoom seed
+				super(pLevelData, pDimension, pRegistryAccess, pDimensionTypeRegistration, pIsClientSide, pMaxChainedNeighborUpdates);
 				access = pRegistryAccess;
 			}
 
@@ -154,7 +154,7 @@ public class SchematicChunkSource extends ChunkSource {
 			}
 
 			@Override
-			public Holder<Biome> getUncachedNoiseBiome(int pX, int pY, int pZ) {
+			public Holder<Biome> getUncachedBiome(int pX, int pY, int pZ) {
 				return null;
 			}
 
@@ -200,10 +200,6 @@ public class SchematicChunkSource extends ChunkSource {
 										SoundSource source, float volume, float pitch, long seed) {
 			}
 
-			@Override
-			public String gatherChunkSourceStats() {
-				return null;
-			}
 
 			@Override
 			public void setRespawnData(RespawnData respawnData) {}

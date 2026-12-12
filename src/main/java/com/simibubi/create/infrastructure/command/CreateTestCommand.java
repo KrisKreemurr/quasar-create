@@ -39,12 +39,12 @@ public class CreateTestCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return literal("test")
 			.then(literal("export")
-				.then(argument("path", StringArgumentType.greedyString())
+				.then(argument("path", net.minecraft.commands.arguments.StringArgument.greedyString())
 					.suggests(CreateTestCommand::getSuggestions)
 					.executes(ctx -> handleExport(
 						ctx.getSource(),
 						ctx.getSource().getLevel(),
-						StringArgumentType.getString(ctx, "path")
+						net.minecraft.commands.arguments.StringArgument.getString(ctx, "path")
 					))
 				)
 			);

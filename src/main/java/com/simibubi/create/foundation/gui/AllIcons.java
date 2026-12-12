@@ -190,7 +190,7 @@ public class AllIcons implements ScreenElement {
 	}
 
 	public void render(GuiGraphicsExtractor graphics, int x, int y, int color) {
-		graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ICON_ATLAS, x, y, iconX, iconY, 16, 16,
+		graphics.blit(net.minecraft.client.renderer.pipeline.net.minecraft.client.gui.GuiPipeline.TEXTURED, ICON_ATLAS, x, y, iconX, iconY, 16, 16,
 			ICON_ATLAS_SIZE, ICON_ATLAS_SIZE, color);
 	}
 

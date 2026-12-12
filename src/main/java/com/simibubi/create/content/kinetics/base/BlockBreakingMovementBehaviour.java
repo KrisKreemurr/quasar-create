@@ -70,7 +70,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
 						continue Entities;
 
 			if (damageSource != null && !world.isClientSide()) {
-				float damage = (float) Mth.clamp(6 * Math.pow(context.relativeMotion.length(), 0.4) + 1, 2, 10);
+				float damage = (float) Math.clamp(6 * Math.pow(context.relativeMotion.length(), 0.4) + 1, 2, 10);
 				entity.hurt(damageSource, damage);
 			}
 			if (throwsEntities(world) && (world.isClientSide() == (entity instanceof Player)))
@@ -184,7 +184,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
 		}
 
 		float breakSpeed = getBlockBreakingSpeed(context);
-		destroyProgress += Mth.clamp((int) (breakSpeed / blockHardness), 1, 10 - destroyProgress);
+		destroyProgress += Math.clamp((int) (breakSpeed / blockHardness), 1, 10 - destroyProgress);
 		world.playSound(null, breakingPos, stateToBreak.getSoundType(world, breakingPos, null)
 			.getHitSound(), SoundSource.NEUTRAL, .25f, 1);
 
@@ -227,7 +227,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
 			lowerLimit = 1f;
 		if (context.contraption instanceof CarriageContraption)
 			lowerLimit = 2f;
-		return Mth.clamp(Math.abs(context.getAnimationSpeed()) / 500f, lowerLimit, 16f);
+		return Math.clamp(Math.abs(context.getAnimationSpeed()) / 500f, lowerLimit, 16f);
 	}
 
 	protected boolean shouldDestroyStartBlock(BlockState stateToBreak) {

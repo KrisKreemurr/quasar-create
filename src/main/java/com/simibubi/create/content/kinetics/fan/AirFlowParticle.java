@@ -81,7 +81,7 @@ public class AirFlowParticle extends SimpleAnimatedParticle {
 			if (type == null) {
 				setColor(0xEEEEEE);
 				setAlpha(.25f);
-				selectSprite((int) Mth.clamp((distance / airCurrent.maxDistance) * 8 + random.nextInt(4),
+				selectSprite((int) Math.clamp((distance / airCurrent.maxDistance) * 8 + random.nextInt(4),
 						0, 7));
 			} else {
 				type.morphAirFlow(access, random);

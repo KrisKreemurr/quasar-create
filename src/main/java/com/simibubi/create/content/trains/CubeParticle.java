@@ -68,7 +68,7 @@ public class CubeParticle extends SingleQuadParticle {
 
 	@Override
 	public float getQuadSize(float partialTick) {
-		float progress = lifetime == 0 ? 1 : Mth.clamp((age + partialTick) / lifetime, 0, 1);
+		float progress = lifetime == 0 ? 1 : Math.clamp((age + partialTick) / lifetime, 0, 1);
 		return cubeScale * (1 - progress * progress * progress);
 	}
 

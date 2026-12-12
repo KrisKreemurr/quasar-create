@@ -24,13 +24,13 @@ public class ReplaceInCommandBlocksCommand {
 			.requires(cs -> true)
 			.then(Commands.argument("begin", BlockPosArgument.blockPos())
 				.then(Commands.argument("end", BlockPosArgument.blockPos())
-					.then(Commands.argument("toReplace", StringArgumentType.string())
-						.then(Commands.argument("replaceWith", StringArgumentType.string())
+					.then(Commands.argument("toReplace", net.minecraft.commands.arguments.StringArgument.string())
+						.then(Commands.argument("replaceWith", net.minecraft.commands.arguments.StringArgument.string())
 							.executes(ctx -> {
 								doReplace(ctx.getSource(), BlockPosArgument.getLoadedBlockPos(ctx, "begin"),
 									BlockPosArgument.getLoadedBlockPos(ctx, "end"),
-									StringArgumentType.getString(ctx, "toReplace"),
-									StringArgumentType.getString(ctx, "replaceWith"));
+									net.minecraft.commands.arguments.StringArgument.getString(ctx, "toReplace"),
+									net.minecraft.commands.arguments.StringArgument.getString(ctx, "replaceWith"));
 								return 1;
 							})))));
 

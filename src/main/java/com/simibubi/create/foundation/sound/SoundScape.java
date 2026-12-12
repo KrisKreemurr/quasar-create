@@ -92,7 +92,7 @@ class SoundScape {
 		int soundCount = SoundScapes.getSoundCount(group, pitchGroup);
 		float max = AllConfigs.client().ambientVolumeCap.getF();
 		float argMax = (float) SoundScapes.SOUND_VOLUME_ARG_MAX;
-		return Mth.clamp(soundCount / (argMax * 10f), 0.025f, max) * distanceMultiplier;
+		return Math.clamp(soundCount / (argMax * 10f), 0.025f, max) * distanceMultiplier;
 	}
 
 }

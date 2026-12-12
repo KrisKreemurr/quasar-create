@@ -34,7 +34,7 @@ public class DeployTool extends PlacementToolBase {
 			selectionRange = (int) (schematicHandler.getBounds()
 				.getCenter()
 				.length() / 2);
-			selectionRange = Mth.clamp(selectionRange, 1, 100);
+			selectionRange = Math.clamp(selectionRange, 1, 100);
 		}
 		selectIgnoreBlocks = AllKeys.ACTIVATE_TOOL.isPressed();
 		super.updateSelection();
@@ -113,7 +113,7 @@ public class DeployTool extends PlacementToolBase {
 		if (!selectIgnoreBlocks)
 			return super.handleMouseWheel(delta);
 		selectionRange += delta;
-		selectionRange = Mth.clamp(selectionRange, 1, 100);
+		selectionRange = Math.clamp(selectionRange, 1, 100);
 		return true;
 	}
 

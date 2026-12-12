@@ -214,10 +214,13 @@ public class DisplayLinkScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		layout();
 		renderWindow26(graphics);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	private void renderWindow26(GuiGraphicsExtractor graphics) {

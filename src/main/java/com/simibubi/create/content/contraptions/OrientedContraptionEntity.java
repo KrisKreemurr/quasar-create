@@ -386,7 +386,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 			float maxApproachSpeed = (float) (motion.length() * 12f / (Math.max(1, getBoundingBox().getXsize() / 6f)));
 			float yawHint = AngleHelper.getShortestAngleDiff(yaw, yawFromVector(locationDiff));
 			float approach = AngleHelper.getShortestAngleDiff(yaw, targetYaw, yawHint);
-			approach = Mth.clamp(approach, -maxApproachSpeed, maxApproachSpeed);
+			approach = Math.clamp(approach, -maxApproachSpeed, maxApproachSpeed);
 			yaw += approach;
 			if (Math.abs(AngleHelper.getShortestAngleDiff(yaw, targetYaw)) < 1f)
 				yaw = targetYaw;

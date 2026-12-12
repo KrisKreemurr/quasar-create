@@ -644,7 +644,7 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		float componentSpeed = Math.abs(getSpeed());
 		if (componentSpeed == 0)
 			return;
-		float pitch = Mth.clamp((componentSpeed / 256f) + .45f, .85f, 1f);
+		float pitch = Math.clamp((componentSpeed / 256f) + .45f, .85f, 1f);
 
 		if (isNoisy())
 			SoundScapes.play(AmbienceGroup.KINETIC, worldPosition, pitch);

@@ -582,7 +582,7 @@ public class PonderUI extends AbstractPonderScreen {
 	protected boolean scroll(boolean forward) {
 		int prevIndex = index;
 		index = forward ? index + 1 : index - 1;
-		index = Mth.clamp(index, 0, scenes.size() - 1);
+		index = Math.clamp(index, 0, scenes.size() - 1);
 		if (prevIndex != index) {// && Math.abs(index - lazyIndex.getValue()) < 1.5f) {
 			scenes.get(prevIndex)
 				.fadeOut();
@@ -784,19 +784,19 @@ public class PonderUI extends AbstractPonderScreen {
 
 	private void renderHoverTooltips(GuiGraphicsExtractor graphics, int tooltipColor) {
 		int tooltipY = height - 16;
-		if (scan.isHoveredOrFocused())
+		if ((scan.isHovered() || scan.isFocused()))
 			graphics.centeredText(font, Ponder.lang().translate(AbstractPonderScreen.IDENTIFY).component(), scan.getX() + 10, tooltipY, tooltipColor);
-		if (index != 0 && left.isHoveredOrFocused())
+		if (index != 0 && (left.isHovered() || left.isFocused()))
 			graphics.centeredText(font, Ponder.lang().translate(AbstractPonderScreen.PREVIOUS).component(), left.getX() + 10, tooltipY, tooltipColor);
-		if (close.isHoveredOrFocused())
+		if ((close.isHovered() || close.isFocused()))
 			graphics.centeredText(font, Ponder.lang().translate(AbstractPonderScreen.CLOSE).component(), close.getX() + 10, tooltipY, tooltipColor);
-		if (index != scenes.size() - 1 && right.isHoveredOrFocused())
+		if (index != scenes.size() - 1 && (right.isHovered() || right.isFocused()))
 			graphics.centeredText(font, Ponder.lang().translate(AbstractPonderScreen.NEXT).component(), right.getX() + 10, tooltipY, tooltipColor);
-		if (replay.isHoveredOrFocused())
+		if ((replay.isHovered() || replay.isFocused()))
 			graphics.centeredText(font, Ponder.lang().translate(AbstractPonderScreen.REPLAY).component(), replay.getX() + 10, tooltipY, tooltipColor);
-		if (slowMode.isHoveredOrFocused())
+		if ((slowMode.isHovered() || slowMode.isFocused()))
 			graphics.centeredText(font, Ponder.lang().translate(AbstractPonderScreen.SLOW_TEXT).component(), slowMode.getX() + 5, tooltipY, tooltipColor);
-		if (PonderIndex.editingModeActive() && userMode.isHoveredOrFocused())
+		if (PonderIndex.editingModeActive() && (userMode.isHovered() || userMode.isFocused()))
 			graphics.centeredText(font, "Editor View", userMode.getX() + 10, tooltipY, tooltipColor);
 	}
 
@@ -815,7 +815,7 @@ public class PonderUI extends AbstractPonderScreen {
 		poseStack.translate(right.getX() + 10, right.getY() - 6 + nextUp.getValue(partialTicks) * 5);
 		MutableComponent nextUpComponent = Ponder.lang().translate(AbstractPonderScreen.NEXT_UP).component();
 		int boxWidth = (Math.max(font.width(nextScene.getTitle()), font.width(nextUpComponent)) + 5);
-		renderSpeechBox(graphics, 0, 0, boxWidth, 20, right.isHoveredOrFocused(), Pointing.DOWN, false);
+		renderSpeechBox(graphics, 0, 0, boxWidth, 20, (right.isHovered() || right.isFocused()), Pointing.DOWN, false);
 		poseStack.translate(0, -29);
 		graphics.centeredText(font, nextUpComponent, 0, 0, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB());
 		graphics.centeredText(font, nextScene.getTitle(), 0, 10, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());

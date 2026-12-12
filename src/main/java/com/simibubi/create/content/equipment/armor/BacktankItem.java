@@ -71,7 +71,7 @@ public class BacktankItem extends BaseArmorItem {
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		return Math.round(13.0F * Mth.clamp(getRemainingAir(stack) / ((float) BacktankUtil.maxAir(stack)), 0, 1));
+		return Math.round(13.0F * Math.clamp(getRemainingAir(stack) / ((float) BacktankUtil.maxAir(stack)), 0, 1));
 	}
 
 	@Override

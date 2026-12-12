@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.model;
 import java.util.Arrays;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.util.Mth;
@@ -56,9 +56,9 @@ public final class BakedQuadHelper {
 	}
 
 	public static void setNormalXYZ(int[] vertexData, int vertex, Vec3 xyz) {
-		int x = Byte.toUnsignedInt((byte) (Mth.clamp(xyz.x, -1.0f, 1.0f) * 127));
-		int y = Byte.toUnsignedInt((byte) (Mth.clamp(xyz.y, -1.0f, 1.0f) * 127));
-		int z = Byte.toUnsignedInt((byte) (Mth.clamp(xyz.z, -1.0f, 1.0f) * 127));
+		int x = Byte.toUnsignedInt((byte) (Math.clamp(xyz.x, -1.0f, 1.0f) * 127));
+		int y = Byte.toUnsignedInt((byte) (Math.clamp(xyz.y, -1.0f, 1.0f) * 127));
+		int z = Byte.toUnsignedInt((byte) (Math.clamp(xyz.z, -1.0f, 1.0f) * 127));
 		int data = (x << 24) | (y << 16) | (z << 8);
 		vertexData[vertex * VERTEX_STRIDE + NORMAL_OFFSET] = data;
 	}

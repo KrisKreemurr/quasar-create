@@ -77,7 +77,7 @@ public class SlidingDoorRenderer extends SafeBlockEntityRenderer<SlidingDoorBloc
 			movementDirection = movementDirection.getOpposite();
 
 		float value = be.animation.getValue(doorState.partialTicks);
-		float value2 = Mth.clamp(value * 10, 0, 1);
+		float value2 = Math.clamp(value * 10, 0, 1);
 		float bridgeOffset = be.isVisible(blockState) ? 1 / 256f : 0;
 
 		if (door.isFoldingDoor()) {

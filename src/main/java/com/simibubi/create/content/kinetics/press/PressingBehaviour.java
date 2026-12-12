@@ -118,8 +118,8 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
 		int runningTicks = Math.abs(this.runningTicks);
 		float ticks = Mth.lerp(partialTicks, prevRunningTicks, runningTicks);
 		if (runningTicks < (CYCLE * 2) / 3)
-			return (float) Mth.clamp(Math.pow(ticks / CYCLE * 2, 3), 0, 1);
-		return Mth.clamp((CYCLE - ticks) / CYCLE * 3, 0, 1);
+			return (float) Math.clamp(Math.pow(ticks / CYCLE * 2, 3), 0, 1);
+		return Math.clamp((CYCLE - ticks) / CYCLE * 3, 0, 1);
 	}
 
 	public void start(Mode mode) {
@@ -256,7 +256,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
 		float speed = specifics.getKineticSpeed();
 		if (speed == 0)
 			return 0;
-		return (int) Mth.lerp(Mth.clamp(Math.abs(speed) / 512f, 0, 1), 1, 60);
+		return (int) Mth.lerp(Math.clamp(Math.abs(speed) / 512f, 0, 1), 1, 60);
 	}
 
 	protected void spawnParticles() {

@@ -28,7 +28,7 @@ public class ExtendoGripRenderHandler {
 
 	public static void tick() {
 		lastMainHandAnimation = mainHandAnimation;
-		mainHandAnimation *= Mth.clamp(mainHandAnimation, .8f, .99f);
+		mainHandAnimation *= Math.clamp(mainHandAnimation, .8f, .99f);
 		pose = AllPartialModels.DEPLOYER_HAND_PUNCHING;
 		var player = Minecraft.getInstance().player;
 		if (player != null && AllItems.EXTENDO_GRIP.isIn(player.getOffhandItem())

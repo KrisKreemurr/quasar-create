@@ -55,7 +55,7 @@ public class EntityLauncher {
 
 		float xt = x(t);
 		float yt = y(t);
-		double progress = Mth.clamp(t / getTotalFlyingTicks(), 0, 1);
+		double progress = Math.clamp(t / getTotalFlyingTicks(), 0, 1);
 		double correctionStrength = Math.pow(progress, 3);
 
 		Vec3 vec = new Vec3(0, yt + (verticalDistance - yt) * correctionStrength * 0.5,

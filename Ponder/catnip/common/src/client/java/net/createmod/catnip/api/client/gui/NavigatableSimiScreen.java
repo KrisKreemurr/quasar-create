@@ -105,7 +105,10 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		// apply transition scaling
 
 		// see the docs on getGuiPartialTicks for why this is used
@@ -119,7 +122,7 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 		transforms.translate(-this.depthPointX, -this.depthPointY);
 
 		this.extractScaledRenderState(graphics, mouseX, mouseY, partialTicks);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 
 		transforms.popMatrix();
 	}
@@ -136,7 +139,7 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 			UIRenderHelper.breadcrumbArrow(graphics, x, height - 51, 30, 20, 5, colors);
 			UIRenderHelper.breadcrumbArrow(graphics, x - 30, height - 51, 30, 20, 5, colors);
 
-			if (backTrack.isHoveredOrFocused()) {
+			if ((backTrack.isHovered() || backTrack.isFocused())) {
 				Component component = backTrackingComponent();
 				graphics.text(font, component, 41 - font.width(component) / 2, height - 16, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB(), false);
 				if (Mth.equal(arrowAnimation.getValue(), arrowAnimation.getChaseTarget())) {

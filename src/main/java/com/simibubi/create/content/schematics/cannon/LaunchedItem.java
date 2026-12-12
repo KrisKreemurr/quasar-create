@@ -165,7 +165,7 @@ public abstract class LaunchedItem {
 			casings = new CasingType[length];
 			for (int i = 0; i < casings.length; i++)
 				casings[i] = i >= intArray.length ? CasingType.NONE
-					: CasingType.values()[Mth.clamp(intArray[i], 0, CasingType.values().length - 1)];
+					: CasingType.values()[Math.clamp(intArray[i], 0, CasingType.values().length - 1)];
 			super.readNBT(nbt, registries, holderGetter);
 		}
 

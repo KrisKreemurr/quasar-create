@@ -83,12 +83,15 @@ public class GoggleConfigScreen extends AbstractSimiScreen {
 			tooltipHeight += 2;
 		}
 
-		offsetX = Mth.clamp(offsetX, -width / 2 - 5, width / 2 - tooltipWidth - 20);
-		offsetY = Mth.clamp(offsetY, -height / 2 + 17, height / 2 - tooltipHeight + 5);
+		offsetX = Math.clamp(offsetX, -width / 2 - 5, width / 2 - tooltipWidth - 20);
+		offsetY = Math.clamp(offsetY, -height / 2 + 17, height / 2 - tooltipHeight + 5);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		int posX = width / 2 + offsetX;
 		int posY = height / 2 + offsetY;
 		graphics.setComponentTooltipForNextFrame(font, tooltip, posX, posY);
@@ -97,6 +100,6 @@ public class GoggleConfigScreen extends AbstractSimiScreen {
 		GuiGameElement.of(goggles)
 			.at(posX + 10, posY - 16, 450)
 			.submit(graphics);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 }

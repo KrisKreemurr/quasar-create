@@ -102,13 +102,13 @@ public class BacktankBlockEntity extends KineticBlockEntity implements Nameable 
 
 		int prevComparatorLevel = getComparatorOutput();
 		float abs = Math.abs(getSpeed());
-		int increment = Mth.clamp(((int) abs - 100) / 20, 1, 5);
+		int increment = Math.clamp(((int) abs - 100) / 20, 1, 5);
 		airLevel = Math.min(max, airLevel + increment);
 		if (getComparatorOutput() != prevComparatorLevel && !level.isClientSide())
 			level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
 		if (airLevel == max)
 			sendData();
-		airLevelTimer = Mth.clamp((int) (128f - abs / 5f) - 108, 0, 20);
+		airLevelTimer = Math.clamp((int) (128f - abs / 5f) - 108, 0, 20);
 	}
 
 	public int getComparatorOutput() {

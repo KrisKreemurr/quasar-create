@@ -5,13 +5,13 @@ import java.util.function.BiFunction;
 
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.BlendFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.AddressMode;
 import com.mojang.renderpearl.api.textures.FilterMode;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -64,7 +64,7 @@ public class RenderTypes {
 	private static final RenderType ITEM_GLOWING_TRANSLUCENT = blockAtlasType("create:item_glowing_translucent",
 		RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE, false);
 
-	private static RenderType blockAtlasType(String name, com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline,
+	private static RenderType blockAtlasType(String name, com.mojang.blaze3d.pipeline.RenderPipeline pipeline,
 		boolean mipmap) {
 		return RenderType.create(name, RenderSetup.builder(pipeline)
 			.withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS, () -> RenderSystem.getSamplerCache()
@@ -129,7 +129,7 @@ public class RenderTypes {
 		FilterMode filterMode = linearFiltering ? FilterMode.LINEAR : FilterMode.NEAREST;
 		return RenderType.create(
 			"create_train_map",
-			RenderSetup.builder(RenderPipelines.GUI_TEXTURED)
+			RenderSetup.builder(net.minecraft.client.gui.GuiPipeline.TEXTURED)
 				.withTexture("Sampler0", location, () -> RenderSystem.getSamplerCache()
 					.getSampler(AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, filterMode, filterMode, false))
 				.useLightmap()

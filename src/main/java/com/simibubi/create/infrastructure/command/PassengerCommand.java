@@ -23,11 +23,11 @@ public class PassengerCommand {
 							EntityArgument.getEntity(ctx, "rider"), 0);
 						return 1;
 					})
-					.then(Commands.argument("seatIndex", IntegerArgumentType.integer(0))
+					.then(Commands.argument("seatIndex", net.minecraft.commands.arguments.IntegerArgument.integer(0))
 						.executes(ctx -> {
 							run(ctx.getSource(), EntityArgument.getEntity(ctx, "vehicle"),
 								EntityArgument.getEntity(ctx, "rider"),
-								IntegerArgumentType.getInteger(ctx, "seatIndex"));
+								net.minecraft.commands.arguments.IntegerArgument.getInteger(ctx, "seatIndex"));
 							return 1;
 						}))));
 	}

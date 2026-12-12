@@ -588,7 +588,7 @@ public class ChuteBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		final float gravity = 4f;
 
 		float motion = (push + pull) * fanSpeedModifier;
-		return (Mth.clamp(motion, -maxItemSpeed, maxItemSpeed) + (motion <= 0 ? -gravity : 0)) / 20f;
+		return (Math.clamp(motion, -maxItemSpeed, maxItemSpeed) + (motion <= 0 ? -gravity : 0)) / 20f;
 	}
 
 	@Override

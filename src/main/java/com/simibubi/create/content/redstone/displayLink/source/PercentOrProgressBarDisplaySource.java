@@ -38,7 +38,7 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
 			length = sizeForWideChars(length);
 
 		// clamp just in case - #7371
-		float currentLevel = Mth.clamp(rawProgress, 0, 1);
+		float currentLevel = Math.clamp(rawProgress, 0, 1);
 		int filledLength = (int) (currentLevel * length);
 
 		if (length < 1)
@@ -51,7 +51,7 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
 	}
 
 	protected MutableComponent formatNumeric(DisplayLinkContext context, Float currentLevel) {
-		return Component.literal(Mth.clamp((int) (currentLevel * 100), 0, 100) + "%");
+		return Component.literal(Math.clamp((int) (currentLevel * 100), 0, 100) + "%");
 	}
 
 	@Nullable

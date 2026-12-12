@@ -301,7 +301,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 		max += schedule.size() * CARD_HEIGHT + 24;
 		float target = scroll.getChaseTarget();
 		if (max > 0)
-			scroll.chase(Mth.clamp(target - (float) scrollY * 12, 0, max), 0.7f, Chaser.EXP);
+			scroll.chase(Math.clamp(target - (float) scrollY * 12, 0, max), 0.7f, Chaser.EXP);
 		else
 			scroll.chase(0, 0.7f, Chaser.EXP);
 		return true;

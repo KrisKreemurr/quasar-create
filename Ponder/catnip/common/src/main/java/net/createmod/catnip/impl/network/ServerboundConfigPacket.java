@@ -41,7 +41,7 @@ public class ServerboundConfigPacket<T> implements SelfHandlingPayload {
 	@Override
 	public void handle(ServerPlayer player) {/*
 		try {
-			if (!Commands.LEVEL_GAMEMASTERS.check(player.permissions()))
+			if (!net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS.check(player.permissions()))
 				return;
 
 			ModConfigSpec spec = ConfigHelper.findModConfigSpecFor(net.createmod.catnip.config.QuasarConfigTypes.SERVER, modID);

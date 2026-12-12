@@ -360,7 +360,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 					sendData();
 				}
 
-				float value = Mth.clamp(lidProgress.getValue() - getWindUpSpeed(), 0, 1);
+				float value = Math.clamp(lidProgress.getValue() - getWindUpSpeed(), 0, 1);
 				lidProgress.setValue(value);
 
 				int soundRate = (int) (1 / (getWindUpSpeed() * 5)) + 1;

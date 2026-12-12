@@ -160,7 +160,7 @@ public class AllPotatoProjectileEntityHitActions {
 			for (int teleportTry = 0; teleportTry < 16; ++teleportTry) {
 				double teleportX = entityX + (livingEntity.getRandom()
 					.nextDouble() - 0.5D) * teleportDiameter;
-				double teleportY = Mth.clamp(entityY + (livingEntity.getRandom()
+				double teleportY = Math.clamp(entityY + (livingEntity.getRandom()
 					.nextInt((int) teleportDiameter) - (int) (teleportDiameter / 2)), 0.0D, level.getHeight() - 1);
 				double teleportZ = entityZ + (livingEntity.getRandom()
 					.nextDouble() - 0.5D) * teleportDiameter;

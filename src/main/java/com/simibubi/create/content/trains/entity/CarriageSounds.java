@@ -145,8 +145,8 @@ public class CarriageSounds {
 
 		volume = Math.min(volume, distanceFactor.getValue() / 800);
 
-		float pitch = Mth.clamp(speedFactor.getValue() * 2 + .25f, .75f, 1.95f) - pitchModifier;
-//		float pitch2 = Mth.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
+		float pitch = Math.clamp(speedFactor.getValue() * 2 + .25f, .75f, 1.95f) - pitchModifier;
+//		float pitch2 = Math.clamp(speedFactor.getValue() * 2, 0.75f, 1.25f) - pitchModifier;
 
 		if (minecartEsqueSound != null)
 			minecartEsqueSound.setPitch(pitch * 1.5f);
@@ -206,8 +206,8 @@ public class CarriageSounds {
 
 		sharedHonkSound = playIfMissing(mc, sharedHonkSound, continuousSound.getMainEvent(), true);
 		sharedHonkSound.setLocation(soundLocation);
-		float fadeout = Mth.clamp((3 - train.honkTicks) / 3f, 0, 1);
-		float fadein = Mth.clamp((train.honkTicks - 17) / 3f, 0, 1);
+		float fadeout = Math.clamp((3 - train.honkTicks) / 3f, 0, 1);
+		float fadein = Math.clamp((train.honkTicks - 17) / 3f, 0, 1);
 		sharedHonkSound.setVolume(1 - fadeout - fadein);
 		sharedHonkSound.setPitch(honkPitch);
 

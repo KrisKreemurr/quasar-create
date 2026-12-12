@@ -14,9 +14,9 @@ public class DebugValueCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("debugValue")
 			.requires(cs -> true)
-			.then(Commands.argument("value", FloatArgumentType.floatArg())
+			.then(Commands.argument("value", net.minecraft.commands.arguments.FloatArgument.floatArg())
 				.executes((ctx) -> {
-					value = FloatArgumentType.getFloat(ctx, "value");
+					value = net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "value");
 					ctx.getSource().sendSuccess(() -> {
 						return Component.literal("Set value to: " + value);
 					}, true);

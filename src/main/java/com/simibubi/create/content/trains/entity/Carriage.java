@@ -645,7 +645,7 @@ public class Carriage {
 			else if (!leadingIsCurrent && leadingDiff < trailingDiff && trailingDiff > 1)
 				cutoff = 0;
 			else
-				cutoff = (float) Mth.clamp(1 - (leadingIsCurrent ? leadingDiff : trailingDiff), 0, 1)
+				cutoff = (float) Math.clamp(1 - (leadingIsCurrent ? leadingDiff : trailingDiff), 0, 1)
 					* (leadingIsCurrent ? 1 : -1);
 		}
 

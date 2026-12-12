@@ -263,7 +263,7 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
 	public int getCountDownSpeed() {
 		if (getSpeed() == 0)
 			return 0;
-		return Mth.clamp((int) Math.abs(getSpeed()), 4, 250);
+		return Math.clamp((int) Math.abs(getSpeed()), 4, 250);
 	}
 
 	@Override

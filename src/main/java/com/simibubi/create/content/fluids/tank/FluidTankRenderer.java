@@ -62,7 +62,7 @@ public class FluidTankRenderer extends SafeBlockEntityRenderer<FluidTankBlockEnt
 			level = be.getFillState();
 		if (level < 1 / (512f * totalHeight))
 			return;
-		float clampedLevel = Mth.clamp(level * totalHeight, 0, totalHeight);
+		float clampedLevel = Math.clamp(level * totalHeight, 0, totalHeight);
 
 		FluidTank tank = be.tankInventory;
 		FluidStack fluidStack = tank.getFluid();
@@ -182,7 +182,7 @@ public class FluidTankRenderer extends SafeBlockEntityRenderer<FluidTankBlockEnt
 		float level = state.level;
 		if (level < 1 / (512f * totalHeight))
 			return;
-		float clampedLevel = Mth.clamp(level * totalHeight, 0, totalHeight);
+		float clampedLevel = Math.clamp(level * totalHeight, 0, totalHeight);
 
 		FluidStack fluidStack = state.fluid;
 		if (fluidStack.isEmpty())

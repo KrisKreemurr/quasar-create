@@ -22,7 +22,7 @@ public abstract class ZapperItemRenderer extends CustomRenderedItemModelRenderer
 
 	protected float getAnimationProgress(float pt, boolean leftHanded, boolean mainHand) {
 		float animation = CreateClient.ZAPPER_RENDER_HANDLER.getAnimation(mainHand ^ leftHanded, pt);
-		return Mth.clamp(animation * 5, 0, 1);
+		return Math.clamp(animation * 5, 0, 1);
 	}
 
 	protected float getAnimationProgress(boolean leftHanded, boolean mainHand) {

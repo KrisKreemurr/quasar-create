@@ -52,8 +52,11 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		float fade = Mth.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10f, 1 / 512f, 1);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
+		float fade = Math.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10f, 1 / 512f, 1);
 		int alpha = (int) (Math.min(1, (ticksOpen + AnimationTickHolder.getPartialTicks()) / 20f) * 112);
 		graphics.fillGradient(0, 0, width, height, alpha << 24, alpha << 24);
 
@@ -143,7 +146,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 			int color = ((int) (fade * 255) << 24) | 0xffffff;
 			graphics.text(font, tip, cx - font.width(tip) / 2, height - 72, color, false);
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	@Override public void tick() { ticksOpen++; super.tick(); }

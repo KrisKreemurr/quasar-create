@@ -85,7 +85,7 @@ public class BeltHelper {
 			.getValue(BeltBlock.SLOPE);
 		int verticality = slope == BeltSlope.DOWNWARD ? -1 : slope == BeltSlope.UPWARD ? 1 : 0;
 
-		return pos.offset(offset * vec.getX(), Mth.clamp(offset, 0, controller.beltLength - 1) * verticality,
+		return pos.offset(offset * vec.getX(), Math.clamp(offset, 0, controller.beltLength - 1) * verticality,
 			offset * vec.getZ());
 	}
 

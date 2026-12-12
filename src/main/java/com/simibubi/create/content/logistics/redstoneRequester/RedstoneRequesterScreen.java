@@ -205,7 +205,7 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 					.isEmpty())
 					return true;
 				amounts.set(i,
-					Mth.clamp((int) (amounts.get(i) + Math.signum(scrollY) * (isShiftDown() ? 10 : 1)), 1, 256));
+					Math.clamp((int) (amounts.get(i) + Math.signum(scrollY) * (isShiftDown() ? 10 : 1)), 1, 256));
 				return true;
 			}
 		}

@@ -26,7 +26,7 @@ import com.simibubi.create.foundation.utility.CreatePaths;
 import net.createmod.catnip.api.client.gui.element.GuiGameElement;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -156,7 +156,7 @@ public class SchematicTableScreen extends AbstractSimiContainerScreen<SchematicT
 
 		int width = (int) (SCHEMATIC_TABLE_PROGRESS.getWidth()
 			* Mth.lerp(partialTicks, lastChasingProgress, chasingProgress));
-		graphics.blit(RenderPipelines.GUI_TEXTURED, SCHEMATIC_TABLE_PROGRESS.location, x + 70, y + 59,
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, SCHEMATIC_TABLE_PROGRESS.location, x + 70, y + 59,
 			SCHEMATIC_TABLE_PROGRESS.getStartX(), SCHEMATIC_TABLE_PROGRESS.getStartY(), width,
 			SCHEMATIC_TABLE_PROGRESS.getHeight(), 256, 256);
 	}

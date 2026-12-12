@@ -756,7 +756,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		float totalUnits = getTotalFluidUnits(0);
 		if (totalUnits == 0)
 			return;
-		float fluidLevel = Mth.clamp(totalUnits / 2000, 0, 1);
+		float fluidLevel = Math.clamp(totalUnits / 2000, 0, 1);
 		float rim = 2 / 16f;
 		float space = 12 / 16f;
 		float surface = worldPosition.getY() + rim + space * fluidLevel + 1 / 32f;

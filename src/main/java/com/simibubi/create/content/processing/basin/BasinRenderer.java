@@ -87,7 +87,7 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 
 	private static void renderItems(BasinBlockEntity basin, float partialTicks, float fluidLevel, PoseStack ms,
 		SubmitNodeCollector collector, int light) {
-		float level = Mth.clamp(fluidLevel - .3f, .125f, .6f);
+		float level = Math.clamp(fluidLevel - .3f, .125f, .6f);
 
 		ms.pushPose();
 		BlockPos pos = basin.getBlockPos();
@@ -351,7 +351,7 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 		if (totalUnits < 1)
 			return 0;
 
-		float fluidLevel = Mth.clamp(totalUnits / 2000, 0, 1);
+		float fluidLevel = Math.clamp(totalUnits / 2000, 0, 1);
 		fluidLevel = 1 - ((1 - fluidLevel) * (1 - fluidLevel));
 
 		float xMin = 2 / 16f;
@@ -372,7 +372,7 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 				if (units < 1)
 					continue;
 
-				float partial = Mth.clamp(units / totalUnits, 0, 1);
+				float partial = Math.clamp(units / totalUnits, 0, 1);
 				xMax += partial * 12 / 16f;
 				FluidRenderHelper.submitFluidBox(collector, (TypedInstance<Fluid>) renderedFluid, xMin, yMin, zMin, xMax,
 					yMax, zMax, ms, light, false, false);

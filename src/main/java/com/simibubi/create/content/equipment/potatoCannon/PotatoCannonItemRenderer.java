@@ -60,7 +60,7 @@ public class PotatoCannonItemRenderer implements ItemModel {
 				float speed = CreateClient.POTATO_CANNON_RENDER_HANDLER
 					.getAnimation(inMainHand ^ leftHanded, partialTicks);
 				recoil = speed;
-				angle += 360 * Mth.clamp(speed * 5, 0, 1);
+				angle += 360 * Math.clamp(speed * 5, 0, 1);
 			}
 		}
 		angle %= 360;

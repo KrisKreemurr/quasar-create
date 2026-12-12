@@ -108,7 +108,7 @@ public class ScrollValueBehaviour extends BlockEntityBehaviour implements ValueS
 	}
 
 	public void setValue(int value) {
-		value = Mth.clamp(value, min, max);
+		value = Math.clamp(value, min, max);
 		if (value == this.value)
 			return;
 		this.value = value;

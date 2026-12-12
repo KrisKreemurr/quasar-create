@@ -18,7 +18,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -133,8 +132,9 @@ public class PlacementOffset {
 		}
 
 		BlockState newState = world.getBlockState(newPos);
-		SoundType soundtype = newState.getSoundType();
-		world.playSound(null, newPos, soundtype.getPlaceSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+		// 26.4: block sounds are data-driven sound sets
+		net.minecraft.world.level.block.sounds.BlockSoundSet soundtype = newState.getSounds(world);
+		soundtype.placeSound().ifPresent(sound -> world.playSound(null, newPos, sound.value(), SoundSource.BLOCKS, (soundtype.volume() + 1.0F) / 2.0F, soundtype.pitch() * 0.8F));
 		world.gameEvent(GameEvent.BLOCK_PLACE, newPos, GameEvent.Context.of(player, newState));
 
 		player.awardStat(Stats.ITEM_USED.get(blockItem));

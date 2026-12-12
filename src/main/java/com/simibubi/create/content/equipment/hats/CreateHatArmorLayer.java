@@ -53,7 +53,7 @@ public class CreateHatArmorLayer<S extends LivingEntityRenderState, M extends En
 		partsToHead.forEach(part -> part.translateAndRotate(ms));
 		ModelPart lastChild = partsToHead.get(partsToHead.size() - 1);
 		if (!lastChild.isEmpty() && !lastChild.cubes.isEmpty()) {
-			Cube cube = lastChild.cubes.get(Mth.clamp(info.cubeIndex(), 0, lastChild.cubes.size() - 1));
+			Cube cube = lastChild.cubes.get(Math.clamp(info.cubeIndex(), 0, lastChild.cubes.size() - 1));
 			ms.translate(info.offset().x() / 16f, (cube.minY - cube.maxY + info.offset().y()) / 16f,
 				info.offset().z() / 16f);
 			float scale = Math.max(cube.maxX - cube.minX, cube.maxZ - cube.minZ) / 8f * info.scale();

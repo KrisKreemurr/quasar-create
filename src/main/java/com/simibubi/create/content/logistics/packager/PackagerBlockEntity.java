@@ -651,7 +651,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 
 	public float getTrayOffset(float partialTicks) {
 		float tickCycle = animationInward ? animationTicks - partialTicks : animationTicks - 5 - partialTicks;
-		float progress = Mth.clamp(tickCycle / (CYCLE - 5) * 2 - 1, -1, 1);
+		float progress = Math.clamp(tickCycle / (CYCLE - 5) * 2 - 1, -1, 1);
 		progress = 1 - progress * progress;
 		return progress * progress;
 	}

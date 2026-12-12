@@ -92,7 +92,7 @@ public class FrogportVisual extends AbstractBlockEntityVisual<FrogportBlockEntit
 			tonguePitch = (float) Mth.atan2(diff.y, diff.multiply(1, 0, 1)
 				.length() + (3 / 16f)) * Mth.RAD_TO_DEG;
 			tongueLength = Math.max((float) diff.length(), 1);
-			headPitch = Mth.clamp(tonguePitch * 2, 60, 100);
+			headPitch = Math.clamp(tonguePitch * 2, 60, 100);
 		}
 
 		if (animating) {

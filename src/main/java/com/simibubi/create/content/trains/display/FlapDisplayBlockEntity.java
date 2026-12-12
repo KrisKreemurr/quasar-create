@@ -118,8 +118,8 @@ public class FlapDisplayBlockEntity extends KineticBlockEntity {
 		if (activeFlaps == 0)
 			return;
 
-		float volume = Mth.clamp(activeFlaps / 20f, 0.25f, 1.5f);
-		float bgVolume = Mth.clamp(activeFlaps / 40f, 0.25f, 1f);
+		float volume = Math.clamp(activeFlaps / 20f, 0.25f, 1.5f);
+		float bgVolume = Math.clamp(activeFlaps / 40f, 0.25f, 1f);
 		BlockPos middle = worldPosition.relative(getDirection().getClockWise(), xSize / 2)
 			.relative(Direction.DOWN, ySize / 2);
 		AllSoundEvents.SCROLL_VALUE.playAt(level, middle, volume, 0.56f, false);
@@ -255,7 +255,7 @@ public class FlapDisplayBlockEntity extends KineticBlockEntity {
 	}
 
 	public int getLineIndexAt(double yCoord) {
-		return (int) Mth.clamp(Math.floor(2 * (worldPosition.getY() - yCoord + 1)), 0, ySize * 2);
+		return (int) Math.clamp(Math.floor(2 * (worldPosition.getY() - yCoord + 1)), 0, ySize * 2);
 	}
 
 	public FlapDisplayBlockEntity getController() {

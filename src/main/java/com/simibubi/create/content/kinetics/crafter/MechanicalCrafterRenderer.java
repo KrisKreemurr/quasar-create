@@ -82,7 +82,7 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 		if (be.phase == Phase.EXPORTING) {
 			Direction targetDirection = MechanicalCrafterBlock.getTargetDirection(be.getBlockState());
 			float progress =
-				Mth.clamp((1000 - be.countDown + be.getCountDownSpeed() * partialTicks) / 1000f, 0, 1);
+				Math.clamp((1000 - be.countDown + be.getCountDownSpeed() * partialTicks) / 1000f, 0, 1);
 			vec = vec.add(Vec3.atLowerCornerOf(targetDirection.getUnitVec3i())
 				.scale(progress * .75f));
 		}
@@ -119,9 +119,9 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 			items = be.groupedItemsBeforeCraft;
 			items.calcStats();
 			float progress =
-				Mth.clamp((2000 - be.countDown + be.getCountDownSpeed() * partialTicks) / 1000f, 0, 1);
-			float earlyProgress = Mth.clamp(progress * 2, 0, 1);
-			float lateProgress = Mth.clamp(progress * 2 - 1, 0, 1);
+				Math.clamp((2000 - be.countDown + be.getCountDownSpeed() * partialTicks) / 1000f, 0, 1);
+			float earlyProgress = Math.clamp(progress * 2, 0, 1);
+			float lateProgress = Math.clamp(progress * 2 - 1, 0, 1);
 
 			ms.scale(1 - lateProgress, 1 - lateProgress, 1 - lateProgress);
 			Vec3 centering =
@@ -162,9 +162,9 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 			return;
 
 		items = be.groupedItems;
-		float progress = Mth.clamp((1000 - be.countDown + be.getCountDownSpeed() * partialTicks) / 1000f, 0, 1);
-		float earlyProgress = Mth.clamp(progress * 2, 0, 1);
-		float lateProgress = Mth.clamp(progress * 2 - 1, 0, 1);
+		float progress = Math.clamp((1000 - be.countDown + be.getCountDownSpeed() * partialTicks) / 1000f, 0, 1);
+		float earlyProgress = Math.clamp(progress * 2, 0, 1);
+		float lateProgress = Math.clamp(progress * 2 - 1, 0, 1);
 
 		ms.pushPose();
 		ms.rotate(Axis.ZP.rotationDegrees(earlyProgress * 2 * 360));

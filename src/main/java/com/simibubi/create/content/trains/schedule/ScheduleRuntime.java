@@ -201,7 +201,7 @@ public class ScheduleRuntime {
 	public void setSchedule(Schedule schedule, boolean auto) {
 		reset();
 		this.schedule = schedule;
-		currentEntry = Mth.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
+		currentEntry = Math.clamp(schedule.savedProgress, 0, schedule.entries.size() - 1);
 		paused = false;
 		isAutoSchedule = auto;
 		train.status.newSchedule();

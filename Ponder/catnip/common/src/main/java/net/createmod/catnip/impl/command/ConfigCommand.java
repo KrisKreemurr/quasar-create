@@ -42,11 +42,11 @@ public class ConfigCommand {
 					return Command.SINGLE_SUCCESS;
 				})
 				.then(Commands.literal("set")
-					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-					.then(Commands.argument("value", StringArgumentType.string())
+					.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
+					.then(Commands.argument("value", net.minecraft.commands.arguments.StringArgument.string())
 						.executes(ctx -> {
 							ConfigHelper.ConfigPath path = ConfigPathArgument.getPath(ctx, "path");
-							String value = StringArgumentType.getString(ctx, "value");
+							String value = net.minecraft.commands.arguments.StringArgument.getString(ctx, "value");
 
 							if (path.getType() == ModConfig.Type.CLIENT) {
 								ServerPlayer player = ctx.getSource().getPlayerOrException();

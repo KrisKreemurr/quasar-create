@@ -104,7 +104,7 @@ public class SteamEngineBlockEntity extends SmartBlockEntity implements IHaveGog
 		if (facing.getAxis() == Axis.Y)
 			facing = blockState.getValue(SteamEngineBlock.FACING);
 
-		float efficiency = Mth.clamp(tank.boiler.getEngineEfficiency(tank.getTotalTankSize()), 0, 1);
+		float efficiency = Math.clamp(tank.boiler.getEngineEfficiency(tank.getTotalTankSize()), 0, 1);
 		if (efficiency > 0)
 
 			award(AllAdvancements.STEAM_ENGINE);

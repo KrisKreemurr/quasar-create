@@ -59,7 +59,7 @@ public class LinkBulbRenderer extends SafeBlockEntityRenderer<LinkWithBulbBlockE
 		BlockState blockState = be.getBlockState();
 		Direction face = be.getBulbFacing(blockState);
 		float brightness = (float) (1 - 2 * Math.pow(bulbState.glow - .75f, 2));
-		brightness = Mth.clamp(brightness, -1, 1);
+		brightness = Math.clamp(brightness, -1, 1);
 		if (brightness <= 0)
 			return;
 

@@ -215,7 +215,7 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
 			return;
 		}
 
-		currentLevel = Mth.clamp(currentLevel, currentMinLevel, currentMaxLevel);
+		currentLevel = Math.clamp(currentLevel, currentMinLevel, currentMaxLevel);
 		changed = currentLevel != prevLevel;
 
 		boolean previouslyPowered = redstoneState;

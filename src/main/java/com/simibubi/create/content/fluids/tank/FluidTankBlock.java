@@ -245,7 +245,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 
 		if (soundevent != null && !onClient) {
 			float pitch =
-				Mth.clamp(1 - (1f * fluidInTank.getAmount() / (FluidTankBlockEntity.getCapacityMultiplier() * 16)), 0,
+				Math.clamp(1 - (1f * fluidInTank.getAmount() / (FluidTankBlockEntity.getCapacityMultiplier() * 16)), 0,
 					1);
 			pitch /= 1.5f;
 			pitch += .5f;

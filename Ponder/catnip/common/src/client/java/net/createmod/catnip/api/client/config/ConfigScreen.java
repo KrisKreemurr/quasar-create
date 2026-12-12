@@ -52,7 +52,10 @@ public abstract class ConfigScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+	    int mouseX = guiGraphics.mouseX();
+	    int mouseY = guiGraphics.mouseY();
+	    float partialTick = guiGraphics.partialTicks();
 	}
 
 	@Override

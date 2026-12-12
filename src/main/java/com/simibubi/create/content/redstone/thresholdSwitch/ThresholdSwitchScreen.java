@@ -21,7 +21,7 @@ import net.createmod.ponder.impl.client.gui.PonderTagScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -123,10 +123,13 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		layout();
 		renderWindow(graphics, mouseX, mouseY);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 		renderTooltips(graphics, mouseX, mouseY);
 	}
 
@@ -182,7 +185,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 		for (boolean power : new boolean[] { true, false }) {
 			boolean lit = blockEntity.isInverted() ^ power;
 			int iconY = torchY + (power ? 0 : 24);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, lit ? REDSTONE_TORCH_ON : REDSTONE_TORCH_OFF,
+			graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, lit ? REDSTONE_TORCH_ON : REDSTONE_TORCH_OFF,
 				torchX, iconY, 0, 0, 16, 16, 16, 16);
 		}
 	}
@@ -307,7 +310,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 		if (max < min)
 			return;
 		onAbove.withRange(min, max + 1);
-		int roundedState = Mth.clamp(onAbove.getState() / valueStep * valueStep, min, max);
+		int roundedState = Math.clamp(onAbove.getState() / valueStep * valueStep, min, max);
 		if (roundedState != onAbove.getState()) {
 			onAbove.setState(roundedState);
 			onAbove.onChanged();
@@ -318,7 +321,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 		if (max < min)
 			return;
 		offBelow.withRange(min, max + 1);
-		roundedState = Mth.clamp(offBelow.getState() / valueStep * valueStep, min, max);
+		roundedState = Math.clamp(offBelow.getState() / valueStep * valueStep, min, max);
 		if (roundedState != offBelow.getState()) {
 			offBelow.setState(roundedState);
 			offBelow.onChanged();

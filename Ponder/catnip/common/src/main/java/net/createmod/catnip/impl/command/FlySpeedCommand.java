@@ -17,13 +17,13 @@ import net.minecraft.world.entity.player.Abilities;
 public class FlySpeedCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("flySpeed")
-			.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-			.then(Commands.argument("speed", FloatArgumentType.floatArg(0))
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
+			.then(Commands.argument("speed", net.minecraft.commands.arguments.FloatArgument.floatArg(0))
 				.then(Commands.argument("target", EntityArgument.player())
 					.executes(ctx -> sendFlySpeedUpdate(ctx, EntityArgument.getPlayer(ctx, "target"),
-						FloatArgumentType.getFloat(ctx, "speed"))))
+						net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "speed"))))
 				.executes(ctx -> sendFlySpeedUpdate(ctx, ctx.getSource()
-					.getPlayerOrException(), FloatArgumentType.getFloat(ctx, "speed"))))
+					.getPlayerOrException(), net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "speed"))))
 			.then(Commands.literal("reset")
 				.then(Commands.argument("target", EntityArgument.player())
 					.executes(ctx -> sendFlySpeedUpdate(ctx, EntityArgument.getPlayer(ctx, "target"), 0.05f)))

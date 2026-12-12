@@ -210,7 +210,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			}
 			displayedItems.add(visibleCategory);
 		}
-		firstRow = Mth.clamp(firstRow, 0, maxFirstRow());
+		firstRow = Math.clamp(firstRow, 0, maxFirstRow());
 	}
 
 	private int maxFirstRow() {
@@ -243,7 +243,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		}
 
 		int available = stock.count == BigItemStack.INF ? Integer.MAX_VALUE : stock.count;
-		selected.count = Mth.clamp(selected.count + change, 0, available);
+		selected.count = Math.clamp(selected.count + change, 0, available);
 		if (selected.count == 0)
 			itemsToOrder.remove(selected);
 	}
@@ -400,7 +400,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			return true;
 		}
 		if (stockIndex >= 0 || mouseX >= itemsX && mouseX < itemsX + COLS * SLOT) {
-			firstRow = Mth.clamp(firstRow - (int) Math.signum(scrollY), 0, maxFirstRow());
+			firstRow = Math.clamp(firstRow - (int) Math.signum(scrollY), 0, maxFirstRow());
 			return true;
 		}
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

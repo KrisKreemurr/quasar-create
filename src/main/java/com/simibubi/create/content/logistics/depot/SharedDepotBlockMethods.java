@@ -126,7 +126,7 @@ public class SharedDepotBlockMethods {
 		float f = depotBehaviour.getPresentStackSize();
 		Integer max = depotBehaviour.maxStackSize.get();
 		f = f / (max == 0 ? 64 : max);
-		return Mth.clamp(Mth.floor(f * 14.0F) + (f > 0 ? 1 : 0), 0, 15);
+		return Math.clamp(Mth.floor(f * 14.0F) + (f > 0 ? 1 : 0), 0, 15);
 	}
 
 }

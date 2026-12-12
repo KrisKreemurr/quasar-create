@@ -15,7 +15,7 @@ public class CatnipCommands {
 		LiteralCommandNode<CommandSourceStack> util = buildUtilityCommands();
 
 		LiteralCommandNode<CommandSourceStack> catnipRoot = Commands.literal("catnip")
-			.requires(Commands.hasPermission(Commands.LEVEL_ALL))
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			//.then(ConfigCommand.register()) FIXME: config
 			.then(util)
 			.build();

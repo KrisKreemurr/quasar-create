@@ -21,7 +21,7 @@ public class PonderCommand {
 
 	static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("ponder")
-			.requires(Commands.hasPermission(Commands.LEVEL_ALL))
+			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_ALL))
 			.executes(ctx -> openScene("ponder:tags", ctx.getSource().getPlayerOrException()))
 			.then(Commands.literal("reload")
 				.executes(ctx -> reloadPonderIndex(ctx.getSource().getPlayerOrException()))
@@ -37,7 +37,7 @@ public class PonderCommand {
 				.executes(ctx -> openScene(IdentifierArgument.getId(ctx, "scene").toString(),
 					ctx.getSource().getPlayerOrException()))
 				.then(Commands.argument("targets", EntityArgument.players())
-					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+					.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.executes(ctx -> openScene(
 						IdentifierArgument.getId(ctx, "scene").toString(),
 						EntityArgument.getPlayers(ctx, "targets")))

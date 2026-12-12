@@ -64,7 +64,7 @@ public class SuperGlueItem extends Item {
 				.scale(1 / 16f);
 			if (fullBlock)
 				offset =
-					new Vec3(Mth.clamp(offset.x, -.5, .5), Mth.clamp(offset.y, -.5, .5), Mth.clamp(offset.z, -.5, .5));
+					new Vec3(Math.clamp(offset.x, -.5, .5), Math.clamp(offset.y, -.5, .5), Math.clamp(offset.z, -.5, .5));
 			Vec3 particlePos = facePos.add(offset);
 			world.addParticle(new ItemParticleOption(ParticleTypes.ITEM, stack.getItem()), particlePos.x, particlePos.y,
 				particlePos.z, motion.x, motion.y, motion.z);

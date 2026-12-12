@@ -75,7 +75,10 @@ public abstract class ZapperScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		layout();
 		background.render(graphics, left, top);
 		drawOnBackground(graphics, left, top);
@@ -91,7 +94,7 @@ public abstract class ZapperScreen extends AbstractSimiScreen {
 			// centred here, so compensate instead of placing most of it off-screen.
 			.at(left + background.getWidth() - 48, top + background.getHeight() - 54, 100)
 			.submit(graphics);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	protected void drawOnBackground(GuiGraphicsExtractor graphics, int x, int y) {

@@ -180,7 +180,7 @@ public class BeltInventory {
 			// Apply Movement
 			currentItem.beltPosition += limitedMovement;
 			float diffToMiddle = currentItem.getTargetSideOffset() - currentItem.sideOffset;
-			currentItem.sideOffset += Mth.clamp(diffToMiddle * Math.abs(limitedMovement) * 6f, -Math.abs(diffToMiddle),
+			currentItem.sideOffset += Math.clamp(diffToMiddle * Math.abs(limitedMovement) * 6f, -Math.abs(diffToMiddle),
 				Math.abs(diffToMiddle));
 			currentPos = currentItem.beltPosition;
 

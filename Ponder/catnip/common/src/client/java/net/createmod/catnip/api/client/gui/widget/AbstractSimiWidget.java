@@ -97,13 +97,16 @@ public abstract class AbstractSimiWidget extends AbstractWidget implements Ticka
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		this.isHovered &= this.isActive();
 		this.beforeRender(graphics, mouseX, mouseY, partialTicks);
 		this.doRender(graphics, mouseX, mouseY, partialTicks);
 		this.afterRender(graphics, mouseX, mouseY, partialTicks);
 		this.renderTooltip(graphics, mouseX, mouseY, partialTicks);
-		this.wasHovered = this.isHoveredOrFocused();
+		this.wasHovered = (this.isHovered() || this.isFocused());
 	}
 
 	protected void renderTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {

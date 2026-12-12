@@ -224,7 +224,7 @@ public class TrainMapRenderer implements AutoCloseable {
 				renderType = RenderTypes.TRAIN_MAP.apply(location, linearFiltering);
 			}
 
-			graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, location,
+			graphics.blit(net.minecraft.client.renderer.pipeline.net.minecraft.client.gui.GuiPipeline.TEXTURED, location,
 				0, 0, 0, 0, WIDTH, HEIGHT, WIDTH, HEIGHT);
 		}
 

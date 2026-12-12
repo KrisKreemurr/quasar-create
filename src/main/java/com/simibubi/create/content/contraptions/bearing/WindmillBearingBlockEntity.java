@@ -79,7 +79,7 @@ public class WindmillBearingBlockEntity extends MechanicalBearingBlockEntity {
 			return lastGeneratedSpeed;
 		int sails = ((BearingContraption) movedContraption.getContraption()).getSailBlocks()
 			/ AllConfigs.server().kinetics.windmillSailsPerRPM.get();
-		return Mth.clamp(sails, 1, 16) * getAngleSpeedDirection();
+		return Math.clamp(sails, 1, 16) * getAngleSpeedDirection();
 	}
 
 	@Override

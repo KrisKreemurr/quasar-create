@@ -1,8 +1,8 @@
 package net.createmod.catnip.impl.fabric.client.mixin;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 import net.minecraft.resources.Identifier;
 

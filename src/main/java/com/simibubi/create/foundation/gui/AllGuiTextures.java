@@ -5,7 +5,7 @@ import com.simibubi.create.Create;
 import net.createmod.catnip.api.client.gui.TextureSheetSegment;
 import net.createmod.catnip.api.client.gui.element.ScreenElement;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 
@@ -299,7 +299,7 @@ public enum AllGuiTextures implements ScreenElement, TextureSheetSegment {
 
 	@Override
 	public void render(GuiGraphicsExtractor graphics, int x, int y) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, getId(), x, y, startX, startY, width, height, 256, 256);
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, getId(), x, y, startX, startY, width, height, 256, 256);
 	}
 
 	@Override

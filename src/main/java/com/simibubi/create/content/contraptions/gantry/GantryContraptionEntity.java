@@ -131,7 +131,7 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 		zeroSpeedTicks = 0;
 
 		if (sequencedOffsetLimit >= 0)
-			pinionMovementSpeed = (float) Mth.clamp(pinionMovementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
+			pinionMovementSpeed = (float) Math.clamp(pinionMovementSpeed, -sequencedOffsetLimit, sequencedOffsetLimit);
 		movementVec = Vec3.atLowerCornerOf(direction.getUnitVec3i())
 			.scale(pinionMovementSpeed);
 

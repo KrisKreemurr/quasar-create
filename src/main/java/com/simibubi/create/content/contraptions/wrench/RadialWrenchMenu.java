@@ -117,8 +117,11 @@ public class RadialWrenchMenu extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		float fade = Mth.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10f, 0, 1);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
+		float fade = Math.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10f, 0, 1);
 		int alpha = (int) (Math.min(1, (ticksOpen + AnimationTickHolder.getPartialTicks()) / 20f) * 144);
 		graphics.fillGradient(0, 0, width, height, alpha << 24, alpha << 24);
 
@@ -209,7 +212,7 @@ public class RadialWrenchMenu extends AbstractSimiScreen {
 		if (propertyIndex + 1 < properties.size())
 			graphics.centeredText(font, "↓  " + properties.get(propertyIndex + 1).getValue(), cx, cy + 32, 0xffaaaaaa);
 
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	private void submitChange() {

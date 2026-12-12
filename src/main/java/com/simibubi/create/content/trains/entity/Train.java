@@ -387,7 +387,7 @@ public class Train {
 		}
 
 		if (!stalled && speedBeforeStall != null) {
-			speed = Mth.clamp(speedBeforeStall, -1, 1);
+			speed = Math.clamp(speedBeforeStall, -1, 1);
 			speedBeforeStall = null;
 		}
 
@@ -736,7 +736,7 @@ public class Train {
 		navigation.cancelNavigation();
 		if (derailed)
 			return;
-		speed = -Mth.clamp(speed, -.5, .5);
+		speed = -Math.clamp(speed, -.5, .5);
 		derailed = true;
 		graph = null;
 		status.crash();

@@ -36,9 +36,8 @@ public class WrappedServerLevel extends ServerLevel {
 		LevelStorageAccess storage = ((MinecraftServerAccessor) level.getServer()).catnip$getStorageSource();
 		ServerLevelData data = (ServerLevelData) level.getLevelData();
 		LevelStem stem = new LevelStem(level.dimensionTypeRegistration(), level.getChunkSource().getGenerator());
-		long seed = ((BiomeManagerAccessor) level.getBiomeManager()).catnip$getBiomeZoomSeed();
-
-		super(level.getServer(), Util.backgroundExecutor(), storage, data, level.dimension(), stem, level.isDebug(), seed, Collections.emptyList(), false);
+		// 26.4: no debug flag or biome zoom seed (the seed is read from the stem)
+		super(level.getServer(), Util.backgroundExecutor(), storage, data, level.dimension(), stem, Collections.emptyList(), false);
 		this.level = level;
 	}
 
@@ -132,7 +131,7 @@ public class WrappedServerLevel extends ServerLevel {
 	}
 
 	@Override
-	public Holder<Biome> getUncachedNoiseBiome(int quartX, int quartY, int quartZ) {
-		return level.getUncachedNoiseBiome(quartX, quartY, quartZ);
+	public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+		return level.getUncachedBiome(x, y, z);
 	}
 }

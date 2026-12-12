@@ -142,7 +142,7 @@ public class DrillBlock extends DirectionalKineticBlock implements IBE<DrillBloc
 		double sub1 = Math.min(speedAbs / 16, 2);
 		double sub2 = Math.min(speedAbs / 32, 4);
 		double sub3 = Math.min(speedAbs / 64, 4);
-		return Mth.clamp(sub1 + sub2 + sub3, 1, 10);
+		return Math.clamp(sub1 + sub2 + sub3, 1, 10);
 	}
 
 	@Override

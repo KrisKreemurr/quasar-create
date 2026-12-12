@@ -110,7 +110,7 @@ public class GlassPipeVisual extends AbstractBlockEntityVisual<StraightPipeBlock
 				side = side.getOpposite();
 
 			var yStart = (inbound ? 0 : .5f);
-			var progressOffset = Mth.clamp(progress * .5f, 0, 1);
+			var progressOffset = Math.clamp(progress * .5f, 0, 1);
 
 			var fluidInstance = stream.get(flowTexture);
 

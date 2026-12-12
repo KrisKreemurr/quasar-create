@@ -6,7 +6,7 @@ import java.util.function.Function;
 import net.createmod.catnip.api.Catnip;
 import net.createmod.catnip.api.client.gui.texture.CatnipSpecialTextures;
 import net.createmod.catnip.impl.client.mixin.RenderTypeAccessor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -17,7 +17,7 @@ import net.minecraft.util.Util;
 public abstract class PonderRenderTypes {
 	private static final RenderType GUI = RenderTypeAccessor.catnip$create(
 		createLayerName("gui"),
-		RenderSetup.builder(RenderPipelines.GUI)
+		RenderSetup.builder(net.minecraft.client.gui.GuiPipeline.DEFAULT)
 			.createRenderSetup()
 	);
 

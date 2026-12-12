@@ -8,7 +8,7 @@ import net.createmod.catnip.api.client.gui.element.ScreenElement;
 import net.createmod.catnip.api.client.render.ColoredRenderable;
 import net.createmod.catnip.api.theme.Color;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 public enum CatnipGuiTextures implements TextureSheetSegment, ScreenElement, ColoredRenderable {
@@ -72,7 +72,7 @@ public enum CatnipGuiTextures implements TextureSheetSegment, ScreenElement, Col
 
 	@Override
 	public void render(GuiGraphicsExtractor graphics, int x, int y) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, getId(), x, y, startX, startY, width, height, sheetWidth, sheetHeight);
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, getId(), x, y, startX, startY, width, height, sheetWidth, sheetHeight);
 	}
 
 	@Override

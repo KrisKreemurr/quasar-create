@@ -93,14 +93,14 @@ public class AirCurrent {
 			Vec3 previousMotion = entity.getDeltaMovement();
 			float maxAcceleration = 5;
 
-			double xIn = Mth.clamp(flow.getX() * acceleration - previousMotion.x, -maxAcceleration, maxAcceleration);
-			double yIn = Mth.clamp(flow.getY() * acceleration - previousMotion.y, -maxAcceleration, maxAcceleration);
-			double zIn = Mth.clamp(flow.getZ() * acceleration - previousMotion.z, -maxAcceleration, maxAcceleration);
+			double xIn = Math.clamp(flow.getX() * acceleration - previousMotion.x, -maxAcceleration, maxAcceleration);
+			double yIn = Math.clamp(flow.getY() * acceleration - previousMotion.y, -maxAcceleration, maxAcceleration);
+			double zIn = Math.clamp(flow.getZ() * acceleration - previousMotion.z, -maxAcceleration, maxAcceleration);
 
 			entity.setDeltaMovement(previousMotion.add(new Vec3(xIn, yIn, zIn).scale(1 / 8f)));
 			entity.fallDistance = 0;
 			if (CatnipServices.PLATFORM.getEnv().isClient()) {
-				Client.enableClientPlayerSound(entity, Mth.clamp(speed / 128f * .4f, 0.01f, .4f));
+				Client.enableClientPlayerSound(entity, Math.clamp(speed / 128f * .4f, 0.01f, .4f));
 			}
 
 			if (entity instanceof ServerPlayer)
@@ -378,7 +378,7 @@ public class AirCurrent {
 
 			isClientPlayerInAirCurrent = true;
 
-			float pitch = (float) Mth.clamp(e.getDeltaMovement()
+			float pitch = (float) Math.clamp(e.getDeltaMovement()
 					.length() * .5f, .5f, 2f);
 
 			if (flyingSound == null || flyingSound.isStopped()) {

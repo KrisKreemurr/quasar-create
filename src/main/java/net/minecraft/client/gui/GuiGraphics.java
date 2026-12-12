@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.createmod.catnip.impl.client.render.MultiBufferSource;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -44,6 +44,6 @@ public class GuiGraphics extends GuiGraphicsExtractor {
 	}
 
 	public void blit(Identifier texture, int x, int y, int u, int v, int width, int height) {
-		blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, 256, 256);
+		blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, 256, 256);
 	}
 }

@@ -57,7 +57,7 @@ public class AddressEditBox extends EditBox {
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		if (destinationSuggestions.mouseScrolled(Mth.clamp(scrollY, -1.0D, 1.0D)))
+		if (destinationSuggestions.mouseScrolled(Math.clamp(scrollY, -1.0D, 1.0D)))
 			return true;
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 	}
@@ -87,8 +87,11 @@ public class AddressEditBox extends EditBox {
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+	    int mouseX = guiGraphics.mouseX();
+	    int mouseY = guiGraphics.mouseY();
+	    float partialTick = guiGraphics.partialTicks();
+		super.extractWidgetRenderState(guiGraphics);
 		guiGraphics.nextStratum();
 		destinationSuggestions.render(guiGraphics, mouseX, mouseY);
 	}

@@ -6,8 +6,8 @@ import java.util.List;
 import net.createmod.catnip.api.client.gui.HudElements;
 import net.minecraft.resources.Identifier;
 
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 public final class NeoforgeHudElements implements HudElements {
 	private static final List<Registration> registrations = new ArrayList<>();
@@ -17,7 +17,7 @@ public final class NeoforgeHudElements implements HudElements {
 		registrations.add(new Registration(id, element::render));
 	}
 
-	public static void registerEvent(RegisterGuiLayersEvent event) {
+	public static void registerEvent(RegisterHudLayersEvent event) {
 		registrations.forEach(registration -> event.registerAboveAll(registration.id, registration.layer));
 	}
 

@@ -91,7 +91,7 @@ public class MillstoneBlockEntity extends KineticBlockEntity implements Clearabl
 			.isEmpty())
 			return;
 
-		float pitch = Mth.clamp((Math.abs(getSpeed()) / 256f) + .45f, .85f, 1f);
+		float pitch = Math.clamp((Math.abs(getSpeed()) / 256f) + .45f, .85f, 1f);
 		SoundScapes.play(AmbienceGroup.MILLING, worldPosition, pitch);
 	}
 
@@ -269,7 +269,7 @@ public class MillstoneBlockEntity extends KineticBlockEntity implements Clearabl
 	}
 
 	public int getProcessingSpeed() {
-		return Mth.clamp((int) Math.abs(getSpeed() / 16f), 1, 512);
+		return Math.clamp((int) Math.abs(getSpeed() / 16f), 1, 512);
 	}
 
 	private boolean canProcess(ItemStack stack) {

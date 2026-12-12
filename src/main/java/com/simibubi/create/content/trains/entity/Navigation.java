@@ -132,7 +132,7 @@ public class Navigation {
 				signalScout.position = leadingPoint.position;
 
 				double brakingDistanceNoFlicker = brakingDistance + 3 - (brakingDistance % 3);
-				double scanDistance = Mth.clamp(brakingDistanceNoFlicker, preDepartureLookAhead, distanceToDestination);
+				double scanDistance = Math.clamp(brakingDistanceNoFlicker, preDepartureLookAhead, distanceToDestination);
 
 				MutableDouble crossSignalDistanceTracker = new MutableDouble(-1);
 				MutableObject<Pair<UUID, Boolean>> trackingCrossSignal = new MutableObject<>(null);
@@ -610,7 +610,7 @@ public class Navigation {
 
 		double distanceToNode2 = forward ? initialEdge.getLength() - startingPoint.position : startingPoint.position;
 
-		int signalWeight = Mth.clamp(ticksWaitingForSignal * 2, Train.Penalties.RED_SIGNAL, 200);
+		int signalWeight = Math.clamp(ticksWaitingForSignal * 2, Train.Penalties.RED_SIGNAL, 200);
 
 		// Apply penalties to initial edge
 		int initialPenalty = 0;

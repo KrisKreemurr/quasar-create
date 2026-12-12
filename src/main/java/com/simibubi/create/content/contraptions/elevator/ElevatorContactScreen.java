@@ -128,7 +128,10 @@ public class ElevatorContactScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		layout();
 		int x = left;
 		int y = top;
@@ -136,7 +139,7 @@ public class ElevatorContactScreen extends AbstractSimiScreen {
 		background.render(graphics, x, y);
 
 		graphics.text(font, title, x + (background.getWidth() - 8) / 2 - font.width(title) / 2, y + 6, 0x2F3738, false);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	@Override
@@ -152,7 +155,7 @@ public class ElevatorContactScreen extends AbstractSimiScreen {
 			shortNameInput.setCursorPosition(length);
 		}
 
-		if (shortNameInput.isHoveredOrFocused())
+		if ((shortNameInput.isHovered() || shortNameInput.isFocused()))
 			longNameInput.setFocused(false);
 
 		if (!consumed && mouseX > left + 22 && mouseY > top + 24 && mouseX < left + 50

@@ -39,10 +39,10 @@ public class Color {
 
 	public Color(float r, float g, float b, float a) {
 		this(
-			(int) (0.5 + 0xff * Mth.clamp(r, 0, 1)),
-			(int) (0.5 + 0xff * Mth.clamp(g, 0, 1)),
-			(int) (0.5 + 0xff * Mth.clamp(b, 0, 1)),
-			(int) (0.5 + 0xff * Mth.clamp(a, 0, 1))
+			(int) (0.5 + 0xff * Math.clamp(r, 0, 1)),
+			(int) (0.5 + 0xff * Math.clamp(g, 0, 1)),
+			(int) (0.5 + 0xff * Math.clamp(b, 0, 1)),
+			(int) (0.5 + 0xff * Math.clamp(a, 0, 1))
 		);
 	}
 
@@ -177,23 +177,23 @@ public class Color {
 	}
 
 	public Color setRed(float r) {
-		return ensureMutable().setRedUnchecked((int) (0xff * Mth.clamp(r, 0, 1)));
+		return ensureMutable().setRedUnchecked((int) (0xff * Math.clamp(r, 0, 1)));
 	}
 
 	public Color setGreen(float g) {
-		return ensureMutable().setGreenUnchecked((int) (0xff * Mth.clamp(g, 0, 1)));
+		return ensureMutable().setGreenUnchecked((int) (0xff * Math.clamp(g, 0, 1)));
 	}
 
 	public Color setBlue(float b) {
-		return ensureMutable().setBlueUnchecked((int) (0xff * Mth.clamp(b, 0, 1)));
+		return ensureMutable().setBlueUnchecked((int) (0xff * Math.clamp(b, 0, 1)));
 	}
 
 	public Color setAlpha(float a) {
-		return ensureMutable().setAlphaUnchecked((int) (0xff * Mth.clamp(a, 0, 1)));
+		return ensureMutable().setAlphaUnchecked((int) (0xff * Math.clamp(a, 0, 1)));
 	}
 
 	public Color scaleAlpha(float factor) {
-		return ensureMutable().setAlphaUnchecked((int) (getAlpha() * Mth.clamp(factor, 0, 1)));
+		return ensureMutable().setAlphaUnchecked((int) (getAlpha() * Math.clamp(factor, 0, 1)));
 	}
 
 	/**
@@ -201,7 +201,7 @@ public class Color {
 	 * This method prevents the scaling to go below this threshold
 	 */
 	public Color scaleAlphaForText(float factor) {
-		return ensureMutable().setAlphaUnchecked(Math.max(0x05, (int) (getAlpha() * Mth.clamp(factor, 0, 1))));
+		return ensureMutable().setAlphaUnchecked(Math.max(0x05, (int) (getAlpha() * Math.clamp(factor, 0, 1))));
 	}
 
 	public Color mixWith(Color other, float weight) {

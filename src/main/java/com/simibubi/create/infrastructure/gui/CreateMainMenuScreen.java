@@ -22,7 +22,7 @@ import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -65,13 +65,16 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		if (parent instanceof TitleScreen)
 			extractCreateBackground(graphics, width, height);
 		else {
 			Matrix3x2fStack pose = graphics.pose();
 			pose.pushMatrix();
-			parent.extractBackground(graphics, 0, 0, partialTicks);
+			parent.extractBackground(graphics);
 			pose.popMatrix();
 		}
 		graphics.fillGradient(0, 0, width, height, 0x90000000, 0xb0000000);
@@ -81,13 +84,16 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
 		pose.scale(width / 512f, height / 288f);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, CREATE_BACKGROUND, 0, 0, 0, 112,
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, CREATE_BACKGROUND, 0, 0, 0, 112,
 			512, 288, 512, 512);
 		pose.popMatrix();
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		for (int side : Iterate.positiveAndNegative) {
 			GuiGameElement.of(AllBlocks.LARGE_COGWHEEL.getDefaultState())
 				.at(width / 2f + side * 62, 60)
@@ -119,7 +125,7 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 					Component.literal(" v" + CreateBuildInfo.VERSION).withStyle(ChatFormatting.BOLD, ChatFormatting.WHITE)),
 			width / 2, 89, 0xFF_E4BB67);
 
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 
 		if (parent instanceof TitleScreen) {
 			if (mouseX < gettingStarted.getX() || mouseX > gettingStarted.getX() + 98)
@@ -213,7 +219,10 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		}
 
 		@Override
-		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+		protected void extractContents(GuiGraphicsExtractor graphics) {
+		    int mouseX = graphics.mouseX();
+		    int mouseY = graphics.mouseY();
+		    float partialTick = graphics.partialTicks();
 			Matrix3x2fStack pose = graphics.pose();
 			pose.pushMatrix();
 			pose.translate(getX() + width / 2f - (icon.getWidth() * scale) / 2,

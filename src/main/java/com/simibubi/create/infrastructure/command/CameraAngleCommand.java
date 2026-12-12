@@ -18,18 +18,18 @@ public class CameraAngleCommand {
 			.requires(cs -> true)
 			.then(Commands.argument("players", EntityArgument.players())
 				.then(Commands.literal("yaw")
-					.then(Commands.argument("degrees", FloatArgumentType.floatArg())
+					.then(Commands.argument("degrees", net.minecraft.commands.arguments.FloatArgument.floatArg())
 						.executes(ctx -> {
-							float angleTarget = FloatArgumentType.getFloat(ctx, "degrees");
+							float angleTarget = net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "degrees");
 							CameraAngleAnimationService.setYawTarget(angleTarget);
 
 							return Command.SINGLE_SUCCESS;
 						})
 					)
 				).then(Commands.literal("pitch")
-					.then(Commands.argument("degrees", FloatArgumentType.floatArg())
+					.then(Commands.argument("degrees", net.minecraft.commands.arguments.FloatArgument.floatArg())
 						.executes(ctx -> {
-							float angleTarget = FloatArgumentType.getFloat(ctx, "degrees");
+							float angleTarget = net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "degrees");
 							CameraAngleAnimationService.setPitchTarget(angleTarget);
 
 							return Command.SINGLE_SUCCESS;
@@ -44,10 +44,10 @@ public class CameraAngleCommand {
 
 							return Command.SINGLE_SUCCESS;
 						})
-						.then(Commands.argument("speed", FloatArgumentType.floatArg(0))
+						.then(Commands.argument("speed", net.minecraft.commands.arguments.FloatArgument.floatArg(0))
 							.executes(ctx -> {
 								Mode mode = ctx.getArgument("mode", Mode.class);
-								float speed = FloatArgumentType.getFloat(ctx, "speed");
+								float speed = net.minecraft.commands.arguments.FloatArgument.getFloat(ctx, "speed");
 
 								CameraAngleAnimationService.setAnimationMode(mode);
 								CameraAngleAnimationService.setAnimationSpeed(speed);

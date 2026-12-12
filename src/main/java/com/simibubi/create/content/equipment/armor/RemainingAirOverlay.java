@@ -17,7 +17,7 @@ import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 public class RemainingAirOverlay {
 	public static final RemainingAirOverlay INSTANCE = new RemainingAirOverlay();

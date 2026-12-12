@@ -10,7 +10,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 
 public class ToolSelectionScreen {
@@ -60,13 +60,13 @@ public class ToolSelectionScreen {
 		AllGuiTextures background = AllGuiTextures.HUD_BACKGROUND;
 		int backgroundAlpha = focused ? 0xE0000000 : 0x80000000;
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, background.getLocation(), x - 15, y,
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, background.getLocation(), x - 15, y,
 			background.getStartX(), background.getStartY(), menuWidth, 30,
 			background.getWidth(), background.getHeight(), 256, 256, backgroundAlpha);
 
 		float tooltipAlpha = yOffset / 10;
 		if (tooltipAlpha > .25f) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, background.getLocation(), x - 15, y + 33,
+			graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, background.getLocation(), x - 15, y + 33,
 				background.getStartX(), background.getStartY(), menuWidth, 52,
 				background.getWidth(), background.getHeight(), 256, 256,
 				((int) (tooltipAlpha * 0xC0) << 24) | 0xFFFFFF);

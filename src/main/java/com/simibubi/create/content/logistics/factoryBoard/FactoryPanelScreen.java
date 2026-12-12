@@ -156,10 +156,13 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		layout();
 		renderWindow(graphics);
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	private void renderWindow(GuiGraphicsExtractor graphics) {
@@ -261,13 +264,13 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 				if (inside(mouseX, mouseY, inputX, inputY, 16, 16)) {
 					BigItemStack input = inputConfig.get(i);
 					if (!input.stack.isEmpty())
-						input.count = Mth.clamp(input.count + (int) Math.signum(scrollY) * step, 1, 64);
+						input.count = Math.clamp(input.count + (int) Math.signum(scrollY) * step, 1, 64);
 					return true;
 				}
 			}
 
 		if (!restocker && inside(mouseX, mouseY, left + 160, top + 48, 16, 16)) {
-			outputConfig.count = Mth.clamp(outputConfig.count + (int) Math.signum(scrollY) * step, 1, 64);
+			outputConfig.count = Math.clamp(outputConfig.count + (int) Math.signum(scrollY) * step, 1, 64);
 			return true;
 		}
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

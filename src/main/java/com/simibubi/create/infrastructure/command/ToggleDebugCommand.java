@@ -15,9 +15,9 @@ public class ToggleDebugCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("rainbowDebug")
 			.requires(cs -> true)
-			.then(Commands.argument("status", BoolArgumentType.bool())
+			.then(Commands.argument("status", net.minecraft.commands.arguments.BooleanArgument.bool())
 				.executes(ctx -> {
-					KineticDebugger.rainbowDebug = BoolArgumentType.getBool(ctx, "status");
+					KineticDebugger.rainbowDebug = net.minecraft.commands.arguments.BooleanArgument.getBool(ctx, "status");
 					Component text = boolToText(KineticDebugger.rainbowDebug)
 						.append(Component.literal(" Rainbow Debug Utility").withStyle(ChatFormatting.WHITE));
 

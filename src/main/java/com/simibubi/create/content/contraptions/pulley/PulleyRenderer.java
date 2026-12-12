@@ -197,7 +197,7 @@ public class PulleyRenderer extends AbstractPulleyRenderer<PulleyBlockEntity> {
 
 	private static void renderMovementModeIcon(Pose pose, VertexConsumer consumer, int mode) {
 		int color = 0xFFFFFFFF;
-		String[] pixels = MOVEMENT_MODE_PIXELS[Mth.clamp(mode, 0, MOVEMENT_MODE_PIXELS.length - 1)];
+		String[] pixels = MOVEMENT_MODE_PIXELS[Math.clamp(mode, 0, MOVEMENT_MODE_PIXELS.length - 1)];
 		for (int y = 0; y < pixels.length; y++) {
 			String row = pixels[y];
 			for (int x = 0; x < row.length(); x++) {

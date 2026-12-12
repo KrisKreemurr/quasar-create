@@ -103,8 +103,8 @@ public class PonderButton extends BoxWidget {
 		if (flashValue > .1f) {
 			float sin = 0.5f + 0.5f * Mth.sin((AnimationTickHolder.getTicks(true) + partialTicks) / 10f);
 			sin *= flashValue;
-			Color nc1 = new Color(255, 255, 255, Mth.clamp(gradientColor.getFirst().getAlpha() + 150, 0, 255));
-			Color nc2 = new Color(155, 155, 155, Mth.clamp(gradientColor.getSecond().getAlpha() + 150, 0, 255));
+			Color nc1 = new Color(255, 255, 255, Math.clamp(gradientColor.getFirst().getAlpha() + 150, 0, 255));
+			Color nc2 = new Color(155, 155, 155, Math.clamp(gradientColor.getSecond().getAlpha() + 150, 0, 255));
 			Couple<Color> newColors = Couple.create(nc1, nc2);
 			float finalSin = sin;
 			gradientColor = gradientColor.mapWithParams((color, other) -> color.mixWith(other, finalSin), newColors);

@@ -44,7 +44,7 @@ final class WhistleBlockEntityClient {
 			.getCameraEntity();
 		Vec3 center = Vec3.atCenterOf(blockEntity.getBlockPos());
 		Vec3 eyePosition = cameraEntity == null ? center : cameraEntity.getEyePosition();
-		float maxVolume = (float) Mth.clamp((64 - eyePosition.distanceTo(center)) / 64, 0, 1);
+		float maxVolume = (float) Math.clamp((64 - eyePosition.distanceTo(center)) / 64, 0, 1);
 
 		if (soundInstance == null || soundInstance.isStopped() || soundInstance.getOctave() != size) {
 			soundInstance = new WhistleSoundInstance(size, blockEntity.getBlockPos());

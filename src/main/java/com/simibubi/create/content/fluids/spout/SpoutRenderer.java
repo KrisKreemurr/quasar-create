@@ -108,7 +108,7 @@ public class SpoutRenderer extends SafeBlockEntityRenderer<SpoutBlockEntity> {
 		int processingTicks = be.processingTicks;
 		float processingPT = processingTicks - partialTicks;
 		float processingProgress = 1 - (processingPT - 5) / 10;
-		processingProgress = Mth.clamp(processingProgress, 0, 1);
+		processingProgress = Math.clamp(processingProgress, 0, 1);
 		float radius = 0;
 
 		if (!fluidStack.isEmpty() && processingTicks != -1) {

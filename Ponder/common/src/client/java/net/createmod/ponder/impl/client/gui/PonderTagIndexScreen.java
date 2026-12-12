@@ -275,7 +275,7 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
 
 		poseStack.popMatrix();
 
-		int extraLength = Mth.clamp(entry.tagCount, 2, 8);
+		int extraLength = Math.clamp(entry.tagCount, 2, 8);
 
 		UIRenderHelper.streak(graphics, 0, 0, layoutHeight / 2, layoutHeight + 6, layoutWidth / 2 + extraLength * 15);
 		UIRenderHelper.streak(graphics, 180, 0, layoutHeight / 2, layoutHeight + 6, layoutWidth / 2 + extraLength * 15);

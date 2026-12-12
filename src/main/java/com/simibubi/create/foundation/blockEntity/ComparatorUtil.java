@@ -11,7 +11,7 @@ import net.minecraft.world.level.BlockGetter;
 public class ComparatorUtil {
 
 	public static int fractionToRedstoneLevel(double frac) {
-		return Mth.floor(Mth.clamp(frac * 14 + (frac > 0 ? 1 : 0), 0, 15));
+		return Mth.floor(Math.clamp(frac * 14 + (frac > 0 ? 1 : 0), 0, 15));
 	}
 
 	public static int levelOfSmartFluidTank(BlockGetter world, BlockPos pos) {

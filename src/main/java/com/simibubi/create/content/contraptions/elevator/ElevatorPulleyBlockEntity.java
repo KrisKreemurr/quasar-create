@@ -199,16 +199,16 @@ public class ElevatorPulleyBlockEntity extends PulleyBlockEntity {
 		}
 
 		float diff = currentTarget - offset;
-		float movementSpeed = Mth.clamp(convertToLinear(getSpeed() * 2), -1.99f, 1.99f);
+		float movementSpeed = Math.clamp(convertToLinear(getSpeed() * 2), -1.99f, 1.99f);
 		float rpmLimit = Math.abs(movementSpeed);
 
 		float configacc = Mth.lerp(Math.abs(movementSpeed), 0.0075f, 0.0175f);
 		float decelleration = (float) Math.sqrt(2 * Math.abs(diff) * configacc);
 
 		float speed = diff;
-		speed = Mth.clamp(speed, -rpmLimit, rpmLimit);
-		speed = Mth.clamp(speed, prevSpeed - configacc, prevSpeed + configacc);
-		speed = Mth.clamp(speed, -decelleration, decelleration);
+		speed = Math.clamp(speed, -rpmLimit, rpmLimit);
+		speed = Math.clamp(speed, prevSpeed - configacc, prevSpeed + configacc);
+		speed = Math.clamp(speed, -decelleration, decelleration);
 
 		arrived = Math.abs(diff) < 0.5f;
 

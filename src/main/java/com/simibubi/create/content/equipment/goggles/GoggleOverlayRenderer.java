@@ -35,7 +35,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 public class GoggleOverlayRenderer {
 
@@ -191,10 +191,10 @@ public class GoggleOverlayRenderer {
 		CClient config = AllConfigs.client();
 		int x = width / 2 + config.overlayOffsetX.get();
 		int y = height / 2 + config.overlayOffsetY.get();
-		x = Mth.clamp(x, 5, Math.max(5, width - textWidth - 25));
-		y = Mth.clamp(y, 22, Math.max(22, height - textHeight - 8));
+		x = Math.clamp(x, 5, Math.max(5, width - textWidth - 25));
+		y = Math.clamp(y, 22, Math.max(22, height - textHeight - 8));
 
-		float fade = Mth.clamp((hoverTicks + deltaTracker.getGameTimeDeltaPartialTick(false)) / 24f, 0, 1);
+		float fade = Math.clamp((hoverTicks + deltaTracker.getGameTimeDeltaPartialTick(false)) / 24f, 0, 1);
 		x += Math.round(Math.pow(1 - fade, 3) * Math.signum(config.overlayOffsetX.get() + .5f) * 8);
 		int background = config.overlayCustomColor.get() ? config.overlayBackgroundColor.get() : 0xF0100010;
 		int borderTop = config.overlayCustomColor.get() ? config.overlayBorderColorTop.get() : 0x505000FF;

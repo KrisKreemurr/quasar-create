@@ -36,7 +36,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
@@ -98,7 +98,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 			if (content != null) {
 				currentPage = content.previouslyOpenedPage();
 			}
-			currentPage = Mth.clamp(currentPage, 0, pages.size() - 1);
+			currentPage = Math.clamp(currentPage, 0, pages.size() - 1);
 		}
 		currentEntries = pages.get(currentPage);
 		boolean startEmpty = currentEntries.isEmpty();
@@ -250,7 +250,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
 	private void changePage(boolean next) {
 		int previously = currentPage;
-		currentPage = Mth.clamp(currentPage + (next ? 1 : -1), 0, 50);
+		currentPage = Math.clamp(currentPage + (next ? 1 : -1), 0, 50);
 		if (currentPage == previously)
 			return;
 		editingIndex = -1;
@@ -284,7 +284,10 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	    int mouseX = graphics.mouseX();
+	    int mouseY = graphics.mouseY();
+	    float partialTicks = graphics.partialTicks();
 		int x = left;
 		int y = top - 8;
 
@@ -344,7 +347,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
 		// In 26.2 Screen renders its widgets from this superclass call. It must
 		// run even when no clipboard row is currently being edited.
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 	}
 
 	@Override
@@ -708,8 +711,8 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		String s = current;
 		int i = editContext.getCursorPos();
 		int j = editContext.getSelectionPos();
-		i = Mth.clamp(i - offset, 0, s.length());
-		j = Mth.clamp(j - offset, 0, s.length());
+		i = Math.clamp(i - offset, 0, s.length());
+		j = Math.clamp(j - offset, 0, s.length());
 
 		IntList intlist = new IntArrayList();
 		List<LineInfo> list = Lists.newArrayList();
@@ -888,8 +891,11 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		}
 
 		@Override
-		public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, forward ? FORWARD : BACKWARD,
+		public void extractContents(GuiGraphicsExtractor graphics) {
+		    int mouseX = graphics.mouseX();
+		    int mouseY = graphics.mouseY();
+		    float partialTicks = graphics.partialTicks();
+			graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, forward ? FORWARD : BACKWARD,
 				getX(), getY(), 23, 13);
 		}
 	}

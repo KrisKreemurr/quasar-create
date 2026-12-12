@@ -19,8 +19,8 @@ public class ShadowSteelItem extends NoGravMagicalDohickyItem {
 	
 	@Override
 	protected float getIdleParticleChance(ItemEntity entity) {
-		return (float) (Mth.clamp(entity.getItem()
-			.getCount() - 10, Mth.clamp(entity.getDeltaMovement().y * 20, 5, 20), 100) / 64f);
+		return (float) (Math.clamp(entity.getItem()
+			.getCount() - 10, Math.clamp(entity.getDeltaMovement().y * 20, 5, 20), 100) / 64f);
 	}
 
 }

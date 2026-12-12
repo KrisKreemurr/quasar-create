@@ -475,8 +475,8 @@ public class BlueprintEntity extends HangingEntity
 			vec = vec.add(0.5, 0.5, 0);
 			if (size == 3)
 				vec = vec.add(1, 1, 0);
-			int x = Mth.clamp(Mth.floor(vec.x), 0, size - 1);
-			int y = Mth.clamp(Mth.floor(vec.y), 0, size - 1);
+			int x = Math.clamp(Mth.floor(vec.x), 0, size - 1);
+			int y = Math.clamp(Mth.floor(vec.y), 0, size - 1);
 			index = x + y * size;
 		}
 

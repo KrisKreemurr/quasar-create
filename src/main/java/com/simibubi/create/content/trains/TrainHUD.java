@@ -18,7 +18,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -26,7 +26,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 import org.joml.Matrix3x2fStack;
 
@@ -65,7 +65,7 @@ public class TrainHUD {
 		Train train = carriage.train;
 		double value =
 			Math.abs(train.speed) / (train.maxSpeed() * AllConfigs.server().trains.manualTrainSpeedModifier.getF());
-		value = Mth.clamp(value + 0.05f, 0, 1);
+		value = Math.clamp(value + 0.05f, 0, 1);
 
 		displayedSpeed.chase((int) (value * 18) / 18f, .5f, Chaser.EXP);
 		displayedSpeed.tickChaser();
@@ -138,7 +138,7 @@ public class TrainHUD {
 		int w = (int) (AllGuiTextures.TRAIN_HUD_SPEED.getWidth() * displayedSpeed.getValue(partialTicks));
 		int h = AllGuiTextures.TRAIN_HUD_SPEED.getHeight();
 
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, AllGuiTextures.TRAIN_HUD_SPEED.location, 0, 0,
+		guiGraphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, AllGuiTextures.TRAIN_HUD_SPEED.location, 0, 0,
 			AllGuiTextures.TRAIN_HUD_SPEED.getStartX(),
 			AllGuiTextures.TRAIN_HUD_SPEED.getStartY(), w, h, 256, 256);
 
@@ -150,7 +150,7 @@ public class TrainHUD {
 
 			AllGuiTextures.TRAIN_PROMPT_L.render(guiGraphics, -3, 0);
 			AllGuiTextures.TRAIN_PROMPT_R.render(guiGraphics, promptSize, 0);
-			guiGraphics.blit(RenderPipelines.GUI_TEXTURED, AllGuiTextures.TRAIN_PROMPT.location, 0, 0,
+			guiGraphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, AllGuiTextures.TRAIN_PROMPT.location, 0, 0,
 				AllGuiTextures.TRAIN_PROMPT.getStartX() + (128 - promptSize / 2f),
 				AllGuiTextures.TRAIN_PROMPT.getStartY(), promptSize, AllGuiTextures.TRAIN_PROMPT.getHeight(), 256, 256);
 
@@ -169,7 +169,7 @@ public class TrainHUD {
 
 		w = (int) (AllGuiTextures.TRAIN_HUD_THROTTLE.getWidth() * (1 - displayedThrottle.getValue(partialTicks)));
 		int invW = AllGuiTextures.TRAIN_HUD_THROTTLE.getWidth() - w;
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, AllGuiTextures.TRAIN_HUD_THROTTLE.location, invW, 0,
+		guiGraphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, AllGuiTextures.TRAIN_HUD_THROTTLE.location, invW, 0,
 			AllGuiTextures.TRAIN_HUD_THROTTLE.getStartX() + invW, AllGuiTextures.TRAIN_HUD_THROTTLE.getStartY(), w, h,
 			256, 256);
 		AllGuiTextures.TRAIN_HUD_THROTTLE_POINTER.render(guiGraphics,
@@ -203,7 +203,7 @@ public class TrainHUD {
 
 		poseStack.translate(91, -9);
 		poseStack.scale(0.925f, 0.925f);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CatnipGuiTextures.PLACEMENT_INDICATOR_SHEET.getId(), -8, -8, 0,
+		guiGraphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, CatnipGuiTextures.PLACEMENT_INDICATOR_SHEET.getId(), -8, -8, 0,
 			directionFrame * 16, 16, 16, 16, 256);
 
 		poseStack.popMatrix();
@@ -215,7 +215,7 @@ public class TrainHUD {
 			return false;
 
 		double prevThrottle = editedThrottle == null ? carriage.train.throttle : editedThrottle;
-		editedThrottle = Mth.clamp(prevThrottle + (delta > 0 ? 1 : -1) / 18f, 1 / 18f, 1);
+		editedThrottle = Math.clamp(prevThrottle + (delta > 0 ? 1 : -1) / 18f, 1 / 18f, 1);
 		return true;
 	}
 

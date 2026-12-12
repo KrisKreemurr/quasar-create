@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.gui.AllGuiTextures;
 import net.createmod.catnip.api.client.gui.element.ScreenElement;
 import net.createmod.catnip.api.client.gui.widget.AbstractSimiWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 
 public class IconButton extends AbstractSimiWidget {
@@ -40,7 +40,7 @@ public class IconButton extends AbstractSimiWidget {
 	}
 
 	protected void drawBg(GuiGraphicsExtractor graphics, AllGuiTextures button) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, button.location, getX(), getY(), button.getStartX(),
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, button.location, getX(), getY(), button.getStartX(),
 			button.getStartY(), button.getWidth(), button.getHeight(), 256, 256);
 	}
 

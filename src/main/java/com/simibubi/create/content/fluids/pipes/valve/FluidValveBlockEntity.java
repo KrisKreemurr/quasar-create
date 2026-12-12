@@ -62,7 +62,7 @@ public class FluidValveBlockEntity extends KineticBlockEntity {
 	}
 
 	private float getChaseSpeed() {
-		return Mth.clamp(Math.abs(getSpeed()) / 16 / 20, 0, 1);
+		return Math.clamp(Math.abs(getSpeed()) / 16 / 20, 0, 1);
 	}
 
 	@Override

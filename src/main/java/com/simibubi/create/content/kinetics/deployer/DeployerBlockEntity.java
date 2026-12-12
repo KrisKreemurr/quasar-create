@@ -199,7 +199,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 	}
 
 	protected int getTimerSpeed() {
-		return (int) (getSpeed() == 0 ? 0 : Mth.clamp(Math.abs(getSpeed() * 2), 8, 512));
+		return (int) (getSpeed() == 0 ? 0 : Math.clamp(Math.abs(getSpeed() * 2), 8, 512));
 	}
 
 	@Override
@@ -644,7 +644,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 			progress = (timer - partialTicks * timerSpeed) / 1000f;
 		float handLength = handPose == AllPartialModels.DEPLOYER_HAND_POINTING ? 0
 			: handPose == AllPartialModels.DEPLOYER_HAND_HOLDING ? 4 / 16f : 3 / 16f;
-		float distance = Math.min(Mth.clamp(progress, 0, 1) * (reach + handLength), 21 / 16f);
+		float distance = Math.min(Math.clamp(progress, 0, 1) * (reach + handLength), 21 / 16f);
 
 		return distance;
 	}

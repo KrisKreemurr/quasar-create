@@ -57,7 +57,7 @@ public class TrainIconType {
 	public int render(int lengthOrEngine, GuiGraphicsExtractor graphics, int x, int y) {
 		int offset = getIconOffset(lengthOrEngine);
 		int width = getIconWidth(lengthOrEngine);
-		graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sheet, x, y, this.x + offset, this.y,
+		graphics.blit(net.minecraft.client.renderer.pipeline.net.minecraft.client.gui.GuiPipeline.TEXTURED, sheet, x, y, this.x + offset, this.y,
 			width, 10, 256, 256);
 		return width;
 	}

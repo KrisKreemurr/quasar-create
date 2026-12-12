@@ -63,7 +63,7 @@ public class BlazeBurnerHandler {
 		if (!heater.isCreative() && heater.activeFuel != FuelType.SPECIAL) {
 			heater.activeFuel = FuelType.NORMAL;
 			heater.remainingBurnTime =
-				Mth.clamp(heater.remainingBurnTime + 80, 0, BlazeBurnerBlockEntity.MAX_HEAT_CAPACITY);
+				Math.clamp(heater.remainingBurnTime + 80, 0, BlazeBurnerBlockEntity.MAX_HEAT_CAPACITY);
 			heater.updateBlockState();
 			heater.notifyUpdate();
 		}

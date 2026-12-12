@@ -7,7 +7,7 @@ import net.createmod.catnip.api.animation.LerpedFloat.Chaser;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -38,7 +38,7 @@ public class CardboardArmorStealthOverlay implements IClientItemExtensions {
 			return;
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
-		graphics.blit(RenderPipelines.GUI_TEXTURED, PACKAGE_BLUR, 0, 0, 0, 0, width, height, 256, 256,
+		graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, PACKAGE_BLUR, 0, 0, 0, 0, width, height, 256, 256,
 			ARGB.white(opacity));
 	}
 

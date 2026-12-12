@@ -122,7 +122,7 @@ public class DeployerActorVisual extends ActorVisual {
 			double distance = context.position.distanceTo(center);
 			double nextDistance = context.position.add(context.motion)
 												  .distanceTo(center);
-			factor = .5f - Mth.clamp(Mth.lerp(AnimationTickHolder.getPartialTicks(), distance, nextDistance), 0, 1);
+			factor = .5f - Math.clamp(Mth.lerp(AnimationTickHolder.getPartialTicks(), distance, nextDistance), 0, 1);
 		}
 		return (float) factor;
 	}

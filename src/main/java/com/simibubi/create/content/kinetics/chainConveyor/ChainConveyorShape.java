@@ -101,7 +101,7 @@ public abstract class ChainConveyorShape {
 			double selection = Math.min(bounds.getZsize(), intersection.distanceTo(pivot));
 
 			double margin = length - dots;
-			selection = Mth.clamp(selection - margin, 0, length - margin * 2);
+			selection = Math.clamp(selection - margin, 0, length - margin * 2);
 			selection = Math.round(selection);
 
 			return (float) (selection + margin + 0.025);
@@ -113,7 +113,7 @@ public abstract class ChainConveyorShape {
 			float y = (float) bounds.getCenter().y;
 			Vec3 from = new Vec3(x, y, bounds.minZ);
 			Vec3 to = new Vec3(x, y, bounds.maxZ);
-			Vec3 point = from.lerp(to, Mth.clamp(position / from.distanceTo(to), 0, 1));
+			Vec3 point = from.lerp(to, Math.clamp(position / from.distanceTo(to), 0, 1));
 			point = transform(point);
 			return point.add(Vec3.atLowerCornerOf(anchor));
 		}

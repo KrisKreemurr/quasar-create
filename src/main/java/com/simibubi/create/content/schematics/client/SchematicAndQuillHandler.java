@@ -56,7 +56,7 @@ public class SchematicAndQuillHandler {
 		if (!isActive() || !AllKeys.ctrlDown())
 			return false;
 		if (secondPos == null)
-			range = (int) Mth.clamp(range + delta, 1, 100);
+			range = (int) Math.clamp(range + delta, 1, 100);
 		if (selectedFace == null || firstPos == null || secondPos == null)
 			return true;
 
