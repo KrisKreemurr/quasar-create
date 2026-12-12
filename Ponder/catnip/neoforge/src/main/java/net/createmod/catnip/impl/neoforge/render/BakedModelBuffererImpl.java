@@ -160,10 +160,11 @@ public final class BakedModelBuffererImpl {
 
 					PoseStack finalPoseStack = poseStack;
 
-					fluidRenderer.tesselate(level, pos, layer -> {
-						transformingWrapper.prepare(bufferSource.getBuffer(layer, true), finalPoseStack);
-						return transformingWrapper;
-					}, state, fluidState);
+					// 26.4: fluids come out as section-relative baked quads with one colour,
+					// shade and light per quad (and no material info).
+					fluidRenderer.tesselate(level, pos, (layer, x, y, z, quad, color, brightness, lightCoords) ->
+						putFluidQuad(bufferSource.getBuffer(layer, true), finalPoseStack.last(), x, y, z, quad, color, brightness, lightCoords),
+						state, fluidState);
 					poseStack.popPose();
 				}
 			}
@@ -234,5 +235,20 @@ public final class BakedModelBuffererImpl {
 		public final DefaultShadeSeparatedBufferSource defaultBufferSource = new DefaultShadeSeparatedBufferSource();
 		public final UniversalMeshEmitter universalEmitter = new UniversalMeshEmitter();
 		public final TransformingVertexConsumer transformingWrapper = new TransformingVertexConsumer();
+	}
+
+	private static void putFluidQuad(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, BakedQuad quad,
+									 int color, int brightness, int lightCoords) {
+		org.joml.Vector3f normal = pose.transformNormal(quad.direction().getUnitVec3f(), new org.joml.Vector3f());
+		int vertexColor = net.minecraft.util.ARGB.scaleRGB(color, brightness);
+		org.joml.Vector3f position = new org.joml.Vector3f();
+		for (int vertex = 0; vertex < 4; vertex++) {
+			org.joml.Vector3fc corner = quad.position(vertex);
+			pose.pose().transformPosition(corner.x() + x, corner.y() + y, corner.z() + z, position);
+			long packedUv = quad.packedUV(vertex);
+			consumer.addVertex(position.x(), position.y(), position.z(), vertexColor,
+				net.minecraft.client.model.geom.builders.UVPair.unpackU(packedUv), net.minecraft.client.model.geom.builders.UVPair.unpackV(packedUv),
+				OverlayTexture.NO_OVERLAY, lightCoords, normal.x(), normal.y(), normal.z());
+		}
 	}
 }

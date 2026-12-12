@@ -23,7 +23,12 @@ class MeshEmitter {
 	private boolean currentShade;
 
 	MeshEmitter(ChunkSectionLayer layer) {
-		this.pipeline = layer.pipeline(false);
+		// 26.4: section layers name terrain pipelines (per-face section meshes); these meshes are
+		// plain block-format quads, so tag them with the block pipeline for the layer.
+		this.pipeline = net.minecraft.client.renderer.pipeline.RenderPipelines.block(new net.minecraft.client.renderer.pipeline.RenderPipelines.BlockParameters(
+			layer.translucent() ? net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.TRANSLUCENT
+				: layer == ChunkSectionLayer.SOLID ? net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.SOLID
+				: net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.CUTOUT, null));
 		this.byteBufferBuilder = new ByteBufferBuilder(layer.bufferSize());
 	}
 

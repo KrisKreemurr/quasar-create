@@ -5,7 +5,6 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 import net.createmod.catnip.impl.client.mixin.ClientPacketListenerAccessor;
-import net.createmod.catnip.impl.mixin.BiomeManagerAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -31,12 +30,11 @@ public class WrappedClientLevel extends ClientLevel {
 		// shouldn't be null, given level should have the same instance
 		ClientPacketListener connection = Objects.requireNonNull(mc.getConnection(), "connection");
 		int chunkRadius = ((ClientPacketListenerAccessor) connection).catnip$getServerChunkRadius();
-		long seed = ((BiomeManagerAccessor) level.getBiomeManager()).catnip$getBiomeZoomSeed();
 		int simDistance = Objects.requireNonNull(mc.level).getServerSimulationDistance();
 
 		super(
 			connection, mc.level.getLevelData(), level.dimension(), level.dimensionTypeRegistration(),
-			chunkRadius, simDistance, mc.levelExtractor, level.isDebug(), seed, level.getSeaLevel()
+			chunkRadius, simDistance, mc.levelExtractor, level.getSeaLevel()
 		);
 
 		this.level = level;

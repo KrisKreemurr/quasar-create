@@ -20,11 +20,11 @@ public final class TooltipRenderUtilMixin {
 		method = "extractTooltipBackground",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
 			ordinal = 1
 		)
 	)
-	private static void modifyFrameWhenOpeningPonder(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, Identifier location,
+	private static void modifyFrameWhenOpeningPonder(GuiGraphicsExtractor graphics, net.minecraft.client.gui.GuiPipeline renderPipeline, Identifier location,
 													 int x, int y, int width, int height, Operation<Void> original) {
 		float progress = PonderTooltipHandler.getVisualProgress();
 

@@ -35,8 +35,8 @@ public record RadialSectorRenderState(
 	}
 
 	@Override
-	public RenderPipeline pipeline() {
-		return CatnipRenderPipelines.POSITION_COLOR_STRIP;
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
+		return CatnipRenderPipelines.POSITION_COLOR_STRIP_GUI;
 	}
 
 	@Override

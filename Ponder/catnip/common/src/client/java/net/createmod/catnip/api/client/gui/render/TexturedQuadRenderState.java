@@ -16,7 +16,7 @@ public record TexturedQuadRenderState(
 	int left, int right, int top, int bot, float u1, float u2, float v1, float v2
 ) implements GuiElementRenderState {
 	@Override
-	public RenderPipeline pipeline() {
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
 		return net.minecraft.client.gui.GuiPipeline.TEXTURED;
 	}
 

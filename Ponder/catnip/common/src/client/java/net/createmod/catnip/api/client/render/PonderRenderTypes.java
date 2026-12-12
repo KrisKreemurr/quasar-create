@@ -7,6 +7,7 @@ import net.createmod.catnip.api.Catnip;
 import net.createmod.catnip.api.client.gui.texture.CatnipSpecialTextures;
 import net.createmod.catnip.impl.client.mixin.RenderTypeAccessor;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -17,13 +18,13 @@ import net.minecraft.util.Util;
 public abstract class PonderRenderTypes {
 	private static final RenderType GUI = RenderTypeAccessor.catnip$create(
 		createLayerName("gui"),
-		RenderSetup.builder(net.minecraft.client.gui.GuiPipeline.DEFAULT)
+		RenderSetup.nonOitBuilder(net.minecraft.client.gui.GuiPipeline.DEFAULT.pipeline())
 			.createRenderSetup()
 	);
 
 	private static final RenderType OUTLINE_SOLID = RenderTypeAccessor.catnip$create(
 		createLayerName("outline_solid"),
-		RenderSetup.builder(RenderPipelines.ENTITY_SOLID)
+		RenderSetup.nonOitBuilder(RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.SOLID, null)))
 			.withTexture("Sampler0", CatnipSpecialTextures.BLANK.getId())
 			.useLightmap()
 			.useOverlay()
@@ -33,7 +34,8 @@ public abstract class PonderRenderTypes {
 	private static final BiFunction<Identifier, Boolean, RenderType> OUTLINE_TRANSLUCENT = Util.memoize((texture, cull) ->
 		RenderTypeAccessor.catnip$create(
 			createLayerName("outline_translucent" + (cull ? "_cull" : "")),
-			RenderSetup.builder(cull ? RenderPipelines.ENTITY_TRANSLUCENT_CULL : RenderPipelines.ENTITY_TRANSLUCENT)
+			RenderSetup.builder(stage -> RenderPipelines.entity(new RenderPipelines.EntityParameters(
+				cull ? EntityRenderPipelineVariant.TRANSLUCENT_CULL : EntityRenderPipelineVariant.TRANSLUCENT, stage)))
 				.withTexture("Sampler0", texture)
 				.sortOnUpload()
 				.useLightmap()
@@ -46,7 +48,7 @@ public abstract class PonderRenderTypes {
 	// disabled by CatnipRenderPipelines so later water remains visible through it.
 	private static final RenderType GHOST_BLOCK = RenderTypeAccessor.catnip$create(
 		createLayerName("ghost_block"),
-		RenderSetup.builder(CatnipRenderPipelines.GHOST_BLOCK)
+		RenderSetup.nonOitBuilder(CatnipRenderPipelines.GHOST_BLOCK)
 			.withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
 			.sortOnUpload()
 			.useLightmap()
@@ -55,7 +57,7 @@ public abstract class PonderRenderTypes {
 	private static final Function<SingleQuadParticle.Layer, RenderType> PARTICLE = Util.memoize(layer ->
 		RenderTypeAccessor.catnip$create(
 			createLayerName("particle_" + (layer.translucent() ? "translucent" : "opaque")),
-			RenderSetup.builder(layer.pipeline())
+			RenderSetup.builder(layer.pipelineProvider())
 				.withTexture("Sampler0", layer.textureAtlasLocation())
 				.useLightmap()
 				.createRenderSetup()

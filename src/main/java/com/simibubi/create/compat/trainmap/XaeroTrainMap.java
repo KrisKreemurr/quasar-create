@@ -56,8 +56,8 @@ public class XaeroTrainMap {
 		}
 
 		Window window = mc.getWindow();
-		double mouseX = mc.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
-		double mouseY = mc.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
+		double mouseX = mc.mouseHandler.getScaledXPos(window);
+		double mouseY = mc.mouseHandler.getScaledYPos(window);
 		if (TrainMapManager.handleToggleWidgetClick(Mth.floor(mouseX), Mth.floor(mouseY), 3, 30))
 			event.setCanceled(true);
 	}

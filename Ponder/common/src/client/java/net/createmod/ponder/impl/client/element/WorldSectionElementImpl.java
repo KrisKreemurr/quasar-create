@@ -549,7 +549,11 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 	private SuperByteBuffer buildStructureBuffer(PonderLevel world, ChunkSectionLayer layer) {
 		ThreadLocalObjects objects = THREAD_LOCAL_OBJECTS.get();
 		SbbBuilder sbbBuilder = objects.sbbBuilder;
-		sbbBuilder.prepare(layer.pipeline(false));
+		// 26.4: section layers name terrain pipelines; these buffers are block-format quads.
+		sbbBuilder.prepare(net.minecraft.client.renderer.pipeline.RenderPipelines.block(new net.minecraft.client.renderer.pipeline.RenderPipelines.BlockParameters(
+			layer.translucent() ? net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.TRANSLUCENT
+				: layer == ChunkSectionLayer.SOLID ? net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.SOLID
+				: net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant.CUTOUT, null)));
 
 		world.setMask(section);
 		world.pushFakeLight(0);

@@ -44,7 +44,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 
 public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
-	private static final Supplier<Map<Identifier, ParticleProvider<?>>> particleProviders = () -> Minecraft.getInstance().particleEngine.resourceManager.getProviders();
 
 	@Internal
 	public static final Map<Class<?>, Function<BufferSource, PictureInPictureRenderer<?>>> PIP_RENDERERS = new HashMap<>();
@@ -59,8 +58,8 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	@SuppressWarnings("unchecked")
 	public <T extends ParticleOptions> Particle createParticleFromData(T data, ClientLevel level, double x, double y,
 																	   double z, double mx, double my, double mz) {
-		Identifier key = RegisteredObjectsHelper.getKeyOrThrow(data.getType());
-		ParticleProvider<T> particleProvider = (ParticleProvider<T>) particleProviders.get().get(key);
+		// 26.4: providers are looked up by particle type.
+		ParticleProvider<T> particleProvider = Minecraft.getInstance().particleEngine.resourceManager.getProvider(data);
 		return particleProvider == null ? null : particleProvider.createParticle(data, level, x, y, z, mx, my, mz, level.getRandom());
 	}
 

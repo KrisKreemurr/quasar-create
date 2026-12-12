@@ -183,7 +183,7 @@ public class TextWindowElement extends AnimatedOverlayElementBase {
 		}
 
 		for (int i = 0; i < lines.size(); i++) {
-			graphics.text(screen.getFontRenderer(), lines.get(i).getString(), (int) (targetX - 10), 3 + 9 * i, brighter.scaleAlphaForText(fade).getRGB(), false);
+			graphics.text(screen.getFontRenderer(), lines.get(i).getString(Integer.MAX_VALUE), (int) (targetX - 10), 3 + 9 * i, brighter.scaleAlphaForText(fade).getRGB(), false);
 		}
 		poseStack.popMatrix();
 	}

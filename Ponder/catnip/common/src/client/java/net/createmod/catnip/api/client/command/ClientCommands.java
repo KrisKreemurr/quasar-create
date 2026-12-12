@@ -9,7 +9,7 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 
 import net.createmod.catnip.api.event.CatnipEvent;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandSourceStack;
 
 import org.jetbrains.annotations.ApiStatus.Internal;
 
@@ -25,25 +25,25 @@ public final class ClientCommands {
 	private ClientCommands() {}
 
 	/// Helper method for creating a literal argument with the right generic type.
-	public static LiteralArgumentBuilder<SharedSuggestionProvider> literal(String s) {
+	public static LiteralArgumentBuilder<CommandSourceStack> literal(String s) {
 		return LiteralArgumentBuilder.literal(s);
 	}
 
 	/// Helper method for creating an argument with the right generic type.
-	public static <T> RequiredArgumentBuilder<SharedSuggestionProvider, T> argument(String name, ArgumentType<T> type) {
+	public static <T> RequiredArgumentBuilder<CommandSourceStack, T> argument(String name, ArgumentType<T> type) {
 		return RequiredArgumentBuilder.argument(name, type);
 	}
 
 	@Internal
 	@SuppressWarnings("unchecked") // should be safe? the generics around commands are a mess
-	public static void registerCommands(CommandDispatcher<? extends SharedSuggestionProvider> dispatcher, CommandBuildContext context) {
-		REGISTER.invoker().register((CommandDispatcher<SharedSuggestionProvider>) dispatcher, context);
+	public static void registerCommands(CommandDispatcher<? extends CommandSourceStack> dispatcher, CommandBuildContext context) {
+		REGISTER.invoker().register((CommandDispatcher<CommandSourceStack>) dispatcher, context);
 	}
 
 	/// A callback that will be invoked to register client-side commands.
 	/// @see #REGISTER
 	@FunctionalInterface
 	public interface RegistrationCallback {
-		void register(CommandDispatcher<SharedSuggestionProvider> dispatcher, CommandBuildContext context);
+		void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context);
 	}
 }

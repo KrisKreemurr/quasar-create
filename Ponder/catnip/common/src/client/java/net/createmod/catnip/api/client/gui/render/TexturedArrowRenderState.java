@@ -15,7 +15,7 @@ public record TexturedArrowRenderState(
 	Matrix3x2f pose, TextureSetup textureSetup, int size, float alpha, float x, float y, float width, float height
 ) implements GuiElementRenderState {
 	@Override
-	public RenderPipeline pipeline() {
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
 		return net.minecraft.client.gui.GuiPipeline.TEXTURED;
 	}
 

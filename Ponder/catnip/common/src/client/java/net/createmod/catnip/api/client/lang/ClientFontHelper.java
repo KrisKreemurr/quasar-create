@@ -50,7 +50,7 @@ public class ClientFontHelper {
 	}
 
 	public static void drawSplitString(GuiGraphicsExtractor graphics, Font font, FormattedText text, int x, int y, int width, int color) {
-		drawSplitString(graphics, font, text.getString(), x, y, width, color);
+		drawSplitString(graphics, font, text.getString(Integer.MAX_VALUE), x, y, width, color);
 	}
 
 	public static void drawSplitString(GuiGraphicsExtractor graphics, Font font, String text, int x, int y, int width, int color) {

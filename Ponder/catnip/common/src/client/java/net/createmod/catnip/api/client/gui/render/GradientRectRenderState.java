@@ -16,8 +16,8 @@ public record GradientRectRenderState(
 	Matrix3x2f pose, float left, float top, float right, float bottom, Color startColor, Color endColor
 ) implements GuiElementRenderState {
 	@Override
-	public RenderPipeline pipeline() {
-		return RenderPipelines.DEBUG_QUADS; // TODO - Check if this should be GUI or this
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
+		return net.minecraft.client.gui.GuiPipeline.DEFAULT;
 	}
 
 	@Override

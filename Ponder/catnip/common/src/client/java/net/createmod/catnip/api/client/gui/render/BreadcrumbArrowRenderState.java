@@ -22,8 +22,8 @@ public record BreadcrumbArrowRenderState(
 ) implements GuiElementRenderState {
 
 	@Override
-	public RenderPipeline pipeline() {
-		return CatnipRenderPipelines.GUI_TRIANGLES;
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
+		return CatnipRenderPipelines.GUI_TRIANGLES_GUI;
 	}
 
 	@Override

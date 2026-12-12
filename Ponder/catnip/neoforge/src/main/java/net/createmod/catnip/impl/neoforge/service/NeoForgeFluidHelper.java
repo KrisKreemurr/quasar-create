@@ -10,12 +10,13 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public class NeoForgeFluidHelper implements ModFluidHelper {
 	@Override
 	public int getLuminosity(TypedInstance<Fluid> fluid) {
-		return ((FluidStack) fluid).getFluidType().getLightLevel();
+		return ((FluidStack) fluid).getFluid().getExtendedProperties().getLightEmission();
 	}
 
 	@Override
 	public boolean isLighterThanAir(TypedInstance<Fluid> fluid) {
-		return ((FluidStack) fluid).getFluidType().isLighterThanAir();
+		// 26.4: NeoForge dropped fluid density (no FluidType); no fluid rises any more.
+		return false;
 	}
 
 	@Override

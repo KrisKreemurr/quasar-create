@@ -180,7 +180,7 @@ public class DebugScenes {
 
 		Vec3 emitterPos = util.vector().of(2.5, 2.25, 2.5);
 		ParticleEmitter emitter = scene.effects().simpleParticleEmitter(ParticleTypes.LAVA, util.vector().of(0, .1, 0));
-		ParticleEmitter rotation = scene.effects().simpleParticleEmitter(ParticleTypes.BUBBLE_COLUMN_UP, util.vector().of(0, .1, 0));
+		ParticleEmitter rotation = scene.effects().simpleParticleEmitter(ParticleTypes.BUBBLE, util.vector().of(0, .1, 0));
 
 		scene.overlay().showText(20)
 			.text("Incoming...")

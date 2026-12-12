@@ -74,11 +74,6 @@ public class ShadedBlockSbbBuilder implements VertexConsumer {
 		this.bufferBuilder.putBakedQuad(pose, quad, instance);
 	}
 
-	@Override
-	public void putBlockBakedQuad(float x, float y, float z, BakedQuad quad, QuadInstance instance) {
-		this.prepareForGeometry(quad);
-		this.bufferBuilder.putBlockBakedQuad(x, y, z, quad, instance);
-	}
 
 	@Override
 	public VertexConsumer addVertex(float x, float y, float z) {

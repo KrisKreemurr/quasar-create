@@ -15,8 +15,8 @@ public record FadedArrowRenderState(
 	Matrix3x2f pose, int size, float length, float r, float g, float b, float a
 ) implements GuiElementRenderState {
 	@Override
-	public RenderPipeline pipeline() {
-		return CatnipRenderPipelines.TRIANGLE_FAN;
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
+		return CatnipRenderPipelines.TRIANGLE_FAN_GUI;
 	}
 
 	@Override

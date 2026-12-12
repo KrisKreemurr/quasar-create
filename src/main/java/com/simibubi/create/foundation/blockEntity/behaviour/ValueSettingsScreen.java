@@ -305,8 +305,8 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 	public boolean keyReleased(KeyEvent event) {
 		if (minecraft.options.keyUse.matches(event)) {
 			Window window = minecraft.getWindow();
-			double x = minecraft.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
-			double y = minecraft.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
+			double x = minecraft.mouseHandler.getScaledXPos(window);
+			double y = minecraft.mouseHandler.getScaledYPos(window);
 			saveAndClose(x, y);
 			return true;
 		}

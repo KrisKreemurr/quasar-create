@@ -524,8 +524,8 @@ public class PonderUI extends AbstractPonderScreen {
 			return;
 
 		Window w = minecraft.getWindow();
-		double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+		double mouseX = minecraft.mouseHandler.getScaledXPos(w);
+		double mouseY = minecraft.mouseHandler.getScaledYPos(w);
 		SceneTransform t = activeScene.getTransform();
 		// SceneTransform works in the physical-resolution PIP target, while mouse
 		// positions above are GUI-scaled coordinates.
@@ -671,7 +671,7 @@ public class PonderUI extends AbstractPonderScreen {
 						font.getSplitter()
 							.splitLines(text, width / 3, Style.EMPTY)
 							.stream()
-							.map(t -> (Component) Component.literal(t.getString()))
+							.map(t -> (Component) Component.literal(t.getString(Integer.MAX_VALUE)))
 							.toList(),
 						mouseX,
 						mouseY
@@ -768,13 +768,14 @@ public class PonderUI extends AbstractPonderScreen {
 				float fadedWidth = 200 * chase.getValue(partialTicks);
 				UIRenderHelper.streak(graphics, 0, 0, 12, 26, (int) fadedWidth);
 
-				RenderSystem.enableScissorForRenderTypeDraws((int) (x * s), 0, (int) (fadedWidth * s), (int) (height * s));
+				// 26.4: GUI scissor (in the current pose's space) instead of the render-type scissor.
+				graphics.enableScissor(0, -y - 10, (int) fadedWidth, height);
 
 				String tagName = tag
 					.getTitle();
 				graphics.text(font, tagName, 3, 8, UIRenderHelper.COLOR_TEXT_ACCENT.getFirst().getRGB(), false);
 
-				RenderSystem.disableScissorForRenderTypeDraws();
+				graphics.disableScissor();
 
 				ms.popMatrix();
 			});

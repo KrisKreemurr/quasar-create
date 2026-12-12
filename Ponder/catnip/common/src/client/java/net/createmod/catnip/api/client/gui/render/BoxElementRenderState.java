@@ -15,8 +15,8 @@ public record BoxElementRenderState(
 	Matrix3x2f pose, float x, float y, float width, float height, int f, int c1, int c2, int c3
 ) implements GuiElementRenderState {
 	@Override
-	public RenderPipeline pipeline() {
-		return RenderPipelines.DEBUG_QUADS; // TODO - Check if this should be GUI or this
+	public net.minecraft.client.gui.GuiPipeline pipeline() {
+		return net.minecraft.client.gui.GuiPipeline.DEFAULT;
 	}
 
 	//total box width = 1 * 2 (outer border) + 1 * 2 (inner color border) + 2 * borderOffset + width

@@ -63,7 +63,7 @@ public class MutableTemplateMesh extends TemplateMesh {
 	public void copyFrom(int index, MeshData data) {
 		int vertexCount = data.drawState().vertexCount();
 		ByteBuffer vertexBuffer = data.vertexBuffer();
-		int stride = data.drawState().format().getVertexSize();
+		int stride = com.mojang.blaze3d.vertex.DefaultVertexFormat.BLOCK.getVertexSize(); // 26.4: DrawState has no format; catnip meshes are BLOCK
 
 		copyFrom(0, index, vertexCount, vertexBuffer, stride);
 	}

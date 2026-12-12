@@ -6,24 +6,15 @@ import net.createmod.catnip.api.client.render.RenderPipelineRegistry;
 
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/// 26.4: registration only asks for precompilation (and needs the render pass layouts a
+/// pipeline will be used in); an unregistered pipeline compiles the first time it is used,
+/// against the subpass it is drawn in. Catnip's pipelines are drawn in GUI, world and
+/// ghost-block passes, so they are left to compile on first use.
 public final class NeoForgeRenderPipelineRegistry implements RenderPipelineRegistry {
-	private static final List<RenderPipeline> toRegister = new ArrayList<>();
-	private static boolean frozen;
-
 	@Override
-	public synchronized void register(RenderPipeline pipeline) {
-		if (frozen) {
-			throw new IllegalStateException("Pipeline registered too late: " + pipeline.getLocation());
-		}
-
-		toRegister.add(pipeline);
+	public void register(RenderPipeline pipeline) {
 	}
 
 	public static void registerEvent(RegisterRenderPipelinesEvent event) {
-		frozen = true;
-		toRegister.forEach(event::registerPipeline);
 	}
 }
