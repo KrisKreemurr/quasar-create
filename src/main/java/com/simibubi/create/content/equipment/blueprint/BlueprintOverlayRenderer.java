@@ -41,7 +41,7 @@ import com.simibubi.create.legacy.neoforge.items.ItemStackHandler;
 // TODO - Split up into specific overlays
 public class BlueprintOverlayRenderer {
 
-	public static final GuiLayer OVERLAY = BlueprintOverlayRenderer::renderOverlay;
+	public static final HudLayer OVERLAY = graphics -> BlueprintOverlayRenderer.renderOverlay(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
 
 	static boolean active;
 	static boolean empty;

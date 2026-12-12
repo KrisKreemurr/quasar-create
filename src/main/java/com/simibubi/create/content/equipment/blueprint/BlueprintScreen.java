@@ -80,18 +80,18 @@ public class BlueprintScreen extends AbstractSimiContainerScreen<BlueprintMenu> 
 			.scale(40)
 			.submit(graphics);
 
-		if (!menu.getCarried().isEmpty() || hoveredSlot == null
-			|| hoveredSlot.container == menu.playerInventory)
+		if (!menu.getCarried().isEmpty() || hoveredSlot() == null
+			|| hoveredSlot().container == menu.playerInventory)
 			return;
 
-		int slot = hoveredSlot.getSlotIndex();
+		int slot = hoveredSlot().getSlotIndex();
 		if (slot < 0 || slot > 10)
 			return;
 
 		List<Component> tooltip = new LinkedList<>();
-		if (hoveredSlot.hasItem())
-			tooltip.addAll(getTooltipFromContainerItem(hoveredSlot.getItem()));
-		addSlotDescription(tooltip, slot, !hoveredSlot.hasItem());
+		if (hoveredSlot().hasItem())
+			tooltip.addAll(getTooltipFromContainerItem(hoveredSlot().getItem()));
+		addSlotDescription(tooltip, slot, !hoveredSlot().hasItem());
 		graphics.setComponentTooltipForNextFrame(font, tooltip, mouseX, mouseY);
 	}
 

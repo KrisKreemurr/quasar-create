@@ -325,6 +325,11 @@ public class AllCreativeModeTabs {
 				if (!exclusionPredicate.test(item))
 					items.add(item);
 			}
+			// Quasar MC (26.4): fluid buckets are registered outside Registrate now.
+			if (tabFilter == BASE_CREATIVE_TAB)
+				for (Item bucket : AllFluids.bucketItems())
+					if (!exclusionPredicate.test(bucket))
+						items.add(bucket);
 			return items;
 		}
 

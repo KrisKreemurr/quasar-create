@@ -1,295 +1,123 @@
 package com.simibubi.create;
 
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import java.util.List;
+import java.util.function.Function;
 
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
-import org.joml.Vector4f;
 
-import com.simibubi.create.AllTags.AllFluidTags;
-import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
+import com.simibubi.create.content.fluids.CreateFlowingFluid;
 import com.simibubi.create.content.fluids.VirtualFluid;
 import com.simibubi.create.content.fluids.potion.PotionFluid;
-import com.simibubi.create.content.fluids.potion.PotionFluid.PotionFluidType;
-import com.simibubi.create.foundation.data.CreateRegistrate;
-import com.simibubi.create.infrastructure.config.AllConfigs;
-import com.tterrag.registrate.builders.FluidBuilder.FluidTypeFactory;
-import com.tterrag.registrate.util.entry.FluidEntry;
+import com.simibubi.create.foundation.fluid.CreateFluidEntry;
 
-import net.createmod.catnip.api.theme.Color;
-import net.minecraft.client.Camera;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.fog.FogData;
-import net.minecraft.client.renderer.fog.environment.FogEnvironment;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.DispensibleContainerItem;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
-
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry.InteractionInformation;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
+/**
+ * Create's fluids.
+ *
+ * <p>Quasar MC (Minecraft 26.4): registered directly instead of through Registrate's fluid
+ * builders, which are built on NeoForge's FluidType (gone in 26.4). Each fluid is one
+ * {@link Fluid} with source and flowing states; ids stay {@code create:<name>} (fluid and block)
+ * and {@code create:<name>_bucket}. Textures and tints are registered on the client by
+ * {@code AllFluidsClient}; models, lang and tags come from the same ids as before.
+ */
 public class AllFluids {
-	private static final CreateRegistrate REGISTRATE = Create.registrate();
+	private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Create.ID);
+	private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Create.ID);
+	private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Create.ID);
 
-	static {
-		REGISTRATE.setCreativeTab(AllCreativeModeTabs.BASE_CREATIVE_TAB);
+	public static final CreateFluidEntry<PotionFluid> POTION = virtual("potion", PotionFluid::new);
+	public static final CreateFluidEntry<VirtualFluid> TEA = virtual("tea", VirtualFluid::new);
+	public static final CreateFluidEntry<CreateFlowingFluid> HONEY = placeable("honey", MapColor.TERRACOTTA_YELLOW);
+	public static final CreateFluidEntry<CreateFlowingFluid> CHOCOLATE = placeable("chocolate", MapColor.TERRACOTTA_BROWN);
+
+	private static <F extends Fluid> CreateFluidEntry<F> virtual(String name, Function<Fluid.Properties, F> factory) {
+		DeferredHolder<Fluid, F> fluid = FLUIDS.register(name, () -> factory.apply(Fluid.Properties.of()));
+		return new CreateFluidEntry<>(fluid, null, null);
 	}
 
-	public static final FluidEntry<PotionFluid> POTION =
-		REGISTRATE.virtualFluid("potion", PotionFluidType::new, PotionFluid::createSource, PotionFluid::createFlowing)
-			.lang("Potion")
-			.register();
+	@SuppressWarnings("unchecked")
+	private static CreateFluidEntry<CreateFlowingFluid> placeable(String name, MapColor mapColor) {
+		ResourceKey<Item> bucketKey = ResourceKey.create(Registries.ITEM, Create.asResource(name + "_bucket"));
+		DeferredBlock<LiquidBlock>[] block = new DeferredBlock[1];
+		DeferredHolder<Fluid, CreateFlowingFluid> fluid = FLUIDS.register(name, () -> new CreateFlowingFluid(
+			Fluid.Properties.of()
+				.bucketItem(bucketKey)
+				.explosionResistance(100f),
+			block[0], 2, 25, 3));
+		block[0] = BLOCKS.registerBlock(name, p -> new LiquidBlock(fluid.get(), p), () -> BlockBehaviour.Properties.of()
+			.mapColor(mapColor)
+			.replaceable()
+			.noCollision()
+			.strength(100.0F)
+			.pushReaction(PushReaction.DESTROY)
+			.noLootTable()
+			.liquid()
+			.noSound());
+		DeferredItem<BucketItem> bucket = ITEMS.registerItem(name + "_bucket", p -> new BucketItem(fluid.get(), p), () -> new Item.Properties()
+			.craftRemainder(Items.BUCKET)
+			.stacksTo(1)
+			.dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+		return new CreateFluidEntry<>(fluid, block[0], bucket);
+	}
 
-	public static final FluidEntry<VirtualFluid> TEA = REGISTRATE.virtualFluid("tea")
-		.lang("Builder's Tea")
-		.tag(AllFluidTags.TEA.tag)
-		.register();
+	/** Bucket items for the creative tab (they are no Registrate entries any more). */
+	public static List<Item> bucketItems() {
+		return List.of(HONEY.getBucket().orElseThrow(), CHOCOLATE.getBucket().orElseThrow());
+	}
 
-	public static final FluidEntry<BaseFlowingFluid.Flowing> HONEY =
-		REGISTRATE.standardFluid("honey",
-				SolidRenderedPlaceableFluidType.create(0xEAAE2F,
-					() -> 1f / 8f * AllConfigs.client().honeyTransparencyMultiplier.getF()))
-			.lang("Honey")
-			.properties(b -> b.viscosity(2000)
-				.density(1400)
-				.isWaterLike(true))
-			.fluidProperties(p -> p.levelDecreasePerBlock(2)
-				.tickRate(25)
-				.slopeFindDistance(3)
-				.explosionResistance(100f))
-			.tag(Tags.Fluids.HONEY)
-			.source(BaseFlowingFluid.Source::new) // TODO: remove when Registrate fixes FluidBuilder
-			.block()
-			.properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
-			.build()
-			.bucket()
-			.onRegister(AllFluids::registerFluidDispenseBehavior)
-			.tag(Tags.Items.BUCKETS, AllItemTags.HONEY_BUCKETS.tag)
-			.build()
-			.register();
-
-	public static final FluidEntry<BaseFlowingFluid.Flowing> CHOCOLATE =
-		REGISTRATE.standardFluid("chocolate",
-				SolidRenderedPlaceableFluidType.create(0x622020,
-					() -> 1f / 32f * AllConfigs.client().chocolateTransparencyMultiplier.getF()))
-			.lang("Chocolate")
-			.tag(AllFluidTags.CHOCOLATE.tag)
-			.properties(b -> b.viscosity(1500)
-				.density(1400)
-				.isWaterLike(true))
-			.fluidProperties(p -> p.levelDecreasePerBlock(2)
-				.tickRate(25)
-				.slopeFindDistance(3)
-				.explosionResistance(100f))
-			.source(BaseFlowingFluid.Source::new)
-			.block()
-			.properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN))
-			.build()
-			.bucket()
-			.onRegister(AllFluids::registerFluidDispenseBehavior)
-			.tag(Tags.Items.BUCKETS, AllItemTags.CHOCOLATE_BUCKETS.tag)
-			.build()
-			.register();
-
-	// Load this class
-
-	public static void register() {
+	public static void register(IEventBus modEventBus) {
+		FLUIDS.register(modEventBus);
+		BLOCKS.register(modEventBus);
+		ITEMS.register(modEventBus);
 	}
 
 	public static void registerFluidInteractions() {
-		FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(), new InteractionInformation(
-			HONEY.get().getFluidType(),
-			fluidState -> {
-				if (fluidState.isSource()) {
-					return Blocks.OBSIDIAN.defaultBlockState();
-				} else {
-					return AllPaletteStoneTypes.LIMESTONE.getBaseBlock()
-						.get()
-						.defaultBlockState();
-				}
-			}
+		FluidInteractionRegistry.addInteraction(Fluids.LAVA, new InteractionInformation(
+			HONEY.get(),
+			fluidState -> fluidState.isSource() ? Blocks.OBSIDIAN.defaultBlockState()
+				: AllPaletteStoneTypes.LIMESTONE.getBaseBlock().get().defaultBlockState()
 		));
-
-		FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(), new InteractionInformation(
-			CHOCOLATE.get().getFluidType(),
-			fluidState -> {
-				if (fluidState.isSource()) {
-					return Blocks.OBSIDIAN.defaultBlockState();
-				} else {
-					return AllPaletteStoneTypes.SCORIA.getBaseBlock()
-						.get()
-						.defaultBlockState();
-				}
-			}
+		FluidInteractionRegistry.addInteraction(Fluids.LAVA, new InteractionInformation(
+			CHOCOLATE.get(),
+			fluidState -> fluidState.isSource() ? Blocks.OBSIDIAN.defaultBlockState()
+				: AllPaletteStoneTypes.SCORIA.getBaseBlock().get().defaultBlockState()
 		));
 	}
 
 	@Nullable
 	public static BlockState getLavaInteraction(FluidState fluidState) {
 		Fluid fluid = fluidState.getType();
-		if (fluid.isSame(HONEY.get()))
+		if (fluid == HONEY.get())
 			return AllPaletteStoneTypes.LIMESTONE.getBaseBlock()
 				.get()
 				.defaultBlockState();
-		if (fluid.isSame(CHOCOLATE.get()))
+		if (fluid == CHOCOLATE.get())
 			return AllPaletteStoneTypes.SCORIA.getBaseBlock()
 				.get()
 				.defaultBlockState();
 		return null;
 	}
-
-	private static final DispenseItemBehavior DEFAULT = new DefaultDispenseItemBehavior();
-	private static final DispenseItemBehavior DISPENSE_FLUID = new DefaultDispenseItemBehavior(){
-			@Override
-			protected ItemStack execute(BlockSource pSource, ItemStack pStack) {
-				DispensibleContainerItem dispensibleContainerItem = (DispensibleContainerItem) pStack.getItem();
-				BlockPos pos = pSource.pos().relative(pSource.state().getValue(DispenserBlock.FACING));
-				Level level = pSource.level();
-				if (dispensibleContainerItem.emptyContents(null, level, pos, null, pStack)) {
-					return new ItemStack(Items.BUCKET);
-				}
-				return DEFAULT.dispense(pSource, pStack);
-			}
-		};
-
-	private static void registerFluidDispenseBehavior(BucketItem bucket) {
-		DispenserBlock.registerBehavior(bucket, DISPENSE_FLUID);
-	}
-
-	public static abstract class TintedFluidType extends FluidType {
-
-		protected static final int NO_TINT = 0xffffffff;
-		private final ResourceLocation stillTexture;
-		private final ResourceLocation flowingTexture;
-
-		public TintedFluidType(Properties properties, ResourceLocation stillTexture, ResourceLocation flowingTexture) {
-			super(properties);
-			this.stillTexture = stillTexture;
-			this.flowingTexture = flowingTexture;
-		}
-
-		public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-			consumer.accept(new IClientFluidTypeExtensions() {
-
-				public ResourceLocation getStillTexture() {
-					return stillTexture;
-				}
-
-				public ResourceLocation getFlowingTexture() {
-					return flowingTexture;
-				}
-
-				public int getTintColor(FluidStack stack) {
-					return TintedFluidType.this.getTintColor(stack);
-				}
-
-				public int getTintColor(FluidState state, BlockAndTintGetter getter, BlockPos pos) {
-					return TintedFluidType.this.getTintColor(state, getter, pos);
-				}
-
-				@Override
-				public void modifyFogColor(Camera camera, float partialTick, ClientLevel level,
-					int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
-					Vector3f customFogColor = TintedFluidType.this.getCustomFogColor();
-					if (customFogColor != null)
-						fluidFogColor.set(customFogColor.x(), customFogColor.y(), customFogColor.z(), fluidFogColor.w());
-				}
-
-				@Override
-				public void modifyFogRender(Camera camera, FogEnvironment environment, float renderDistance,
-					float partialTick, FogData fogData) {
-					float modifier = TintedFluidType.this.getFogDistanceModifier();
-					if (modifier != 1f) {
-						fogData.environmentalStart = -8;
-						fogData.environmentalEnd = 96f * modifier;
-					}
-				}
-
-			});
-		}
-
-		protected abstract int getTintColor(FluidStack stack);
-
-		protected abstract int getTintColor(FluidState state, BlockAndTintGetter getter, BlockPos pos);
-
-		protected Vector3f getCustomFogColor() {
-			return null;
-		}
-
-		protected float getFogDistanceModifier() {
-			return 1f;
-		}
-
-	}
-
-	private static class SolidRenderedPlaceableFluidType extends TintedFluidType {
-
-		private Vector3f fogColor;
-		private Supplier<Float> fogDistance;
-
-		public static FluidTypeFactory create(int fogColor, Supplier<Float> fogDistance) {
-			return (p, s, f) -> {
-				SolidRenderedPlaceableFluidType fluidType = new SolidRenderedPlaceableFluidType(p, s, f);
-				fluidType.fogColor = new Color(fogColor, false).asVectorF();
-				fluidType.fogDistance = fogDistance;
-				return fluidType;
-			};
-		}
-
-		private SolidRenderedPlaceableFluidType(Properties properties, Identifier stillTexture,
-												Identifier flowingTexture) {
-			super(properties, ResourceLocation.fromIdentifier(stillTexture), ResourceLocation.fromIdentifier(flowingTexture));
-		}
-
-		@Override
-		protected int getTintColor(FluidStack stack) {
-			return NO_TINT;
-		}
-
-		/*
-		 * Removing alpha from tint prevents optifine from forcibly applying biome
-		 * colors to modded fluids (this workaround only works for fluids in the solid
-		 * render layer)
-		 */
-		@Override
-		public int getTintColor(FluidState state, BlockAndTintGetter world, BlockPos pos) {
-			return 0x00ffffff;
-		}
-
-		@Override
-		protected Vector3f getCustomFogColor() {
-			return fogColor;
-		}
-
-		@Override
-		protected float getFogDistanceModifier() {
-			return fogDistance.get();
-		}
-
-	}
-
 }
-

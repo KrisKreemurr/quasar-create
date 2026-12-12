@@ -218,9 +218,9 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		URANIUM_RAW_ORE = moddedRawOre(URANIUM, AllItems.CRUSHED_URANIUM::get),
 		NICKEL_RAW_ORE = moddedRawOre(NICKEL, AllItems.CRUSHED_NICKEL::get),
 
-	RAW_IRON_BLOCK = rawOreBlock("iron", () -> Tags.Items.STORAGE_BLOCKS_RAW_IRON, AllItems.CRUSHED_IRON::get, 1),
-		RAW_COPPER_BLOCK = rawOreBlock("copper", () -> Tags.Items.STORAGE_BLOCKS_RAW_COPPER, AllItems.CRUSHED_COPPER::get, 1),
-		RAW_GOLD_BLOCK = rawOreBlock("gold", () -> Tags.Items.STORAGE_BLOCKS_RAW_GOLD, AllItems.CRUSHED_GOLD::get, 2),
+	RAW_IRON_BLOCK = rawOreBlock("iron", () -> Tags.BlockItems.STORAGE_BLOCKS_RAW_IRON.item(), AllItems.CRUSHED_IRON::get, 1),
+		RAW_COPPER_BLOCK = rawOreBlock("copper", () -> Tags.BlockItems.STORAGE_BLOCKS_RAW_COPPER.item(), AllItems.CRUSHED_COPPER::get, 1),
+		RAW_GOLD_BLOCK = rawOreBlock("gold", () -> Tags.BlockItems.STORAGE_BLOCKS_RAW_GOLD.item(), AllItems.CRUSHED_GOLD::get, 2),
 		RAW_ZINC_BLOCK = rawOreBlock("zinc", CommonMetal.ZINC.rawStorageBlocks::items, AllItems.CRUSHED_ZINC::get, 1),
 
 	OSMIUM_RAW_BLOCK = moddedRawOreBlock(OSMIUM, AllItems.CRUSHED_OSMIUM::get),

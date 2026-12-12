@@ -7,8 +7,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.engine_room.flywheel.api.backend.Backend;
 import dev.engine_room.flywheel.api.backend.BackendManager;
 import dev.engine_room.flywheel.backend.BackendDebugFlags;
-import dev.engine_room.flywheel.backend.compile.LightSmoothness;
-import dev.engine_room.flywheel.backend.engine.uniform.DebugMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -48,26 +46,6 @@ public final class FlwCommands {
 								.toString();
 						sendMessage(context.getSource(), Component.translatable("command.flywheel.backend.set", actualIdStr));
 						return Command.SINGLE_SUCCESS;
-					}))
-				.then(Commands.argument("id", BackendArgument.INSTANCE)
-					.executes(context -> {
-						Backend requestedBackend = context.getArgument("id", Backend.class);
-						String requestedIdStr = Backend.REGISTRY.getIdOrThrow(requestedBackend)
-								.toString();
-						backendValue.set(requestedIdStr);
-
-						// Reload renderers so we can report the actual backend.
-						reloadLevelRenderer();
-
-						Backend actualBackend = BackendManager.currentBackend();
-						if (actualBackend != requestedBackend) {
-							sendFailure(context.getSource(), Component.translatable("command.flywheel.backend.set.unavailable", requestedIdStr));
-						}
-
-						String actualIdStr = Backend.REGISTRY.getIdOrThrow(actualBackend)
-								.toString();
-						sendMessage(context.getSource(), Component.translatable("command.flywheel.backend.set", actualIdStr));
-						return Command.SINGLE_SUCCESS;
 					})));
 
 		BooleanValue limitUpdatesValue = NeoForgeFlwConfig.INSTANCE.client.limitUpdates;
@@ -95,19 +73,8 @@ public final class FlwCommands {
 							return Command.SINGLE_SUCCESS;
 						})));
 
-		var lightSmoothnessValue = NeoForgeFlwConfig.INSTANCE.client.backendConfig.lightSmoothness;
-		command.then(Commands.literal("lightSmoothness")
-				.then(Commands.argument("mode", LightSmoothnessArgument.INSTANCE)
-						.executes(context -> {
-							var oldValue = lightSmoothnessValue.get();
-							var newValue = context.getArgument("mode", LightSmoothness.class);
-
-							if (oldValue != newValue) {
-								lightSmoothnessValue.set(newValue);
-								// Quasar MC: no Flywheel shaders to recompile (backend removed)
-							}
-							return Command.SINGLE_SUCCESS;
-						})));
+		// Quasar MC (26.4): lightSmoothness and "backend <id>" are gone - their custom argument types can't
+		// exist on 26.4, and they only configured the removed GPU backend.
 
 		command.then(createDebugCommand());
 
@@ -134,7 +101,7 @@ public final class FlwCommands {
 
 		debug.then(Commands.literal("crumbling")
 				.then(Commands.argument("pos", BlockPosArgument.blockPos())
-						.then(Commands.argument("stage", IntegerArgumentType.integer(0, 9))
+						.then(Commands.argument("stage", net.minecraft.commands.arguments.IntegerArgument.integer(0, 9))
 								.executes(context -> {
 									Entity executor = context.getSource()
 											.getEntity();
@@ -144,7 +111,7 @@ public final class FlwCommands {
 									}
 
 									BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
-									int value = IntegerArgumentType.getInteger(context, "stage");
+									int value = net.minecraft.commands.arguments.IntegerArgument.getInteger(context, "stage");
 
 									executor.level()
 											.destroyBlockProgress(executor.getId(), pos, value);
@@ -152,13 +119,6 @@ public final class FlwCommands {
 									return Command.SINGLE_SUCCESS;
 								}))));
 
-		debug.then(Commands.literal("shader")
-				.then(Commands.argument("mode", DebugModeArgument.INSTANCE)
-						.executes(context -> {
-							DebugMode mode = context.getArgument("mode", DebugMode.class);
-							// Quasar MC: backend removed, debug shader modes do nothing
-							return Command.SINGLE_SUCCESS;
-						})));
 
 		debug.then(Commands.literal("frustum")
 				.then(Commands.literal("capture")

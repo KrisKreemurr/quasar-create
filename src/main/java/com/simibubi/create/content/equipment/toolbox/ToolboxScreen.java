@@ -102,7 +102,7 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
 	@Override
 	protected void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
 		if (hoveredToolboxSlot != null)
-			hoveredSlot = hoveredToolboxSlot;
+			hoveredSlot() = hoveredToolboxSlot;
 		super.renderForeground(graphics, mouseX, mouseY, partialTicks);
 	}
 

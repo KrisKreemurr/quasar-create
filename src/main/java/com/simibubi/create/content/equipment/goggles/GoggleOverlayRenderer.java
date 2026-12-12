@@ -39,7 +39,7 @@ import net.neoforged.neoforge.client.gui.HudLayer;
 
 public class GoggleOverlayRenderer {
 
-	public static final GuiLayer OVERLAY = GoggleOverlayRenderer::renderOverlay;
+	public static final HudLayer OVERLAY = graphics -> GoggleOverlayRenderer.renderOverlay(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
 	public static int hoverTicks = 0;
 	public static BlockPos lastHovered = null;
 

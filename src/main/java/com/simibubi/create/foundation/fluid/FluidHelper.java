@@ -68,8 +68,7 @@ public class FluidHelper {
 
 	public static SoundEvent getFillSound(FluidStack fluid) {
 		SoundEvent soundevent = fluid.getFluid()
-			.getFluidType()
-			.getSound(fluid, SoundActions.BUCKET_FILL);
+			.getSound(SoundActions.BUCKET_FILL);
 		if (soundevent == null)
 			soundevent =
 				FluidHelper.isTag(fluid, FluidTags.LAVA) ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL;
@@ -78,8 +77,7 @@ public class FluidHelper {
 
 	public static SoundEvent getEmptySound(FluidStack fluid) {
 		SoundEvent soundevent = fluid.getFluid()
-			.getFluidType()
-			.getSound(fluid, SoundActions.BUCKET_EMPTY);
+			.getSound(SoundActions.BUCKET_EMPTY);
 		if (soundevent == null)
 			soundevent =
 				FluidHelper.isTag(fluid, FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
@@ -102,23 +100,12 @@ public class FluidHelper {
 		return copy;
 	}
 
+	// 26.4: a fluid is one Fluid with source and flowing states; nothing to convert.
 	public static Fluid convertToFlowing(Fluid fluid) {
-		if (fluid == Fluids.WATER)
-			return Fluids.FLOWING_WATER;
-		if (fluid == Fluids.LAVA)
-			return Fluids.FLOWING_LAVA;
-		if (fluid instanceof BaseFlowingFluid)
-			return ((BaseFlowingFluid) fluid).getFlowing();
 		return fluid;
 	}
 
 	public static Fluid convertToStill(Fluid fluid) {
-		if (fluid == Fluids.FLOWING_WATER)
-			return Fluids.WATER;
-		if (fluid == Fluids.FLOWING_LAVA)
-			return Fluids.LAVA;
-		if (fluid instanceof BaseFlowingFluid)
-			return ((BaseFlowingFluid) fluid).getSource();
 		return fluid;
 	}
 

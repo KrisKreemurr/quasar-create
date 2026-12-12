@@ -38,7 +38,6 @@
     "accessor.MinecartFurnaceAccessor",
     "accessor.MobEffectInstanceAccessor",
     "accessor.NbtAccounterAccessor",
-    "accessor.ProjectileDispenseBehaviorAccessor",
     "accessor.ServerLevelAccessor",
     "accessor.ShapedRecipeAccessor",
     "accessor.StateHolderAccessor",

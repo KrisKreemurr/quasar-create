@@ -86,8 +86,7 @@ public class FluidTankScenes {
 
 		scene.world().hideIndependentSection(chocLink, Direction.DOWN);
 		scene.idle(5);
-		FluidStack content = new FluidStack(AllFluids.CHOCOLATE.get()
-			.getSource(), 16000);
+		FluidStack content = new FluidStack(AllFluids.CHOCOLATE.get(), 16000);
 		scene.world().modifyBlockEntity(tankPos, FluidTankBlockEntity.class, be -> be.getTankInventory()
 			.fill(content, FluidAction.EXECUTE));
 		scene.idle(25);
@@ -196,9 +195,7 @@ public class FluidTankScenes {
 			.pointAt(util.vector().topOf(2, 1, 1));
 		scene.idle(90);
 
-		ItemStack chocBucket = AllFluids.CHOCOLATE.get()
-			.getFluidType()
-			.getBucket(new FluidStack(FluidHelper.convertToStill(AllFluids.CHOCOLATE.get()), 1000));
+		ItemStack chocBucket = AllFluids.CHOCOLATE.get().getBucket(new FluidStack(FluidHelper.convertToStill(AllFluids.CHOCOLATE.get()), 1000));
 		scene.world().createItemOnBeltLike(util.grid().at(3, 1, 0), Direction.WEST, chocBucket);
 		scene.idle(40);
 		scene.world().modifyBlockEntityNBT(util.select().position(util.grid().at(4, 3, 0)), SpoutBlockEntity.class,
@@ -379,7 +376,7 @@ public class FluidTankScenes {
 		scene.idle(7);
 		scene.world().modifyBlockEntity(cTankPos, CreativeFluidTankBlockEntity.class,
 			be -> ((CreativeSmartFluidTank) be.getTankInventory())
-				.setContainedFluid(new FluidStack(Fluids.FLOWING_LAVA, 1000)));
+				.setContainedFluid(new FluidStack(Fluids.LAVA, 1000)));
 		scene.idle(5);
 
 		scene.overlay().showText(50)

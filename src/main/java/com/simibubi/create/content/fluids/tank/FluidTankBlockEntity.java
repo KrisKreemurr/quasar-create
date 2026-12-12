@@ -39,7 +39,6 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import com.simibubi.create.legacy.neoforge.fluids.IFluidTank;
 import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler;
 import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -185,10 +184,9 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 	protected void onFluidStackChanged(FluidStack newFluidStack) {
 		if (!hasLevel())
 			return;
-		FluidType attributes = newFluidStack.getFluid()
-			.getFluidType();
-		int luminosity = (int) (attributes.getLightLevel(newFluidStack) / 1.2f);
-		boolean reversed = attributes.isLighterThanAir();
+		// 26.4: fluid light is on the fluid's extended properties; no fluid is lighter than air any more.
+		int luminosity = (int) (newFluidStack.getFluid().getLightEmission() / 1.2f);
+		boolean reversed = false;
 		int maxY = (int) ((getFillState() * height) + 1);
 
 		for (int yOffset = 0; yOffset < height; yOffset++) {

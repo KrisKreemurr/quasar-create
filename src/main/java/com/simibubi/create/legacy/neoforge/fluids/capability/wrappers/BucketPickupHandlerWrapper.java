@@ -14,7 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.apache.logging.log4j.LogManager;
@@ -50,7 +49,7 @@ public class BucketPickupHandlerWrapper implements IFluidHandler {
             //Best guess at stored fluid
             FluidState fluidState = world.getFluidState(blockPos);
             if (!fluidState.isEmpty()) {
-                return new FluidStack(fluidState.getType(), FluidType.BUCKET_VOLUME);
+                return new FluidStack(fluidState.getType(), net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
             }
         }
         return FluidStack.EMPTY;
@@ -58,7 +57,7 @@ public class BucketPickupHandlerWrapper implements IFluidHandler {
 
     @Override
     public int getTankCapacity(int tank) {
-        return FluidType.BUCKET_VOLUME;
+        return net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME;
     }
 
     @Override
@@ -73,13 +72,13 @@ public class BucketPickupHandlerWrapper implements IFluidHandler {
 
     @Override
     public FluidStack drain(FluidStack resource, FluidAction action) {
-        if (!resource.isEmpty() && FluidType.BUCKET_VOLUME <= resource.getAmount()) {
+        if (!resource.isEmpty() && net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME <= resource.getAmount()) {
             FluidState fluidState = world.getFluidState(blockPos);
             if (!fluidState.isEmpty() && resource.is(fluidState.getType())) {
                 if (action.execute()) {
                     ItemStack itemStack = bucketPickupHandler.pickupBlock(player, world, blockPos, world.getBlockState(blockPos));
                     if (itemStack != ItemStack.EMPTY && itemStack.getItem() instanceof BucketItem bucket) {
-                        FluidStack extracted = new FluidStack(bucket.content, FluidType.BUCKET_VOLUME);
+                        FluidStack extracted = new FluidStack(bucket.content, net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
                         if (!FluidStack.isSameFluidSameComponents(resource, extracted)) {
                             //Be loud if something went wrong
                             LOGGER.error("Fluid removed without successfully being picked up. Fluid {} at {} in {} matched requested type, but after performing pickup was {}.",
@@ -89,7 +88,7 @@ public class BucketPickupHandlerWrapper implements IFluidHandler {
                         return extracted;
                     }
                 } else {
-                    FluidStack extracted = new FluidStack(fluidState.getType(), FluidType.BUCKET_VOLUME);
+                    FluidStack extracted = new FluidStack(fluidState.getType(), net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
                     if (FluidStack.isSameFluid(resource, extracted)) {
                         //Validate NBT matches
                         return extracted;
@@ -102,15 +101,15 @@ public class BucketPickupHandlerWrapper implements IFluidHandler {
 
     @Override
     public FluidStack drain(int maxDrain, FluidAction action) {
-        if (FluidType.BUCKET_VOLUME <= maxDrain) {
+        if (net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME <= maxDrain) {
             FluidState fluidState = world.getFluidState(blockPos);
             if (!fluidState.isEmpty()) {
                 if (action.simulate()) {
-                    return new FluidStack(fluidState.getType(), FluidType.BUCKET_VOLUME);
+                    return new FluidStack(fluidState.getType(), net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
                 }
                 ItemStack itemStack = bucketPickupHandler.pickupBlock(player, world, blockPos, world.getBlockState(blockPos));
                 if (itemStack != ItemStack.EMPTY && itemStack.getItem() instanceof BucketItem bucket) {
-                    return new FluidStack(bucket.content, FluidType.BUCKET_VOLUME);
+                    return new FluidStack(bucket.content, net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
                 }
             }
         }

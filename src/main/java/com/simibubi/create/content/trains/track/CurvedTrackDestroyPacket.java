@@ -13,7 +13,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -71,12 +70,12 @@ public class CurvedTrackDestroyPacket extends BlockEntityConfigurationPacket<Tra
 			bezierConnection.spawnItems(level);
 
 		bezierConnection.spawnDestroyParticles(level);
-		SoundType soundtype = blockState.getSoundType(level, pos, player);
+		net.minecraft.world.level.block.sounds.BlockSoundSet soundtype = blockState.getSounds(level, pos, player);
 		if (soundtype == null)
 			return;
 
-		level.playSound(null, soundSource, soundtype.getBreakSound(), SoundSource.BLOCKS,
-			(soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+		com.simibubi.create.foundation.sound.BlockSounds.play(level, null, soundSource, soundtype.breakSound(), SoundSource.BLOCKS,
+			(soundtype.volume() + 1.0F) / 2.0F, soundtype.pitch() * 0.8F);
 	}
 
 	@Override

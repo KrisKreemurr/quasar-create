@@ -1,66 +1,17 @@
 package com.simibubi.create.content.fluids;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
-
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
+/**
+ * A fluid that only exists in tanks, pipes and items: no block, no bucket.
+ *
+ * <p>Quasar MC (Minecraft 26.4): a fluid is one {@link Fluid} with source and flowing states
+ * (no separate source/flowing instances), and NeoForge's FluidType folded into {@link Fluid} and
+ * {@link Fluid.Properties}. With no block, {@link BaseFlowingFluid} places nothing.
+ */
 public class VirtualFluid extends BaseFlowingFluid {
-
-	public static VirtualFluid createSource(Properties properties) {
-		return new VirtualFluid(properties, true);
+	public VirtualFluid(Fluid.Properties properties) {
+		super(properties, null);
 	}
-
-	public static VirtualFluid createFlowing(Properties properties) {
-		return new VirtualFluid(properties, false);
-	}
-
-
-	private final boolean source;
-
-	public VirtualFluid(Properties properties, boolean source) {
-		super(properties);
-		this.source = source;
-	}
-
-	@Override
-	public Fluid getSource() {
-		if (source) {
-			return this;
-		}
-		return super.getSource();
-	}
-
-	@Override
-	public Fluid getFlowing() {
-		if (source) {
-			return super.getFlowing();
-		}
-		return this;
-	}
-
-	@Override
-	public Item getBucket() {
-		return Items.AIR;
-	}
-
-	@Override
-	protected BlockState createLegacyBlock(FluidState state) {
-		return Blocks.AIR.defaultBlockState();
-	}
-
-	@Override
-	public boolean isSource(FluidState p_207193_1_) {
-		return source;
-	}
-
-	@Override
-	public int getAmount(FluidState p_207192_1_) {
-		return 0;
-	}
-
 }

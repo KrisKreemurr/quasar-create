@@ -4,7 +4,6 @@ import java.util.function.Consumer;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import net.neoforged.neoforge.fluids.FluidType;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -94,7 +93,6 @@ public class GlassPipeVisual extends AbstractBlockEntityVisual<StraightPipeBlock
 			}
 
 			Fluid fluid = fluidStack.getFluid();
-			FluidType fluidAttributes = fluid.getFluidType();
 			FluidModel fluidModel = Minecraft.getInstance()
 				.getModelManager()
 				.getFluidStateModelSet()

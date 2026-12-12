@@ -1,5 +1,7 @@
 package com.simibubi.create;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import static com.simibubi.create.api.behaviour.display.DisplaySource.displaySource;
 import static com.simibubi.create.api.behaviour.display.DisplayTarget.displayTarget;
 import static com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.interactionBehaviour;
@@ -300,7 +302,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.PistonType;
@@ -320,7 +321,6 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValu
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.DeferredSoundType;
 
 @SuppressWarnings("removal")
 public class AllBlocks {
@@ -375,7 +375,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<CogWheelBlock> COGWHEEL = REGISTRATE.block("cogwheel", CogWheelBlock::small)
 		.initialProperties(SharedProperties::stone)
-		.properties(p -> p.sound(SoundType.WOOD)
+		.properties(p -> p.sound(BlockSoundSets.WOOD)
 			.mapColor(MapColor.DIRT))
 		.transform(CStress.setNoImpact())
 		.transform(axeOrPickaxe())
@@ -388,7 +388,7 @@ public class AllBlocks {
 	public static final BlockEntry<CogWheelBlock> LARGE_COGWHEEL =
 		REGISTRATE.block("large_cogwheel", CogWheelBlock::large)
 			.initialProperties(SharedProperties::stone)
-			.properties(p -> p.sound(SoundType.WOOD)
+			.properties(p -> p.sound(BlockSoundSets.WOOD)
 				.mapColor(MapColor.DIRT))
 			.transform(axeOrPickaxe())
 			.transform(CStress.setNoImpact())
@@ -516,7 +516,7 @@ public class AllBlocks {
 			.register();
 
 	public static final BlockEntry<BeltBlock> BELT = REGISTRATE.block("belt", BeltBlock::new)
-		.properties(p -> p.sound(SoundType.WOOL)
+		.properties(p -> p.sound(BlockSoundSets.WOOL)
 			.strength(0.8f)
 			.mapColor(MapColor.COLOR_GRAY))
 		.transform(CreateRegistrate.renderLayer("cutoutMipped"))
@@ -719,7 +719,7 @@ public class AllBlocks {
 	public static final BlockEntry<BasinBlock> BASIN = REGISTRATE.block("basin", BasinBlock::new)
 		.initialProperties(SharedProperties::stone)
 		.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(pickaxeOnly())
 		.blockstate(new BasinGenerator()::generate)
 		.transform(CreateRegistrate.renderLayer("cutoutMipped"))
@@ -787,7 +787,7 @@ public class AllBlocks {
 	public static final BlockEntry<ChuteBlock> CHUTE = REGISTRATE.block("chute", ChuteBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-			.sound(SoundType.NETHERITE_BLOCK)
+			.sound(BlockSoundSets.NETHERITE_BLOCK)
 			.noOcclusion()
 			.isSuffocating((state, level, pos) -> false))
 		.transform(pickaxeOnly())
@@ -801,7 +801,7 @@ public class AllBlocks {
 	public static final BlockEntry<SmartChuteBlock> SMART_CHUTE = REGISTRATE.block("smart_chute", SmartChuteBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-			.sound(SoundType.NETHERITE_BLOCK)
+			.sound(BlockSoundSets.NETHERITE_BLOCK)
 			.noOcclusion()
 			.isSuffocating((state, level, pos) -> false)
 			.isRedstoneConductor((state, level, pos) -> false))
@@ -837,7 +837,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<BracketBlock> WOODEN_BRACKET = REGISTRATE.block("wooden_bracket", BracketBlock::new)
 		.blockstate(new BracketGenerator("wooden")::generate)
-		.properties(p -> p.sound(SoundType.SCAFFOLDING))
+		.properties(p -> p.sound(BlockSoundSets.SCAFFOLDING))
 		.transform(axeOrPickaxe())
 		.item(BracketBlockItem::new)
 		.tag(AllItemTags.INVALID_FOR_TRACK_PAVING.tag)
@@ -846,7 +846,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<BracketBlock> METAL_BRACKET = REGISTRATE.block("metal_bracket", BracketBlock::new)
 		.blockstate(new BracketGenerator("metal")::generate)
-		.properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+		.properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(pickaxeOnly())
 		.item(BracketBlockItem::new)
 		.tag(AllItemTags.INVALID_FOR_TRACK_PAVING.tag)
@@ -1074,7 +1074,7 @@ public class AllBlocks {
 	public static final BlockEntry<PistonExtensionPoleBlock> PISTON_EXTENSION_POLE =
 		REGISTRATE.block("piston_extension_pole", PistonExtensionPoleBlock::new)
 			.initialProperties(() -> Blocks.PISTON_HEAD)
-			.properties(p -> p.sound(SoundType.SCAFFOLDING)
+			.properties(p -> p.sound(BlockSoundSets.SCAFFOLDING)
 				.mapColor(MapColor.DIRT)
 				.forceSolidOn())
 			.transform(axeOrPickaxe())
@@ -1157,7 +1157,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<PulleyBlock.RopeBlock> ROPE = REGISTRATE.block("rope", PulleyBlock.RopeBlock::new)
-		.properties(p -> p.sound(SoundType.WOOL)
+		.properties(p -> p.sound(BlockSoundSets.WOOL)
 			.mapColor(MapColor.COLOR_BROWN))
 		.tag(AllBlockTags.BRITTLE.tag)
 		.tag(BlockTags.CLIMBABLE)
@@ -1390,7 +1390,7 @@ public class AllBlocks {
 	public static final BlockEntry<SailBlock> SAIL_FRAME = REGISTRATE.block("sail_frame", p -> SailBlock.frame(p))
 		.initialProperties(SharedProperties::wooden)
 		.properties(p -> p.mapColor(MapColor.DIRT)
-			.sound(SoundType.SCAFFOLDING)
+			.sound(BlockSoundSets.SCAFFOLDING)
 			.noOcclusion())
 		.transform(axeOnly())
 		.blockstate(BlockStateGen.directionalBlockProvider(false))
@@ -1404,7 +1404,7 @@ public class AllBlocks {
 		REGISTRATE.block("white_sail", p -> SailBlock.withCanvas(p, DyeColor.WHITE))
 			.initialProperties(SharedProperties::wooden)
 			.properties(p -> p.mapColor(MapColor.SNOW)
-				.sound(SoundType.SCAFFOLDING)
+				.sound(BlockSoundSets.SCAFFOLDING)
 				.bounceRestitution(.26f)
 				.noOcclusion())
 			.transform(axeOnly())
@@ -1423,7 +1423,7 @@ public class AllBlocks {
 		return REGISTRATE.block(colourName + "_sail", p -> SailBlock.withCanvas(p, colour))
 			.initialProperties(SharedProperties::wooden)
 			.properties(p -> p.mapColor(colour.getMapColor())
-				.sound(SoundType.SCAFFOLDING)
+				.sound(BlockSoundSets.SCAFFOLDING)
 				.bounceRestitution(.26f)
 				.noOcclusion())
 			.transform(axeOnly())
@@ -1445,7 +1445,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<CasingBlock> COPPER_CASING = REGISTRATE.block("copper_casing", CasingBlock::new)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-			.sound(SoundType.COPPER))
+			.sound(BlockSoundSets.COPPER))
 		.transform(BuilderTransformers.casing(() -> AllSpriteShifts.COPPER_CASING))
 		.register();
 
@@ -1530,7 +1530,7 @@ public class AllBlocks {
 		.initialProperties(SharedProperties::stone)
 		.properties(p -> p.mapColor(MapColor.METAL)
 			.strength(0.8F)
-			.sound(SoundType.METAL)
+			.sound(BlockSoundSets.METAL)
 			.noOcclusion()
 			.forceSolidOn())
 		.transform(CreateRegistrate.renderLayer("cutoutMipped"))
@@ -1560,14 +1560,14 @@ public class AllBlocks {
 		.transform(BuilderTransformers.layeredCasing(() -> AllSpriteShifts.RAILWAY_CASING_SIDE,
 			() -> AllSpriteShifts.RAILWAY_CASING))
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_CYAN)
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.lang("Train Casing")
 		.register();
 
 	public static final BlockEntry<StationBlock> TRACK_STATION = REGISTRATE.block("track_station", StationBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.PODZOL)
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(pickaxeOnly())
 		.blockstate((c, p) -> {})
 		.transform(displaySource(AllDisplaySources.STATION_SUMMARY))
@@ -1581,7 +1581,7 @@ public class AllBlocks {
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.PODZOL)
 			.noOcclusion()
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(pickaxeOnly())
 		.blockstate((c, p) -> {})
 		.lang("Train Signal")
@@ -1594,7 +1594,7 @@ public class AllBlocks {
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.mapColor(MapColor.PODZOL)
 				.noOcclusion()
-				.sound(SoundType.NETHERITE_BLOCK))
+				.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.blockstate((c, p) -> BlockStateGen.simpleBlock(c, p, AssetLookup.forPowered(c, p)))
 			.transform(pickaxeOnly())
 			.transform(displaySource(AllDisplaySources.OBSERVED_TRAIN_NAME))
@@ -1618,7 +1618,7 @@ public class AllBlocks {
 	public static final BlockEntry<ControlsBlock> TRAIN_CONTROLS = REGISTRATE.block("controls", ControlsBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN)
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 		.transform(pickaxeOnly())
 		.blockstate((c, p) -> {})
@@ -1744,7 +1744,7 @@ public class AllBlocks {
 	public static final BlockEntry<ItemVaultBlock> ITEM_VAULT = REGISTRATE.block("item_vault", ItemVaultBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_BLUE)
-			.sound(SoundType.NETHERITE_BLOCK)
+			.sound(BlockSoundSets.NETHERITE_BLOCK)
 			.explosionResistance(1200))
 		.transform(pickaxeOnly())
 		.blockstate((c, p) -> {})
@@ -1757,7 +1757,7 @@ public class AllBlocks {
 	public static final BlockEntry<ItemHatchBlock> ITEM_HATCH = REGISTRATE.block("item_hatch", ItemHatchBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_BLUE)
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(pickaxeOnly())
 		.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 		.blockstate((c, p) -> {})
@@ -1779,7 +1779,7 @@ public class AllBlocks {
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.noOcclusion())
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_BLUE)
-				.sound(SoundType.NETHERITE_BLOCK))
+				.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.transform(pickaxeOnly())
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 			.blockstate((c, p) -> {})
@@ -1808,7 +1808,7 @@ public class AllBlocks {
 		REGISTRATE.block("stock_link", PackagerLinkBlock::new)
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_BLUE)
-				.sound(SoundType.NETHERITE_BLOCK))
+				.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.transform(pickaxeOnly())
 			.blockstate(new PackagerLinkGenerator()::generate)
 			.item(LogisticallyLinkedBlockItem::new)
@@ -1818,7 +1818,7 @@ public class AllBlocks {
 	public static final BlockEntry<StockTickerBlock> STOCK_TICKER =
 		REGISTRATE.block("stock_ticker", StockTickerBlock::new)
 			.initialProperties(SharedProperties::softMetal)
-			.properties(p -> p.sound(SoundType.GLASS))
+			.properties(p -> p.sound(BlockSoundSets.GLASS))
 			.transform(axeOrPickaxe())
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 			.blockstate((c, p) -> {})
@@ -1829,7 +1829,7 @@ public class AllBlocks {
 	public static final BlockEntry<RedstoneRequesterBlock> REDSTONE_REQUESTER =
 		REGISTRATE.block("redstone_requester", RedstoneRequesterBlock::new)
 			.initialProperties(SharedProperties::stone)
-			.properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+			.properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.properties(p -> p.noOcclusion())
 			.transform(pickaxeOnly())
 			.blockstate((c, p) -> BlockStateGen.horizontalAxisBlock(c, p, AssetLookup.forPowered(c, p)))
@@ -2088,7 +2088,7 @@ public class AllBlocks {
 		String colourName = colour.getSerializedName();
 		return REGISTRATE.block(colourName + "_toolbox", p -> new ToolboxBlock(p, colour))
 			.initialProperties(SharedProperties::wooden)
-			.properties(p -> p.sound(SoundType.WOOD)
+			.properties(p -> p.sound(BlockSoundSets.WOOD)
 				.mapColor(colour)
 				.forceSolidOn())
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
@@ -2178,7 +2178,7 @@ public class AllBlocks {
 	public static final BlockEntry<GirderBlock> METAL_GIRDER = REGISTRATE.block("metal_girder", GirderBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-			.sound(SoundType.NETHERITE_BLOCK))
+			.sound(BlockSoundSets.NETHERITE_BLOCK))
 		.transform(pickaxeOnly())
 		.blockstate(GirderBlockStateGenerator::blockState)
 		.onRegister(CreateRegistrate.blockModel(() -> ConnectedGirderModel::new))
@@ -2190,7 +2190,7 @@ public class AllBlocks {
 		REGISTRATE.block("metal_girder_encased_shaft", GirderEncasedShaftBlock::new)
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-				.sound(SoundType.NETHERITE_BLOCK))
+				.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.transform(pickaxeOnly())
 			.blockstate(GirderBlockStateGenerator::blockStateWithShaft)
 			.loot((p, b) -> p.add(b, p.createSingleItemTable(METAL_GIRDER.get())
@@ -2312,7 +2312,7 @@ public class AllBlocks {
 		.initialProperties(() -> Blocks.GOLD_ORE)
 		.properties(p -> p.mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops()
-			.sound(SoundType.STONE))
+			.sound(BlockSoundSets.STONE))
 		.transform(pickaxeOnly())
 		.loot((lt, b) ->  {
 			HolderLookup.RegistryLookup<Enchantment> enchantmentRegistryLookup = lt.getRegistries().lookupOrThrow(Registries.ENCHANTMENT);
@@ -2323,12 +2323,12 @@ public class AllBlocks {
 					.apply(ApplyBonusCount.addOreBonusCount(enchantmentRegistryLookup.getOrThrow(Enchantments.FORTUNE))))));
 		})
 		.tag(BlockTags.NEEDS_IRON_TOOL)
-		.tag(Tags.Blocks.ORES)
+		.tag(Tags.BlockItems.ORES.block())
 		.transform(tagBlockAndItem(Map.of(
 			CommonMetal.ZINC.ores.blocks(), CommonMetal.ZINC.ores.items(),
-			Tags.Blocks.ORES_IN_GROUND_STONE, Tags.Items.ORES_IN_GROUND_STONE
+			Tags.BlockItems.ORES_IN_GROUND_STONE.block(), Tags.BlockItems.ORES_IN_GROUND_STONE.item()
 		)))
-		.tag(Tags.Items.ORES)
+		.tag(Tags.BlockItems.ORES.item())
 		.build()
 		.register();
 
@@ -2336,7 +2336,7 @@ public class AllBlocks {
 		.initialProperties(() -> Blocks.DEEPSLATE_GOLD_ORE)
 		.properties(p -> p.mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops()
-			.sound(SoundType.DEEPSLATE))
+			.sound(BlockSoundSets.DEEPSLATE))
 		.transform(pickaxeOnly())
 		.loot((lt, b) -> {
 			HolderLookup.RegistryLookup<Enchantment> enchantmentRegistryLookup = lt.getRegistries().lookupOrThrow(Registries.ENCHANTMENT);
@@ -2347,12 +2347,12 @@ public class AllBlocks {
 							.apply(ApplyBonusCount.addOreBonusCount(enchantmentRegistryLookup.getOrThrow(Enchantments.FORTUNE))))));
 		})
 		.tag(BlockTags.NEEDS_IRON_TOOL)
-		.tag(Tags.Blocks.ORES)
+		.tag(Tags.BlockItems.ORES.block())
 		.transform(tagBlockAndItem(Map.of(
 			CommonMetal.ZINC.ores.blocks(), CommonMetal.ZINC.ores.items(),
-			Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, Tags.Items.ORES_IN_GROUND_DEEPSLATE
+			Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.block(), Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.item()
 		)))
-		.tag(Tags.Items.ORES)
+		.tag(Tags.BlockItems.ORES.item())
 		.build()
 		.register();
 
@@ -2361,11 +2361,11 @@ public class AllBlocks {
 		.properties(p -> p.mapColor(MapColor.GLOW_LICHEN)
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
-		.tag(Tags.Blocks.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
 		.tag(BlockTags.NEEDS_IRON_TOOL)
 		.lang("Block of Raw Zinc")
 		.transform(tagBlockAndItem(CommonMetal.ZINC.rawStorageBlocks))
-		.tag(Tags.Items.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.item())
 		.build()
 		.register();
 
@@ -2375,10 +2375,10 @@ public class AllBlocks {
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
 		.tag(BlockTags.NEEDS_IRON_TOOL)
-		.tag(Tags.Blocks.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
 		.tag(BlockTags.BEACON_BASE_BLOCKS)
 		.transform(tagBlockAndItem(CommonMetal.ZINC.storageBlocks))
-		.tag(Tags.Items.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.item())
 		.build()
 		.lang("Block of Zinc")
 		.register();
@@ -2389,9 +2389,9 @@ public class AllBlocks {
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
 		.blockstate(simpleCubeAll("andesite_block"))
-		.tag(Tags.Blocks.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
 		.transform(tagBlockAndItem(AllBlockTags.ANDESITE_ALLOY_STORAGE_BLOCKS.tag, AllItemTags.ANDESITE_ALLOY_STORAGE_BLOCKS.tag))
-		.tag(Tags.Items.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.item())
 		.build()
 		.lang("Block of Andesite Alloy")
 		.register();
@@ -2413,10 +2413,10 @@ public class AllBlocks {
 		.transform(pickaxeOnly())
 		.blockstate(simpleCubeAll("brass_block"))
 		.tag(BlockTags.NEEDS_IRON_TOOL)
-		.tag(Tags.Blocks.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
 		.tag(BlockTags.BEACON_BASE_BLOCKS)
 		.transform(tagBlockAndItem(CommonMetal.BRASS.storageBlocks))
-		.tag(Tags.Items.STORAGE_BLOCKS)
+		.tag(Tags.BlockItems.STORAGE_BLOCKS.item())
 		.build()
 		.lang("Block of Brass")
 		.register();
@@ -2425,16 +2425,16 @@ public class AllBlocks {
 		REGISTRATE.block("cardboard_block", CardboardBlock::new)
 			.initialProperties(() -> Blocks.MUSHROOM_STEM)
 			.properties(p -> p.mapColor(MapColor.COLOR_BROWN)
-				.sound(SoundType.CHISELED_BOOKSHELF)
+				.sound(BlockSoundSets.CHISELED_BOOKSHELF)
 				.ignitedByLava())
 			.transform(axeOnly())
 			.blockstate(BlockStateGen.horizontalAxisBlockProvider(false))
-			.tag(Tags.Blocks.STORAGE_BLOCKS)
+			.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
 			.tag(AllBlockTags.CARDBOARD_STORAGE_BLOCKS.tag)
 			.item()
 			.properties(p -> p.component(net.minecraft.core.component.DataComponents.COOKING_FUEL, com.simibubi.create.foundation.utility.QuasarFuel.fuel(4000)))
 			.tag(AllItemTags.CARDBOARD_STORAGE_BLOCKS.tag)
-			.tag(Tags.Items.STORAGE_BLOCKS)
+			.tag(Tags.BlockItems.STORAGE_BLOCKS.item())
 			.build()
 			.lang("Block of Cardboard")
 			.register();
@@ -2443,7 +2443,7 @@ public class AllBlocks {
 		REGISTRATE.block("bound_cardboard_block", CardboardBlock::new)
 			.initialProperties(() -> Blocks.MUSHROOM_STEM)
 			.properties(p -> p.mapColor(MapColor.COLOR_BROWN)
-				.sound(SoundType.CHISELED_BOOKSHELF)
+				.sound(BlockSoundSets.CHISELED_BOOKSHELF)
 				.ignitedByLava())
 			.transform(axeOnly())
 			.blockstate(BlockStateGen.horizontalAxisBlockProvider(false))
@@ -2467,19 +2467,17 @@ public class AllBlocks {
 		REGISTRATE.block("experience_block", ExperienceBlock::new)
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.mapColor(MapColor.PLANT)
-				.sound(new DeferredSoundType(1, .5f, () -> SoundEvents.AMETHYST_BLOCK_BREAK,
-					() -> SoundEvents.AMETHYST_BLOCK_STEP, () -> SoundEvents.AMETHYST_BLOCK_PLACE,
-					() -> SoundEvents.AMETHYST_BLOCK_HIT, () -> SoundEvents.AMETHYST_BLOCK_FALL))
+				.sound(com.simibubi.create.foundation.sound.BlockSounds.EXPERIENCE_BLOCK)
 				.requiresCorrectToolForDrops()
 				.lightLevel(s -> 15))
 			.blockstate((c, p) -> {})
 			.transform(pickaxeOnly())
 			.lang("Block of Experience")
-			.tag(Tags.Blocks.STORAGE_BLOCKS)
+			.tag(Tags.BlockItems.STORAGE_BLOCKS.block())
 			.tag(BlockTags.BEACON_BASE_BLOCKS)
 			.item()
 			.properties(p -> p.rarity(Rarity.UNCOMMON))
-			.tag(Tags.Items.STORAGE_BLOCKS)
+			.tag(Tags.BlockItems.STORAGE_BLOCKS.item())
 			.build()
 			.register();
 
@@ -2488,7 +2486,7 @@ public class AllBlocks {
 			.initialProperties(() -> Blocks.AMETHYST_BLOCK)
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 				.requiresCorrectToolForDrops()
-				.sound(SoundType.DEEPSLATE))
+				.sound(BlockSoundSets.DEEPSLATE))
 			.transform(pickaxeOnly())
 			.blockstate((c, p) -> {})
 			.recipe((c, p) -> p.stonecutting(DataIngredient.items(AllItems.ROSE_QUARTZ.get()),

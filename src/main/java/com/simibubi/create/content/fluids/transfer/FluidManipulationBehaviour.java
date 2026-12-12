@@ -172,7 +172,7 @@ public abstract class FluidManipulationBehaviour extends BlockEntityBehaviour {
 			Fluid currentFluid = FluidHelper.convertToStill(fluidState.getType());
 			if (fluid == null)
 				fluid = currentFluid;
-			if (!currentFluid.isSame(fluid))
+			if (!currentFluid.equals(fluid))
 				continue;
 
 			add.accept(currentPos, entry.distance);

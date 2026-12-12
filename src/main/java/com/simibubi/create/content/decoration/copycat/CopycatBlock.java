@@ -31,7 +31,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.LevelEvent;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -112,9 +111,8 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 
 			ufte.setMaterial(material);
 			ufte.setConsumedItem(stack);
-			ufte.getLevel()
-				.playSound(null, ufte.getBlockPos(), material.getSoundType()
-					.getPlaceSound(), SoundSource.BLOCKS, 1, .75f);
+			com.simibubi.create.foundation.sound.BlockSounds.play(ufte.getLevel(), null, ufte.getBlockPos(),
+				material.getSounds(ufte.getLevel()).placeSound(), SoundSource.BLOCKS, 1, .75f);
 
 			if (player.isCreative())
 				return ItemInteractionResult.SUCCESS;
@@ -270,8 +268,9 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 
 	// Wrapped properties
 
-	public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
-		return getMaterial(level, pos).getSoundType();
+	@Override
+	public java.util.Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+		return getMaterial(level, pos).getSounds();
 	}
 
 	public float getFriction(BlockState state, LevelReader level, BlockPos pos, Entity entity) {

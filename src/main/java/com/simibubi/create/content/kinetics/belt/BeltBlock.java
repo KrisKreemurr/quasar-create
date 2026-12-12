@@ -68,7 +68,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -281,7 +280,7 @@ public class BeltBlock extends HorizontalKineticBlock
 		boolean hasWater = GenericItemEmptying.emptyItem(level, stack, true)
 			.getFirst()
 			.getFluid()
-			.isSame(Fluids.WATER);
+			.equals(Fluids.WATER);
 		boolean isHand = stack.isEmpty() && hand == InteractionHand.MAIN_HAND;
 
 		if (isDye || hasWater)
@@ -343,10 +342,10 @@ public class BeltBlock extends HorizontalKineticBlock
 			withBlockEntityDo(level, pos, be -> be.setCasingType(CasingType.BRASS));
 			updateCoverProperty(level, pos, level.getBlockState(pos));
 
-			SoundType soundType = AllBlocks.BRASS_CASING.getDefaultState()
-				.getSoundType(level, pos, player);
-			level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-				(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+			net.minecraft.world.level.block.sounds.BlockSoundSet soundType = AllBlocks.BRASS_CASING.getDefaultState()
+				.getSounds(level, pos, player);
+			com.simibubi.create.foundation.sound.BlockSounds.play(level, null, pos, soundType.placeSound(), SoundSource.BLOCKS,
+				(soundType.volume() + 1.0F) / 2.0F, soundType.pitch() * 0.8F);
 
 			return InteractionResult.SUCCESS;
 		}
@@ -355,10 +354,10 @@ public class BeltBlock extends HorizontalKineticBlock
 			withBlockEntityDo(level, pos, be -> be.setCasingType(CasingType.ANDESITE));
 			updateCoverProperty(level, pos, level.getBlockState(pos));
 
-			SoundType soundType = AllBlocks.ANDESITE_CASING.getDefaultState()
-				.getSoundType(level, pos, player);
-			level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-				(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+			net.minecraft.world.level.block.sounds.BlockSoundSet soundType = AllBlocks.ANDESITE_CASING.getDefaultState()
+				.getSounds(level, pos, player);
+			com.simibubi.create.foundation.sound.BlockSounds.play(level, null, pos, soundType.placeSound(), SoundSource.BLOCKS,
+				(soundType.volume() + 1.0F) / 2.0F, soundType.pitch() * 0.8F);
 
 			return InteractionResult.SUCCESS;
 		}

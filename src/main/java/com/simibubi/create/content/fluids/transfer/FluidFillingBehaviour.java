@@ -145,7 +145,7 @@ public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 		if ((!fillInfinite() && infinite) || evaporate || !canPlaceSources) {
 			FluidState fluidState = world.getFluidState(rootPos);
 			boolean equivalentTo = fluidState.getType()
-				.isSame(fluid);
+				.equals(fluid);
 			if (!equivalentTo && !evaporate && canPlaceSources)
 				return false;
 			if (simulate)
@@ -193,7 +193,7 @@ public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 					playEffect(world, currentPos, fluid, false);
 
 					BlockState blockState = world.getBlockState(currentPos);
-					if (blockState.hasProperty(BlockStateProperties.WATERLOGGED) && fluid.isSame(Fluids.WATER)) {
+					if (blockState.hasProperty(BlockStateProperties.WATERLOGGED) && fluid.equals(Fluids.WATER)) {
 						if (!blockEntity.isVirtual())
 							world.setBlock(currentPos,
 								updatePostWaterlogging(blockState.setValue(BlockStateProperties.WATERLOGGED, true)),
@@ -260,19 +260,19 @@ public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 		FluidState fluidState = blockState.getFluidState();
 
 		if (blockState.hasProperty(BlockStateProperties.WATERLOGGED))
-			return toFill.isSame(Fluids.WATER)
+			return toFill.equals(Fluids.WATER)
 				? blockState.getValue(BlockStateProperties.WATERLOGGED) ? SpaceType.FILLED : SpaceType.FILLABLE
 				: SpaceType.BLOCKING;
 
 		if (blockState.getBlock() instanceof LiquidBlock)
 			return blockState.getValue(LiquidBlock.LEVEL) == 0
-				? toFill.isSame(fluidState.getType()) ? SpaceType.FILLED : SpaceType.BLOCKING
+				? toFill.equals(fluidState.getType()) ? SpaceType.FILLED : SpaceType.BLOCKING
 				: SpaceType.FILLABLE;
 
 		if (fluidState.getType() != Fluids.EMPTY
 			&& blockState.getCollisionShape(getWorld(), pos, CollisionContext.empty())
 			.isEmpty())
-			return toFill.isSame(fluidState.getType()) ? SpaceType.FILLED : SpaceType.BLOCKING;
+			return toFill.equals(fluidState.getType()) ? SpaceType.FILLED : SpaceType.BLOCKING;
 
 		return canBeReplacedByFluid(world, pos, blockState) ? SpaceType.FILLABLE : SpaceType.BLOCKING;
 	}

@@ -231,7 +231,7 @@ public class Create {
 		AllArmorMaterials.register(modEventBus);
 		AllDisplaySources.register();
 		AllDisplayTargets.register();
-		AllFluids.register();
+		AllFluids.register(modEventBus);
 		AllPaletteBlocks.register();
 		AllMenuTypes.register();
 		AllEntityTypes.register();

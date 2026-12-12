@@ -1,5 +1,7 @@
 package com.simibubi.create.content.kinetics.press;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +27,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -189,7 +190,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
 				applyOnBasin();
 
 			if (level.getBlockState(worldPosition.below(2))
-				.getSoundType() == SoundType.WOOL)
+				.getSounds().filter(BlockSoundSets.WOOL::equals).isPresent())
 				AllSoundEvents.MECHANICAL_PRESS_ACTIVATION_ON_BELT.playOnServer(level, worldPosition);
 			else
 				AllSoundEvents.MECHANICAL_PRESS_ACTIVATION.playOnServer(level, worldPosition, .5f,

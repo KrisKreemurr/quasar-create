@@ -57,7 +57,7 @@ public class ParallelTaskExecutor implements TaskExecutorImpl {
 			WorkerThread thread = new WorkerThread(name + " Task Executor #" + i);
 			// A missed platform shutdown callback must never keep the JVM alive.
 			thread.setDaemon(true);
-			thread.setPriority(Mth.clamp(Thread.NORM_PRIORITY - 2, Thread.MIN_PRIORITY, Thread.MAX_PRIORITY));
+			thread.setPriority(Math.clamp(Thread.NORM_PRIORITY - 2, Thread.MIN_PRIORITY, Thread.MAX_PRIORITY));
 			thread.start();
 
 			threads.add(thread);

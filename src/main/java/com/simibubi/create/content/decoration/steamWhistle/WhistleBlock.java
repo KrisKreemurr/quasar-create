@@ -34,7 +34,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -132,14 +131,14 @@ public class WhistleBlock extends Block implements IBE<WhistleBlockEntity>, IWre
 		if (!base.hasProperty(SIZE))
 			return;
 		WhistleSize size = base.getValue(SIZE);
-		SoundType soundtype = base.getSoundType();
+		net.minecraft.world.level.block.sounds.BlockSoundSet soundtype = base.getSounds(pLevel);
 		BlockPos currentPos = pPos.above();
 
 		for (int i = 1; i <= 6; i++) {
 			BlockState blockState = pLevel.getBlockState(currentPos);
-			float pVolume = (soundtype.getVolume() + 1.0F) / 2.0F;
+			float pVolume = (soundtype.volume() + 1.0F) / 2.0F;
 			SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
-			SoundEvent hitSound = soundtype.getHitSound();
+			SoundEvent hitSound = soundtype.hitSound().map(net.minecraft.core.Holder::value).orElse(null);
 
 			if (AllBlocks.STEAM_WHISTLE_EXTENSION.has(blockState)) {
 				if (blockState.getValue(WhistleExtenderBlock.SHAPE) == WhistleExtenderShape.SINGLE) {
@@ -148,7 +147,8 @@ public class WhistleBlock extends Block implements IBE<WhistleBlockEntity>, IWre
 					if (soundtype != null) {
 						float pPitch = (float) Math.pow(2, -(i * 2) / 12.0);
 						pLevel.playSound(null, currentPos, growSound, SoundSource.BLOCKS, pVolume / 4f, pPitch);
-						pLevel.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, pVolume, pPitch);
+						if (hitSound != null)
+							pLevel.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, pVolume, pPitch);
 					}
 					return;
 				}
@@ -164,7 +164,8 @@ public class WhistleBlock extends Block implements IBE<WhistleBlockEntity>, IWre
 			if (soundtype != null) {
 				float pPitch = (float) Math.pow(2, -(i * 2 - 1) / 12.0);
 				pLevel.playSound(null, currentPos, growSound, SoundSource.BLOCKS, pVolume / 4f, pPitch);
-				pLevel.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, pVolume, pPitch);
+				if (hitSound != null)
+							pLevel.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, pVolume, pPitch);
 			}
 			return;
 		}

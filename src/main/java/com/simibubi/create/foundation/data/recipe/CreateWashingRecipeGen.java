@@ -45,9 +45,9 @@ public final class CreateWashingRecipeGen extends WashingRecipeGen {
 		WOOL = create("wool", b -> b.require(ItemTags.WOOL)
 		.output(Items.WOOL.pick(DyeColor.WHITE))),
 
-	STAINED_GLASS = create("stained_glass", b -> b.require(Tags.Items.GLASS_BLOCKS)
+	STAINED_GLASS = create("stained_glass", b -> b.require(Tags.BlockItems.GLASS_BLOCKS.item())
 		.output(Items.GLASS)),
-		STAINED_GLASS_PANE = create("stained_glass_pane", b -> b.require(Tags.Items.GLASS_PANES)
+		STAINED_GLASS_PANE = create("stained_glass_pane", b -> b.require(Tags.BlockItems.GLASS_PANES.item())
 			.output(Items.GLASS_PANE)),
 
 	GRAVEL = create(() -> Blocks.GRAVEL, b -> b.output(.25f, Items.FLINT)

@@ -65,7 +65,7 @@ public record FluidContentsAttribute(@Nullable Fluid fluid) implements ItemAttri
 	public Object[] getTranslationParameters() {
 		String parameter = "";
 		if (fluid != null)
-			parameter = fluid.getFluidType().getDescription().getString();
+			parameter = fluid.getDescription().getString();
 		return new Object[]{parameter};
 	}
 

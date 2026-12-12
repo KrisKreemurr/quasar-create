@@ -46,7 +46,7 @@ public class AllSoundEvents {
 			.build(),
 
 		DEPOT_SLIDE = create("depot_slide").subtitle("Item slides")
-			.playExisting(SoundEvents.SAND_BREAK, .125f, 1.5f)
+			.playExisting(SoundEvents.SAND.breakSound().orElseThrow().value(), .125f, 1.5f)
 			.category(SoundSource.BLOCKS)
 			.build(),
 
@@ -57,7 +57,7 @@ public class AllSoundEvents {
 
 		FUNNEL_FLAP = create("funnel_flap").subtitle("Funnel flaps")
 			.playExisting(SoundEvents.ITEM_FRAME_ROTATE_ITEM, .125f, 1.5f)
-			.playExisting(SoundEvents.WOOL_BREAK, .0425f, .75f)
+			.playExisting(SoundEvents.WOOL.breakSound().orElseThrow().value(), .0425f, .75f)
 			.category(SoundSource.BLOCKS)
 			.build(),
 			
@@ -67,7 +67,7 @@ public class AllSoundEvents {
 			.build(),
 
 		SLIME_ADDED = create("slime_added").subtitle("Slime squishes")
-			.playExisting(SoundEvents.SLIME_BLOCK_PLACE)
+			.playExisting(SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value())
 			.category(SoundSource.BLOCKS)
 			.build(),
 
@@ -79,14 +79,14 @@ public class AllSoundEvents {
 
 		MECHANICAL_PRESS_ACTIVATION_ON_BELT =
 			create("mechanical_press_activation_belt").subtitle("Mechanical Press bonks")
-				.playExisting(SoundEvents.WOOL_HIT, .75f, 1f)
+				.playExisting(SoundEvents.WOOL.hitSound().orElseThrow().value(), .75f, 1f)
 				.playExisting(SoundEvents.ITEM_BREAK, .15f, .75f)
 				.category(SoundSource.BLOCKS)
 				.build(),
 
 		MIXING = create("mixing").subtitle("Mixing noises")
-			.playExisting(SoundEvents.GILDED_BLACKSTONE_BREAK, .125f, .5f)
-			.playExisting(SoundEvents.NETHERRACK_BREAK, .125f, .5f)
+			.playExisting(SoundEvents.GILDED_BLACKSTONE.breakSound().orElseThrow().value(), .125f, .5f)
+			.playExisting(SoundEvents.NETHERRACK.breakSound().orElseThrow().value(), .125f, .5f)
 			.category(SoundSource.BLOCKS)
 			.build(),
 
@@ -98,7 +98,7 @@ public class AllSoundEvents {
 			.build(),
 
 		CRANKING = create("cranking").subtitle("Hand Crank turns")
-			.playExisting(SoundEvents.WOOD_PLACE, .075f, .5f)
+			.playExisting(SoundEvents.WOOD.placeSound().orElseThrow().value(), .075f, .5f)
 			.playExisting(SoundEvents.WOODEN_BUTTON_CLICK_OFF, .025f, .5f)
 			.category(SoundSource.BLOCKS)
 			.build(),
@@ -166,7 +166,7 @@ public class AllSoundEvents {
 
 		POTATO_HIT = create("potato_hit").subtitle("Vegetable impacts")
 			.playExisting(SoundEvents.ITEM_FRAME_BREAK, .75f, .75f)
-			.playExisting(SoundEvents.WEEPING_VINES_BREAK, .75f, 1.25f)
+			.playExisting(SoundEvents.WEEPING_VINES.breakSound().orElseThrow().value(), .75f, 1.25f)
 			.category(SoundSource.PLAYERS)
 			.build(),
 
@@ -188,18 +188,18 @@ public class AllSoundEvents {
 
 		WRENCH_REMOVE = create("wrench_remove").subtitle("Component breaks")
 			.playExisting(SoundEvents.ITEM_PICKUP, .25f, .75f)
-			.playExisting(SoundEvents.NETHERITE_BLOCK_HIT, .25f, .75f)
+			.playExisting(SoundEvents.NETHERITE_BLOCK.hitSound().orElseThrow().value(), .25f, .75f)
 			.category(SoundSource.BLOCKS)
 			.build(),
 			
 		PACKAGE_POP = create("package_pop").subtitle("Package breaks")
-			.playExisting(SoundEvents.CHISELED_BOOKSHELF_BREAK, .75f, 1f)
-			.playExisting(SoundEvents.WOOL_BREAK, .25f, 1.15f)
+			.playExisting(SoundEvents.CHISELED_BOOKSHELF.breakSound().orElseThrow().value(), .75f, 1f)
+			.playExisting(SoundEvents.WOOL.breakSound().orElseThrow().value(), .25f, 1.15f)
 			.category(SoundSource.BLOCKS)
 			.build(),
 
 		CRAFTER_CLICK = create("crafter_click").subtitle("Crafter clicks")
-			.playExisting(SoundEvents.NETHERITE_BLOCK_HIT, .25f, 1)
+			.playExisting(SoundEvents.NETHERITE_BLOCK.hitSound().orElseThrow().value(), .25f, 1)
 			.playExisting(SoundEvents.WOODEN_TRAPDOOR_OPEN, .125f, 1)
 			.category(SoundSource.BLOCKS)
 			.build(),
@@ -255,22 +255,22 @@ public class AllSoundEvents {
 			
 		ITEM_HATCH = create("item_hatch").subtitle("Item Hatch opens")
 			.playExisting(SoundEvents.BARREL_OPEN, .25f, 1.4f)
-			.playExisting(SoundEvents.NETHERITE_BLOCK_PLACE, .75f, 1.15f)
+			.playExisting(SoundEvents.NETHERITE_BLOCK.placeSound().orElseThrow().value(), .75f, 1.15f)
 			.category(SoundSource.BLOCKS)
 			.build(),
 
 		CRUSHING_1 = create("crushing_1").subtitle("Crushing noises")
-			.playExisting(SoundEvents.NETHERRACK_HIT)
+			.playExisting(SoundEvents.NETHERRACK.hitSound().orElseThrow().value())
 			.category(SoundSource.BLOCKS)
 			.build(),
 
 		CRUSHING_2 = create("crushing_2").noSubtitle()
-			.playExisting(SoundEvents.GRAVEL_PLACE)
+			.playExisting(SoundEvents.GRAVEL.placeSound().orElseThrow().value())
 			.category(SoundSource.BLOCKS)
 			.build(),
 
 		CRUSHING_3 = create("crushing_3").noSubtitle()
-			.playExisting(SoundEvents.NETHERITE_BLOCK_BREAK)
+			.playExisting(SoundEvents.NETHERITE_BLOCK.breakSound().orElseThrow().value())
 			.category(SoundSource.BLOCKS)
 			.build(),
 

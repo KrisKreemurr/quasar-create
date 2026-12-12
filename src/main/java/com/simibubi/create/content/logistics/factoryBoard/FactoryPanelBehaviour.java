@@ -312,7 +312,7 @@ public class FactoryPanelBehaviour extends FilteringBehaviour implements MenuPro
 			.style(ChatFormatting.GREEN)
 			.component());
 		player.level()
-			.playSound(null, newPos.pos(), SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+			.playSound(null, newPos.pos(), SoundEvents.COPPER.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
 	}
 
 	private void moveToSlot(PanelSlot slot) {

@@ -28,7 +28,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -130,10 +129,10 @@ public class TrackBlockItem extends BlockItem {
 		}
 		SERVER_SELECTIONS.remove(player.getUUID());
 
-		SoundType soundtype = state.getSoundType();
+		net.minecraft.world.level.block.sounds.BlockSoundSet soundtype = state.getSounds(level);
 		if (soundtype != null)
-			level.playSound(null, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
-				(soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+			com.simibubi.create.foundation.sound.BlockSounds.play(level, null, pos, soundtype.placeSound(), SoundSource.BLOCKS,
+				(soundtype.volume() + 1.0F) / 2.0F, soundtype.pitch() * 0.8F);
 
 		return InteractionResult.SUCCESS;
 	}

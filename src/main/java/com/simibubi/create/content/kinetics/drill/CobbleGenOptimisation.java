@@ -20,11 +20,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry.FluidInteraction;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry.HasFluidInteraction;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry.InteractionInformation;
-import net.neoforged.neoforge.fluids.FluidType;
 
 public class CobbleGenOptimisation {
 
@@ -48,15 +48,15 @@ public class CobbleGenOptimisation {
 	}
 
 	public static BlockState determineOutput(ServerLevel level, BlockPos pos, CobbleGenBlockConfiguration config) {
-		Map<FluidType, List<InteractionInformation>> interactions = FluidInteractionRegistryAccessor.getInteractions();
-		Map<FluidType, Pair<Direction, FluidState>> presentFluidTypes = new HashMap<>();
+		Map<Fluid, List<InteractionInformation>> interactions = FluidInteractionRegistryAccessor.getInteractions();
+		Map<Fluid, Pair<Direction, FluidState>> presentFluidTypes = new HashMap<>();
 
 		for (int i = 0; i < Iterate.directions.length; i++) {
 			if (config.statesAroundDrill.size() <= i)
 				break;
 			FluidState fluidState = config.statesAroundDrill.get(i)
 				.getFluidState();
-			FluidType fluidType = fluidState.getFluidType();
+			Fluid fluidType = fluidState.getType();
 			if (!fluidType.isAir() && interactions.get(fluidType) != null)
 				presentFluidTypes.put(fluidType, Pair.of(Iterate.directions[i], fluidState));
 		}
@@ -64,7 +64,7 @@ public class CobbleGenOptimisation {
 		FluidInteraction interaction = null;
 		Pair<Direction, FluidState> affected = null;
 
-		Search: for (Entry<FluidType, Pair<Direction, FluidState>> type : presentFluidTypes.entrySet()) {
+		Search: for (Entry<Fluid, Pair<Direction, FluidState>> type : presentFluidTypes.entrySet()) {
 			List<InteractionInformation> list = interactions.get(type.getKey());
 			FluidState state = FluidHelper.convertToFlowing(type.getValue()
 				.getSecond()

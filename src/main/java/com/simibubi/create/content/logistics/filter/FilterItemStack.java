@@ -122,7 +122,7 @@ public class FilterItemStack {
 			return false;
 		if (!matchNBT)
 			return filterFluidStack.getFluid()
-				.isSame(stack.getFluid());
+				.equals(stack.getFluid());
 		return net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(filterFluidStack, stack);
 	}
 

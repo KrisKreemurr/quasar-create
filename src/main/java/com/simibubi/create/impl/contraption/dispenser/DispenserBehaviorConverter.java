@@ -1,5 +1,11 @@
 package com.simibubi.create.impl.contraption.dispenser;
 
+import java.util.List;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
+import net.minecraft.core.dispenser.ShootProjectileDispenseBehavior;
+import net.minecraft.world.item.ProjectileItem;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.AllTags.AllItemTags;
@@ -14,9 +20,6 @@ import com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -39,19 +42,18 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 	@Override
 	@Nullable
 	public MountedDispenseBehavior get(Item item) {
-		DispenseItemBehavior vanilla = getDispenseMethod(new ItemStack(item));
-		if (vanilla == null)
+		// 26.4: an item dispenses through a list of data-driven behaviours (tried in order).
+		List<DispenseBehavior> vanilla = getDispenseMethods(new ItemStack(item));
+		if (vanilla == null || vanilla.isEmpty())
 			return null;
-
-		// when the default, return null. The default will be used anyway, avoid caching it for no reason.
-		if (vanilla.getClass() == DefaultDispenseItemBehavior.class)
+		// when the default (just drop it), return null. The default will be used anyway, avoid caching it for no reason.
+		if (vanilla.size() == 1 && vanilla.getFirst() instanceof DropItemDispenseBehavior)
 			return null;
-
 		// if the item is explicitly blocked from having its behavior wrapped, ignore it
 		if (AllItemTags.DISPENSE_BEHAVIOR_WRAP_BLACKLIST.matches(item))
 			return null;
 
-		if (vanilla instanceof ProjectileDispenseBehavior projectile) {
+		if (vanilla.getFirst() instanceof ShootProjectileDispenseBehavior projectile && item instanceof ProjectileItem) {
 			return MountedProjectileDispenseBehavior.of(projectile);
 		}
 
@@ -71,20 +73,19 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 	}
 
 	@Nullable
-	private static DispenseItemBehavior getDispenseMethod(ItemStack stack) {
+	private static List<DispenseBehavior> getDispenseMethods(ItemStack stack) {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server == null)
 			return null;
-
-		return ((DispenserBlockAccessor) Blocks.DISPENSER).create$callGetDispenseMethod(server.getLevel(Level.OVERWORLD), stack);
+		return ((DispenserBlockAccessor) Blocks.DISPENSER).create$callGetDispenseMethods(server.getLevel(Level.OVERWORLD), stack);
 	}
 
 	private static final class FallbackBehavior extends DefaultMountedDispenseBehavior {
 		private final Item item;
-		private final DispenseItemBehavior wrapped;
+		private final List<DispenseBehavior> wrapped;
 		private boolean hasErrored;
 
-		private FallbackBehavior(Item item, DispenseItemBehavior wrapped) {
+		private FallbackBehavior(Item item, List<DispenseBehavior> wrapped) {
 			this.item = item;
 			this.wrapped = wrapped;
 		}
@@ -106,7 +107,7 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 
 			try {
 				// use a copy in case of implosion after modifying it
-				return this.wrapped.dispense(source, stack.copy());
+				return DispenseBehavior.dispense(this.wrapped, source, stack.copy());
 			} catch (NullPointerException e) {
 				// likely due to the lack of a BlockEntity
 				Identifier itemId = BuiltInRegistries.ITEM.getKey(this.item);

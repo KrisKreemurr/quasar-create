@@ -13,7 +13,6 @@ import dev.engine_room.flywheel.impl.visualization.VisualizationEventHandler;
 import dev.engine_room.flywheel.lib.model.baked.PartialModelEventHandler;
 import dev.engine_room.flywheel.lib.util.LevelAttached;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.CrashReportCallables;
@@ -77,9 +76,6 @@ public final class FlywheelNeoForge {
 		modEventBus.addListener((FMLCommonSetupEvent e) -> {
 			// We can't register anything to Registries.COMMAND_ARGUMENT_TYPE because it is a synced registry but
 			// Flywheel is a client-side only mod.
-			ArgumentTypeInfos.registerByClass(BackendArgument.class, BackendArgument.INFO);
-			ArgumentTypeInfos.registerByClass(DebugModeArgument.class, DebugModeArgument.INFO);
-			ArgumentTypeInfos.registerByClass(LightSmoothnessArgument.class, LightSmoothnessArgument.INFO);
 		});
 	}
 

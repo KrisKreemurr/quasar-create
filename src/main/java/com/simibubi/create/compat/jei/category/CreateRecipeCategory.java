@@ -195,7 +195,7 @@ public abstract class CreateRecipeCategory<T extends Recipe<?>> implements IReci
 
 		FluidStack fluidStack = displayed.get();
 
-		if (fluidStack.getFluid().isSame(AllFluids.POTION.get())) {
+		if (fluidStack.getFluid().equals(AllFluids.POTION.get())) {
 			List<Component> potionTooltip = new ArrayList<>();
 			PotionFluidHandler.addPotionTooltip(fluidStack, potionTooltip::add, 1);
 			// append after item name

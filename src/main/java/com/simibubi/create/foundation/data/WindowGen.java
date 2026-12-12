@@ -126,12 +126,12 @@ public class WindowGen {
 			.initialProperties(() -> Blocks.GLASS)
 			.properties(WindowGen::glassProperties)
 			.loot((t, g) -> t.dropWhenSilkTouch(g))
-				.recipe((c, p) -> p.stonecutting(DataIngredient.tag(Tags.Items.GLASS_BLOCKS_COLORLESS),
+				.recipe((c, p) -> p.stonecutting(DataIngredient.tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()),
 				RecipeCategory.BUILDING_BLOCKS, c::get))
 			.blockstate((c, p) -> BlockStateGen.cubeAll(c, p, "palettes/", "framed_glass"))
-				.tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS, BlockTags.IMPERMEABLE)
+				.tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.block(), BlockTags.IMPERMEABLE)
 			.item()
-				.tag(Tags.Items.GLASS_BLOCKS_COLORLESS)
+				.tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
 			.build()
 			.register();
 	}
@@ -227,17 +227,17 @@ public class WindowGen {
 			.item();
 
 		if (colorless)
-			itemBuilder.tag(Tags.Items.GLASS_PANES, Tags.Items.GLASS_PANES_COLORLESS);
+			itemBuilder.tag(Tags.BlockItems.GLASS_PANES.item(), Tags.BlockItems.GLASS_PANES_COLORLESS.item());
 		else
-			itemBuilder.tag(Tags.Items.GLASS_PANES);
+			itemBuilder.tag(Tags.BlockItems.GLASS_PANES.item());
 
 		BlockBuilder<G, CreateRegistrate> blockBuilder = itemBuilder
 			.build();
 
 		if (colorless)
-			blockBuilder.tag(Tags.Blocks.GLASS_PANES, Tags.Blocks.GLASS_PANES_COLORLESS);
+			blockBuilder.tag(Tags.BlockItems.GLASS_PANES.block(), Tags.BlockItems.GLASS_PANES_COLORLESS.block());
 		else
-			blockBuilder.tag(Tags.Blocks.GLASS_PANES);
+			blockBuilder.tag(Tags.BlockItems.GLASS_PANES.block());
 
 		return blockBuilder;
 	}

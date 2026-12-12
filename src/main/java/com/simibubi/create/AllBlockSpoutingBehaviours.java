@@ -23,7 +23,7 @@ import net.minecraft.world.level.material.Fluids;
 public class AllBlockSpoutingBehaviours {
 	
 	static void registerDefaults() {
-		Predicate<Fluid> isWater = fluid -> fluid.isSame(Fluids.WATER);
+		Predicate<Fluid> isWater = fluid -> fluid.equals(Fluids.WATER);
 		BlockSpoutingBehaviour toMud = StateChangingBehavior.setTo(250, isWater, Blocks.MUD);
 
 		for (Block dirt : List.of(Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT)) {

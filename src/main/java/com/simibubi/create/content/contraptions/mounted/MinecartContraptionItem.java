@@ -28,8 +28,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.MutableComponent;
@@ -83,69 +81,10 @@ public class MinecartContraptionItem extends Item {
 	private MinecartContraptionItem(EntityType<? extends AbstractMinecart> minecartTypeIn, Properties builder) {
 		super(builder);
 		this.minecartType = minecartTypeIn;
-		DispenserBlock.registerBehavior(this, DISPENSER_BEHAVIOR);
+		// Quasar MC (26.4): dispense behaviours are data-driven registry entries; the contraption-placing
+		// behaviour isn't ported yet, so dispensers drop these items.
 	}
 
-	// Taken and adjusted from MinecartItem
-	private static final DispenseItemBehavior DISPENSER_BEHAVIOR = new DefaultDispenseItemBehavior() {
-		private final DefaultDispenseItemBehavior behaviourDefaultDispenseItem = new DefaultDispenseItemBehavior();
-		@Override
-		public ItemStack execute(BlockSource source, ItemStack stack) {
-			Direction direction = source.state()
-				.getValue(DispenserBlock.FACING);
-			ServerLevel world = source.level();
-			Vec3 vec3 = source.center();
-			double d0 = vec3.x() + (double) direction.getStepX() * 1.125D;
-			double d1 = Math.floor(vec3.y()) + (double) direction.getStepY();
-			double d2 = vec3.z() + (double) direction.getStepZ() * 1.125D;
-			BlockPos blockpos = source.pos()
-				.relative(direction);
-			BlockState blockstate = world.getBlockState(blockpos);
-			RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock
-				? ((BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
-				: RailShape.NORTH_SOUTH;
-			double d3;
-			if (blockstate.is(BlockTags.RAILS)) {
-				if (isAscending(railshape)) {
-					d3 = 0.6D;
-				} else {
-					d3 = 0.1D;
-				}
-			} else {
-				if (!blockstate.isAir() || !world.getBlockState(blockpos.below())
-					.is(BlockTags.RAILS)) {
-					return this.behaviourDefaultDispenseItem.dispense(source, stack);
-				}
-
-				BlockState blockstate1 = world.getBlockState(blockpos.below());
-				RailShape railshape1 = blockstate1.getBlock() instanceof BaseRailBlock
-					? ((BaseRailBlock) blockstate1.getBlock()).getRailDirection(blockstate1, world, blockpos.below(),
-					null)
-					: RailShape.NORTH_SOUTH;
-				if (direction != Direction.DOWN && isAscending(railshape1)) {
-					d3 = -0.4D;
-				} else {
-					d3 = -0.9D;
-				}
-			}
-
-			AbstractMinecart abstractminecartentity = AbstractMinecart.createMinecart(world, d0, d1 + d3, d2,
-				((MinecartContraptionItem) stack.getItem()).minecartType, EntitySpawnReason.SPAWN_ITEM_USE, stack, null);
-			if (stack.has(DataComponents.CUSTOM_NAME))
-				abstractminecartentity.setCustomName(stack.getHoverName());
-			world.addFreshEntity(abstractminecartentity);
-			addContraptionToMinecart(world, stack, abstractminecartentity, direction);
-
-			stack.shrink(1);
-			return stack;
-		}
-
-		@Override
-		protected void playSound(BlockSource source) {
-			source.level()
-				.levelEvent(LevelEvent.SOUND_DISPENSER_DISPENSE, source.pos(), 0);
-		}
-	};
 
 	// Taken and adjusted from MinecartItem
 	@Override

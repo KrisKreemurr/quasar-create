@@ -32,7 +32,7 @@ import org.joml.Matrix3x2fStack;
 
 public class TrainHUD {
 
-	public static final GuiLayer OVERLAY = TrainHUD::renderOverlay;
+	public static final HudLayer OVERLAY = graphics -> TrainHUD.renderOverlay(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
 
 	static LerpedFloat displayedSpeed = LerpedFloat.linear();
 	static LerpedFloat displayedThrottle = LerpedFloat.linear();

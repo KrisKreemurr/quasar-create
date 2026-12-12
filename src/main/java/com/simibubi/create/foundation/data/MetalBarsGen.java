@@ -1,5 +1,7 @@
 package com.simibubi.create.foundation.data;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.NORTH;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.SOUTH;
@@ -21,7 +23,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -43,7 +44,7 @@ public class MetalBarsGen {
 		return Create.registrate().block(name + "_bars", IronBarsBlock::new)
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 			.initialProperties(() -> Blocks.IRON_BARS)
-			.properties(p -> p.sound(SoundType.COPPER)
+			.properties(p -> p.sound(BlockSoundSets.COPPER)
 				.mapColor(color))
 			.tag(AllBlockTags.WRENCH_PICKUP.tag)
 			.tag(AllBlockTags.FAN_TRANSPARENT.tag)

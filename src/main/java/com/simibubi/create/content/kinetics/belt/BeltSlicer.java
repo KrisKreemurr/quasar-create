@@ -210,7 +210,7 @@ public class BeltSlicer {
 				state.setValue(BeltBlock.PART, towardPositive ? BeltPart.END : BeltPart.START));
 			KineticBlockEntity.switchToBlockState(world, next, world.getBlockState(next)
 				.setValue(BeltBlock.PART, towardPositive ? BeltPart.START : BeltPart.END));
-			world.playSound(null, pos, SoundEvents.WOOL_HIT,
+			world.playSound(null, pos, SoundEvents.WOOL.hitSound().orElseThrow().value(),
 				player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 0.5F, 2.3F);
 
 			// Transfer items to new controller
@@ -327,7 +327,7 @@ public class BeltSlicer {
 				BeltBlockEntity segmentBE = BeltHelper.getSegmentBE(world, next);
 				if (segmentBE != null)
 					segmentBE.color = controllerBE.color;
-				world.playSound(null, pos, SoundEvents.WOOL_PLACE,
+				world.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(),
 					player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 0.5F, 1F);
 
 				// Transfer items to new controller
@@ -343,7 +343,7 @@ public class BeltSlicer {
 			} else {
 				// Merge with other
 				BeltInventory mergedInventory = mergedController.inventory;
-				world.playSound(null, pos, SoundEvents.WOOL_HIT,
+				world.playSound(null, pos, SoundEvents.WOOL.hitSound().orElseThrow().value(),
 					player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 0.5F, 1.3F);
 				BeltBlockEntity segmentBE = BeltHelper.getSegmentBE(world, next);
 				KineticBlockEntity.switchToBlockState(world, next,

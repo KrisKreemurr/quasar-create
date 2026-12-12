@@ -72,7 +72,7 @@ public class PumpBlock extends DirectionalKineticBlock
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false)
+		return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource()
 			: Fluids.EMPTY.defaultFluidState();
 	}
 

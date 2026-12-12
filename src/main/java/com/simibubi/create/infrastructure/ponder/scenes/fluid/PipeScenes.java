@@ -538,9 +538,7 @@ public class PipeScenes {
 		scene.idle(90);
 
 		FluidStack chocolate = new FluidStack(FluidHelper.convertToStill(AllFluids.CHOCOLATE.get()), 1000);
-		ItemStack bucket = AllFluids.CHOCOLATE.get()
-			.getFluidType()
-			.getBucket(chocolate);
+		ItemStack bucket = AllFluids.CHOCOLATE.get().getBucket(chocolate);
 		ItemStack milkBucket = new ItemStack(Items.MILK_BUCKET);
 		scene.overlay().showControls(filterVec, Pointing.DOWN, 80).rightClick()
 			.withItem(bucket);

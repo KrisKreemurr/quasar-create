@@ -317,7 +317,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 			.submit(graphics);
 		action(graphics, mouseX, mouseY, -1);
 
-		if (editingItem != null && hoveredSlot instanceof SlotItemHandler && hoveredSlot.getItem().isEmpty())
+		if (editingItem != null && hoveredSlot() instanceof SlotItemHandler && hoveredSlot().getItem().isEmpty())
 			graphics.setComponentTooltipForNextFrame(font,
 				List.of(CreateLang.translate("gui.stock_ticker.category_filter").component(),
 					CreateLang.translate("gui.stock_ticker.category_filter_tip").style(ChatFormatting.GRAY).component()),

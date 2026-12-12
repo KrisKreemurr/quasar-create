@@ -123,7 +123,7 @@ public class FlapDisplayBlockEntity extends KineticBlockEntity {
 		BlockPos middle = worldPosition.relative(getDirection().getClockWise(), xSize / 2)
 			.relative(Direction.DOWN, ySize / 2);
 		AllSoundEvents.SCROLL_VALUE.playAt(level, middle, volume, 0.56f, false);
-		level.playLocalSound(middle.getX(), middle.getY(), middle.getZ(), SoundEvents.CALCITE_HIT, SoundSource.BLOCKS,
+		level.playLocalSound(middle.getX(), middle.getY(), middle.getZ(), SoundEvents.CALCITE.hitSound().orElseThrow().value(), SoundSource.BLOCKS,
 			.35f * bgVolume, 1.95f, false);
 	}
 

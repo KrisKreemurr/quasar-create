@@ -23,7 +23,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.fluids.FluidType;
 
 /**
  * The class that handles gathering Create's generated recipes for most types.
@@ -34,7 +33,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 public final class CreateRecipeProvider extends RecipeProvider {
 
 	static final List<ProcessingRecipeGen<?, ?, ?>> GENERATORS = new ArrayList<>();
-	static final int BUCKET = FluidType.BUCKET_VOLUME;
+	static final int BUCKET = net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME;
 	static final int BOTTLE = 250;
 
 	public CreateRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -73,7 +72,7 @@ public final class CreateRecipeProvider extends RecipeProvider {
 		}
 
 		static TagKey<Item> stone() {
-			return Tags.Items.STONES;
+			return Tags.BlockItems.STONES.item();
 		}
 
 		static ItemLike andesiteAlloy() {
@@ -173,7 +172,7 @@ public final class CreateRecipeProvider extends RecipeProvider {
 		}
 
 		static TagKey<Item> copperBlock() {
-			return Tags.Items.STORAGE_BLOCKS_COPPER;
+			return Tags.BlockItems.STORAGE_BLOCKS_COPPER.item();
 		}
 
 		static TagKey<Item> copperSheet() {

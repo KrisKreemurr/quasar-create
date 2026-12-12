@@ -8,12 +8,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry.InteractionInformation;
-import net.neoforged.neoforge.fluids.FluidType;
 
 @Mixin(FluidInteractionRegistry.class)
 public interface FluidInteractionRegistryAccessor {
 	@Accessor(value = "INTERACTIONS", remap = false)
-	static Map<FluidType, List<InteractionInformation>> getInteractions() {
+	static Map<net.minecraft.world.level.material.Fluid, List<InteractionInformation>> getInteractions() {
 		throw new AssertionError();
 	}
 }

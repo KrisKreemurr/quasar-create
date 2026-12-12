@@ -39,7 +39,6 @@ import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.material.Fluids;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler;
 import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import com.simibubi.create.legacy.neoforge.items.IItemHandler;
@@ -93,7 +92,7 @@ public class TestFluids {
 		BlockPos lever = new BlockPos(4, 3, 3);
 		BlockPos basin = new BlockPos(5, 2, 2);
 		BlockPos water = new BlockPos(2, 2, 2);
-		FluidStack expectedResult = new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME);
+		FluidStack expectedResult = new FluidStack(Fluids.WATER, net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
 		helper.pullLever(lever);
 		helper.succeedWhen(() -> {
 			helper.assertBlockPresent(Blocks.AIR, water);
@@ -262,7 +261,7 @@ public class TestFluids {
 		BlockPos lever = new BlockPos(3, 3, 1);
 		BlockPos output = new BlockPos(3, 4, 4);
 		BlockPos tankOutput = new BlockPos(1, 2, 4);
-		FluidStack expected = new FluidStack(Fluids.WATER, 2 * FluidType.BUCKET_VOLUME);
+		FluidStack expected = new FluidStack(Fluids.WATER, 2 * net.neoforged.neoforge.fluids.FluidInstance.BUCKET_VOLUME);
 		helper.pullLever(lever);
 		helper.succeedWhen(() -> {
 			helper.assertFluidPresent(expected, tankOutput);

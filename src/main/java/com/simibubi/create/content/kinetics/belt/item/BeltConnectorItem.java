@@ -101,7 +101,7 @@ public class BeltConnectorItem extends BlockItem {
 
 	public static void createBelts(Level world, BlockPos start, BlockPos end) {
 		world.playSound(null, BlockPos.containing(VecHelper.getCenterOf(start.offset(end))
-			.scale(.5f)), SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.5F, 1F);
+			.scale(.5f)), SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5F, 1F);
 
 		BeltSlope slope = getSlopeBetween(start, end);
 		Direction facing = getFacingFromTo(start, end);

@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.client.gui.HudLayer;
 
 public class ToolboxHandlerClient {
-	public static final GuiLayer OVERLAY = ToolboxHandlerClient::renderOverlay;
+	public static final HudLayer OVERLAY = graphics -> ToolboxHandlerClient.renderOverlay(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
 	static int COOLDOWN = 0;
 
 	public static void clientTick() {

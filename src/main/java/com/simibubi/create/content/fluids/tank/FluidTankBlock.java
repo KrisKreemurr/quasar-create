@@ -43,7 +43,6 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -57,7 +56,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import net.neoforged.neoforge.common.util.DeferredSoundType;
 import net.neoforged.neoforge.fluids.FluidStack;
 import com.simibubi.create.legacy.neoforge.fluids.capability.IFluidHandler;
 
@@ -109,9 +107,9 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 		BlockState newState = world.getBlockState(pos);
 		if (state != newState && newState.getBlock() == this) {
 			world.markAndNotifyBlock(pos, world.getChunkAt(pos), oldState, newState, UPDATE_ALL_IMMEDIATE, 512);
-			SoundType soundType = newState.getSoundType(world, pos, null);
-			world.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-				(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+			net.minecraft.world.level.block.sounds.BlockSoundSet soundType = newState.getSounds(world, pos, null);
+			com.simibubi.create.foundation.sound.BlockSounds.play(world, null, pos, soundType.placeSound(), SoundSource.BLOCKS,
+				(soundType.volume() + 1.0F) / 2.0F, soundType.pitch() * 0.8F);
 		}
 	}
 
@@ -261,9 +259,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 				BlockParticleOption blockParticleData = new BlockParticleOption(ParticleTypes.BLOCK, fluidState);
 				float fluidLevel = (float) fluidInTank.getAmount() / tankCapability.getTankCapacity(0);
 
-				boolean reversed = fluidInTank.getFluid()
-					.getFluidType()
-					.isLighterThanAir();
+				boolean reversed = false /* 26.4: no lighter-than-air fluids */;
 				if (reversed)
 					fluidLevel = 1 - fluidLevel;
 
@@ -436,16 +432,13 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 	}
 
 	// Tanks are less noisy when placed in batch
-	public static final SoundType SILENCED_METAL =
-		new DeferredSoundType(0.1F, 1.5F, () -> SoundEvents.METAL_BREAK, () -> SoundEvents.METAL_STEP,
-			() -> SoundEvents.METAL_PLACE, () -> SoundEvents.METAL_HIT, () -> SoundEvents.METAL_FALL);
 
 	@Override
-	public SoundType getSoundType(BlockState state, LevelReader world, BlockPos pos, Entity entity) {
-		SoundType soundType = super.getSoundType(state, world, pos, entity);
+	public java.util.Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet>> getSounds(BlockState state, LevelReader world, BlockPos pos, @org.jetbrains.annotations.Nullable Entity entity) {
+		var soundType = super.getSounds(state, world, pos, entity);
 		if (entity != null && entity.getPersistentData()
 			.contains("SilenceTankSound"))
-			return SILENCED_METAL;
+			return java.util.Optional.of(com.simibubi.create.foundation.sound.BlockSounds.SILENCED_METAL);
 		return soundType;
 	}
 

@@ -48,7 +48,7 @@ public final class CreateHauntingRecipeGen extends HauntingRecipeGen {
 
 	SOUL_SAND = convert(() -> tag(ItemTags.SAND), () -> Blocks.SOUL_SAND),
 	SOUL_DIRT = convert(() -> tag(ItemTags.DIRT), () -> Blocks.SOUL_SOIL),
-		BLACK_STONE = convert(() -> tag(Tags.Items.COBBLESTONES), () -> Blocks.BLACKSTONE),
+		BLACK_STONE = convert(() -> tag(Tags.BlockItems.COBBLESTONES.item()), () -> Blocks.BLACKSTONE),
 	CRIMSON_FUNGUS = convert(Items.RED_MUSHROOM, Items.CRIMSON_FUNGUS),
 	WARPED_FUNGUS = convert(Items.BROWN_MUSHROOM, Items.WARPED_FUNGUS),
 

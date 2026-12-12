@@ -43,7 +43,7 @@ public class LinkedControllerClientHandler {
 			activateInLectern(pos);
 	}
 
-	public static final GuiLayer OVERLAY = LinkedControllerClientHandler::renderOverlay;
+	public static final HudLayer OVERLAY = graphics -> LinkedControllerClientHandler.renderOverlay(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
 
 	public static Mode MODE = Mode.IDLE;
 	public static int PACKET_RATE = 5;

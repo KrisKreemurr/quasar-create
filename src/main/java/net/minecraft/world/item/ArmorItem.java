@@ -1,15 +1,12 @@
 package net.minecraft.world.item;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.level.block.DispenserBlock;
 import org.jetbrains.annotations.Nullable;
 
 public class ArmorItem extends Item {
-	public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = DispenseItemBehavior.NOOP;
 
 	private final Holder<ArmorMaterial> material;
 	private final Type type;
@@ -18,7 +15,6 @@ public class ArmorItem extends Item {
 		super(properties.stacksTo(1).humanoidArmor(material.value().unwrap(), type.armorType));
 		this.material = material;
 		this.type = type;
-		DispenserBlock.registerBehavior(this, DISPENSE_ITEM_BEHAVIOR);
 	}
 
 	public Holder<ArmorMaterial> getMaterial() {

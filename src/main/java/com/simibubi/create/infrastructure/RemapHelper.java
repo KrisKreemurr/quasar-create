@@ -244,7 +244,10 @@ public class RemapHelper {
 
 		if (registry == Registries.FLUID) {
 			registry.addAlias(asResource("milk"), NeoForgeMod.MILK.getId());
-			registry.addAlias(asResource("flowing_milk"), NeoForgeMod.FLOWING_MILK.getId());
+			registry.addAlias(asResource("flowing_milk"), NeoForgeMod.MILK.getId());
+			// 26.4: one fluid per kind; old worlds may hold the flowing variants.
+			for (String name : new String[] { "honey", "chocolate", "tea", "potion" })
+				registry.addAlias(asResource("flowing_" + name), asResource(name));
 		}
 
 		if (registry == Registries.BLOCK_ENTITY_TYPE) {

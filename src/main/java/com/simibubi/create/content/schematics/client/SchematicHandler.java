@@ -53,7 +53,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class SchematicHandler implements GuiLayer {
+public class SchematicHandler implements HudLayer {
 
 	private static final int SYNC_DELAY = 10;
 
@@ -281,6 +281,10 @@ public class SchematicHandler implements GuiLayer {
 	}
 
 	@Override
+	public void render(GuiGraphicsExtractor graphics) {
+		render(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
+	}
+
 	public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!active)

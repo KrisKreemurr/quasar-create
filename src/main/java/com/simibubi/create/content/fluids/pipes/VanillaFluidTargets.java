@@ -33,8 +33,7 @@ public class VanillaFluidTargets {
 		if (state.hasProperty(BlockStateProperties.LEVEL_HONEY) && state.getValue(LEVEL_HONEY) >= 5) {
 			if (!simulate)
 				level.setBlock(pos, state.setValue(LEVEL_HONEY, 0), Block.UPDATE_ALL);
-			return new FluidStack(AllFluids.HONEY.get()
-				.getSource(), 250);
+			return new FluidStack(AllFluids.HONEY.get(), 250);
 		}
 
 		if (state.is(Blocks.LAVA_CAULDRON)) {

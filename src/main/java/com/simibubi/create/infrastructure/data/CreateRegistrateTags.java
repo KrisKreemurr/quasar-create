@@ -128,7 +128,7 @@ public class CreateRegistrateTags {
 		prov.tag(AllBlockTags.SINGLE_BLOCK_INVENTORIES.tag)
 			.add(SHULKER_BOXES)
 			.add(Blocks.HOPPER, Blocks.DISPENSER, Blocks.DROPPER, Blocks.CHISELED_BOOKSHELF, Blocks.JUKEBOX)
-			.addTag(Tags.Blocks.BARRELS);
+			.addTag(Tags.BlockItems.BARRELS.block());
 
 		prov.tag(AllBlockTags.ROOTS.tag)
 			.add(Blocks.MANGROVE_ROOTS);
@@ -281,10 +281,10 @@ public class CreateRegistrateTags {
 			.add(Fluids.WATER, Fluids.LAVA);
 
 		prov.tag(AllFluidTags.FAN_PROCESSING_CATALYSTS_BLASTING.tag)
-			.add(Fluids.LAVA, Fluids.FLOWING_LAVA);
+			.add(Fluids.LAVA, Fluids.LAVA);
 
 		prov.tag(AllFluidTags.FAN_PROCESSING_CATALYSTS_SPLASHING.tag)
-			.add(Fluids.WATER, Fluids.FLOWING_WATER);
+			.add(Fluids.WATER, Fluids.WATER);
 	}
 
 	private static void genEntityTags(RegistrateTagsProvider<EntityType<?>> provIn) {

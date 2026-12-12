@@ -109,7 +109,7 @@ public class GirderBlock extends Block implements SimpleWaterloggedBlock, IWrenc
 				.setValue(GirderEncasedShaftBlock.HORIZONTAL_AXIS, state.getValue(X) || hitResult.getDirection()
 					.getAxis() == Axis.Z ? Axis.Z : Axis.X));
 
-			level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK_HIT, SoundSource.BLOCKS, 0.5f, 1.25f);
+			level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5f, 1.25f);
 			if (!level.isClientSide() && !player.isCreative()) {
 				stack.shrink(1);
 				if (stack.isEmpty())
@@ -133,7 +133,7 @@ public class GirderBlock extends Block implements SimpleWaterloggedBlock, IWrenc
 	}
 
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
 	}
 
 	@Override

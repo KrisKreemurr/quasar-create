@@ -21,7 +21,7 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.client.gui.HudLayer;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-public class ValueSettingsClient implements GuiLayer {
+public class ValueSettingsClient implements HudLayer {
 	public int interactHeldTicks = -1;
 	public BlockPos interactHeldPos = null;
 	public BehaviourType<?> interactHeldBehaviour = null;
@@ -120,6 +120,10 @@ public class ValueSettingsClient implements GuiLayer {
 	}
 
 	@Override
+	public void render(GuiGraphicsExtractor guiGraphics) {
+		render(guiGraphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
+	}
+
 	public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc == null)

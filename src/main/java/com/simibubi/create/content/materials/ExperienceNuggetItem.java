@@ -29,7 +29,7 @@ public class ExperienceNuggetItem extends Item {
 	public InteractionResult use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
 		ItemStack itemInHand = pPlayer.getItemInHand(pUsedHand);
 		if (pLevel.isClientSide()) {
-			pLevel.playSound(pPlayer, pPlayer.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS,
+			pLevel.playSound(pPlayer, pPlayer.blockPosition(), SoundEvents.AMETHYST_BLOCK.breakSound().orElseThrow().value(), SoundSource.PLAYERS,
 				.5f, 1);
 			return InteractionResult.CONSUME;
 		}

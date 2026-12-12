@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.InputEvent;
@@ -54,11 +53,11 @@ public class CurvedTrackInteraction {
 			}
 
 			if (breakTicks % 4.0F == 0.0F) {
-				SoundType soundtype = blockState.getSoundType(level, breakPos, player);
-				mc.getSoundManager()
-					.play(new SimpleSoundInstance(soundtype.getHitSound(), SoundSource.BLOCKS,
-						(soundtype.getVolume() + 1.0F) / 8.0F, soundtype.getPitch() * 0.5F,
-						level.getRandom(), BlockPos.containing(result.vec())));
+				net.minecraft.world.level.block.sounds.BlockSoundSet soundtype = blockState.getSounds(level, breakPos, player);
+				soundtype.hitSound().ifPresent(hit -> mc.getSoundManager()
+					.play(new SimpleSoundInstance(hit.value(), SoundSource.BLOCKS,
+						(soundtype.volume() + 1.0F) / 8.0F, soundtype.pitch() * 0.5F,
+						level.getRandom(), BlockPos.containing(result.vec()))));
 			}
 
 			boolean creative = player.getAbilities().instabuild;

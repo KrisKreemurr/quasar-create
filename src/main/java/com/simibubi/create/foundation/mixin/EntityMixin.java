@@ -101,7 +101,7 @@ public abstract class EntityMixin {
 	}
 
 	private static boolean create$isCreateWaterLikeFluid(FluidState state) {
-		if (state.isEmpty() || !state.getFluidType().getIsWaterLike())
+		if (state.isEmpty())
 			return false;
 		Fluid fluid = state.getType();
 		return AllFluids.HONEY.is(fluid) || AllFluids.CHOCOLATE.is(fluid);

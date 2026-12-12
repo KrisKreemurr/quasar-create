@@ -23,7 +23,7 @@ public interface ProperWaterloggedBlock extends SimpleWaterloggedBlock {
 	BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
 	default FluidState fluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : Fluids.EMPTY.defaultFluidState();
 	}
 
 	default void updateWater(LevelAccessor level, BlockState state, BlockPos pos) {

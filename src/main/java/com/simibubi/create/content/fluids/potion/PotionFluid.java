@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 import com.mojang.serialization.Codec;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllFluids;
-import com.simibubi.create.AllFluids.TintedFluidType;
 import com.simibubi.create.content.fluids.VirtualFluid;
 
 import io.netty.buffer.ByteBuf;
@@ -26,21 +25,27 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 public class PotionFluid extends VirtualFluid {
 
-	public static PotionFluid createSource(Properties properties) {
-		return new PotionFluid(properties, true);
+	public PotionFluid(net.minecraft.world.level.material.Fluid.Properties properties) {
+		super(properties);
 	}
 
-	public static PotionFluid createFlowing(Properties properties) {
-		return new PotionFluid(properties, false);
+	// 26.4: what PotionFluidType did, on the fluid itself (NeoForge folded FluidType into Fluid).
+	@Override
+	public String getDescriptionId(FluidStack stack) {
+		PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+		ItemLike itemFromBottleType =
+			PotionFluidHandler.itemFromBottleType(stack.getOrDefault(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, BottleType.REGULAR));
+		return contents.getName(itemFromBottleType.asItem().getDescriptionId() + ".effect.").getString();
 	}
 
-	public PotionFluid(Properties properties, boolean source) {
-		super(properties, source);
+	/** The colour a potion fluid stack is drawn with. */
+	public static int tintColor(FluidStack stack) {
+		return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getColor() | 0xff000000;
 	}
 
 	public static FluidStack of(int amount, PotionContents potionContents, BottleType bottleType) {
 		FluidStack fluidStack;
-		fluidStack = new FluidStack(AllFluids.POTION.get().getSource(), amount);
+		fluidStack = new FluidStack(AllFluids.POTION.get(), amount);
 		addPotionToFluidStack(fluidStack, potionContents);
 		fluidStack.set(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, bottleType);
 		return fluidStack;
@@ -66,31 +71,4 @@ public class PotionFluid extends VirtualFluid {
 			return Lang.asId(name());
 		}
 	}
-
-	public static class PotionFluidType extends TintedFluidType {
-
-		public PotionFluidType(net.neoforged.neoforge.fluids.FluidType.Properties properties, Identifier stillTexture, Identifier flowingTexture) {
-			super(properties, ResourceLocation.fromIdentifier(stillTexture), ResourceLocation.fromIdentifier(flowingTexture));
-		}
-
-		@Override
-		public int getTintColor(FluidStack stack) {
-			return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getColor() | 0xff000000;
-		}
-
-		@Override
-		public String getDescriptionId(FluidStack stack) {
-			PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-			ItemLike itemFromBottleType =
-				PotionFluidHandler.itemFromBottleType(stack.getOrDefault(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, BottleType.REGULAR));
-			return contents.getName(itemFromBottleType.asItem().getDescriptionId() + ".effect.").getString();
-		}
-
-		@Override
-		protected int getTintColor(FluidState state, BlockAndTintGetter getter, BlockPos pos) {
-			return NO_TINT;
-		}
-
-	}
-
 }

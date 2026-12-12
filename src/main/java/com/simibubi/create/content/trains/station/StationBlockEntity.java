@@ -86,7 +86,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -383,10 +382,9 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 		bogeyAnchor = ProperWaterloggedBlock.withWater(level, bogeyAnchor, pos);
 		level.setBlock(targetPos, bogeyAnchor, Block.UPDATE_ALL);
 		com.simibubi.create.content.trains.TrainMessages.actionBar(player, CreateLang.translateDirect("train_assembly.bogey_created"));
-		SoundType soundtype = bogeyAnchor.getBlock()
-			.getSoundType(state, level, pos, player);
-		level.playSound(null, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F,
-			soundtype.getPitch() * 0.8F);
+		net.minecraft.world.level.block.sounds.BlockSoundSet soundtype = bogeyAnchor.getSounds(level, pos, player);
+		com.simibubi.create.foundation.sound.BlockSounds.play(level, null, pos, soundtype.placeSound(), SoundSource.BLOCKS, (soundtype.volume() + 1.0F) / 2.0F,
+			soundtype.pitch() * 0.8F);
 
 		if (!player.isCreative()) {
 			ItemStack itemInHand = player.getItemInHand(hand);

@@ -220,4 +220,10 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
 			.play(SimpleSoundInstance.forUI(sound, pitch, volume * 0.25f));
 	}
 
+
+	/** 26.4: container screens track the hovered {@code SlotWidget}; this is its slot, or null. */
+	protected @org.jetbrains.annotations.Nullable net.minecraft.world.inventory.Slot hoveredSlot() {
+		var widget = getHoveredSlot();
+		return widget == null ? null : widget.slot();
+	}
 }

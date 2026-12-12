@@ -21,7 +21,7 @@ import net.neoforged.neoforge.client.gui.HudLayer;
 
 public class RemainingAirOverlay {
 	public static final RemainingAirOverlay INSTANCE = new RemainingAirOverlay();
-	public static final GuiLayer OVERLAY = INSTANCE::render;
+	public static final HudLayer OVERLAY = graphics -> INSTANCE.render(graphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
 
 	public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();

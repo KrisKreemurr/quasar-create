@@ -72,9 +72,7 @@ public class SpoutScenes {
 
 		scene.idle(20);
 		FluidStack honey = new FluidStack(FluidHelper.convertToStill(AllFluids.HONEY.get()), 1000);
-		ItemStack bucket = AllFluids.HONEY.get()
-			.getFluidType()
-			.getBucket(honey);
+		ItemStack bucket = AllFluids.HONEY.get().getBucket(honey);
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 3, 2), Direction.NORTH), Pointing.RIGHT, 40)
 				.showing(AllIcons.I_MTD_CLOSE)
 				.withItem(bucket);

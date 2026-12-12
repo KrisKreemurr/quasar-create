@@ -22,7 +22,7 @@ final class MeshHelper {
 		@Nullable List<Vector3f> vertexNormals) {
 		MeshData.DrawState drawState = data.drawState();
 		int vertexCount = drawState.vertexCount();
-		long srcStride = drawState.format().getVertexSize();
+		long srcStride = com.mojang.blaze3d.vertex.DefaultVertexFormat.BLOCK.getVertexSize(); // 26.4: DrawState has no format; these are block-format meshes
 
 		VertexView vertexView = new NoOverlayVertexView();
 		long dstStride = vertexView.stride();

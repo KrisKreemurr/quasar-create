@@ -64,7 +64,6 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.createmod.catnip.api.client.platform.ModClientHooksHelper;
 import net.createmod.ponder.api.client.PonderIndex;
@@ -122,7 +121,6 @@ public class CreateClient {
 		IEventBus neoEventBus = NeoForge.EVENT_BUS;
 
 		modEventBus.addListener(CreateClient::clientInit);
-		modEventBus.addListener(CreateClient::registerFluidClientExtensions);
 		modEventBus.addListener(CreateClient::registerBlockClientExtensions);
 		modEventBus.addListener(CreateClient::registerFluidModels);
 		modEventBus.addListener(CreateClient::registerParticleFactories);
@@ -173,25 +171,12 @@ public class CreateClient {
 
 	}
 
-	private static void registerFluidClientExtensions(
-		net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
-		registerFluidClientExtension(event, AllFluids.HONEY.get().getFluidType());
-		registerFluidClientExtension(event, AllFluids.CHOCOLATE.get().getFluidType());
-	}
-
 	private static void registerBlockClientExtensions(
 		net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
 		CopycatBlockClientExtensions copycatExtensions = new CopycatBlockClientExtensions();
 		event.registerBlock(copycatExtensions, AllBlocks.COPYCAT_PANEL.get(), AllBlocks.COPYCAT_STEP.get());
 		// Invisible wheel parts have an air model and must not emit terrain fragments.
 		event.registerBlock(new WaterWheelStructuralBlock.RenderProperties(), AllBlocks.WATER_WHEEL_STRUCTURAL.get());
-	}
-
-	private static void registerFluidClientExtension(
-		net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event,
-		net.neoforged.neoforge.fluids.FluidType fluidType) {
-		if (fluidType instanceof AllFluids.TintedFluidType tinted)
-			tinted.initializeClient(extension -> event.registerFluidType(extension, fluidType));
 	}
 
 	private static void registerItemDecorations(RegisterItemDecorationsEvent event) {
@@ -208,7 +193,7 @@ public class CreateClient {
 
 			@Override
 			public int colorAsStack(FluidStack stack) {
-				return 0xff000000 | stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getColor();
+				return com.simibubi.create.content.fluids.potion.PotionFluid.tintColor(stack);
 			}
 		});
 		registerFluidModel(event, "tea", AllFluids.TEA.getSource());
@@ -216,11 +201,11 @@ public class CreateClient {
 		registerFluidModel(event, "chocolate", AllFluids.CHOCOLATE.getSource());
 	}
 
-	private static void registerFluidModel(RegisterFluidModelsEvent event, String name, BaseFlowingFluid source) {
+	private static void registerFluidModel(RegisterFluidModelsEvent event, String name, Fluid source) {
 		registerFluidModel(event, name, source, state -> 0xffffffff);
 	}
 
-	private static void registerFluidModel(RegisterFluidModelsEvent event, String name, BaseFlowingFluid source,
+	private static void registerFluidModel(RegisterFluidModelsEvent event, String name, Fluid source,
 		FluidTintSource tintSource) {
 		FluidModel.Unbaked model = new FluidModel.Unbaked(
 			new Material(Create.asResource("fluid/" + name + "_still")),
@@ -228,8 +213,7 @@ public class CreateClient {
 			null,
 			tintSource
 		);
-		Fluid flowing = source.getFlowing();
-		event.register(model, source, flowing);
+		event.register(source, model); // 26.4: one fluid for source and flowing
 	}
 
 	private static void registerParticleFactories(RegisterParticleProvidersEvent event) {

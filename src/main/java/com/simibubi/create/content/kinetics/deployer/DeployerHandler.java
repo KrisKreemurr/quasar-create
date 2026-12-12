@@ -261,8 +261,7 @@ public class DeployerHandler {
 			if (blockBreakingProgress != null)
 				before = blockBreakingProgress.getValue();
 			progress += before;
-			level.playSound(null, clickedPos, clickedState.getSoundType()
-				.getHitSound(), SoundSource.NEUTRAL, .25f, 1);
+			com.simibubi.create.foundation.sound.BlockSounds.play(level, null, clickedPos, clickedState.getSounds(level).hitSound(), SoundSource.NEUTRAL, .25f, 1);
 
 			if (progress >= 1) {
 				tryHarvestBlock(player, player.gameMode, clickedPos);

@@ -76,7 +76,7 @@ public class GenericItemEmptying {
 
 		if (stack.getItem() instanceof BucketItem bucketItem && stack.getItem() != Items.BUCKET) {
 			Fluid fluid = FluidHelper.convertToStill(bucketItem.getContent());
-			if (!fluid.isSame(Fluids.EMPTY)) {
+			if (!fluid.equals(Fluids.EMPTY)) {
 				if (!simulate)
 					stack.shrink(1);
 				return Pair.of(new FluidStack(fluid, 1000), new ItemStack(Items.BUCKET));

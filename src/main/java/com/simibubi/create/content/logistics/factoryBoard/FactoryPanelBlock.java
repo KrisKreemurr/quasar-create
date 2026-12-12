@@ -238,7 +238,7 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (!fpbe.addPanel(newSlot, LogisticallyLinkedBlockItem.networkFromStack(FactoryPanelBlockItem.fixCtrlCopiedStack(stack))))
 				return;
 			player.sendOverlayMessage(CreateLang.translateDirect("logistically_linked.connected"));
-			level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS);
+			com.simibubi.create.foundation.sound.BlockSounds.play(level, null, pos, state.getSounds(level).placeSound(), SoundSource.BLOCKS, 1f, 1f);
 			if (player.isCreative())
 				return;
 			stack.shrink(1);

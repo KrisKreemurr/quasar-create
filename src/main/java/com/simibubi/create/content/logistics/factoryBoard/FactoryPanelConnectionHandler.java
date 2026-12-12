@@ -68,7 +68,7 @@ public class FactoryPanelConnectionHandler {
 			.component());
 		clearConnection();
 		player.level()
-			.playLocalSound(player.blockPosition(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, .5f, .5f,
+			.playLocalSound(player.blockPosition(), SoundEvents.AMETHYST_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, .5f, .5f,
 				false);
 		return true;
 	}
@@ -235,7 +235,7 @@ public class FactoryPanelConnectionHandler {
 					.component());
 				clearConnection();
 				mc.player.level()
-					.playLocalSound(mc.player.blockPosition(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS,
+					.playLocalSound(mc.player.blockPosition(), SoundEvents.AMETHYST_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS,
 						.5f, .5f, false);
 				return true;
 			}

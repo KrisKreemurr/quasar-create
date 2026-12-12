@@ -69,9 +69,7 @@ public class FluidTankRenderer extends SafeBlockEntityRenderer<FluidTankBlockEnt
 		if (fluidStack.isEmpty())
 			return;
 
-		boolean top = fluidStack.getFluid()
-			.getFluidType()
-			.isLighterThanAir();
+		boolean top = false /* 26.4: no lighter-than-air fluids */;
 
 		float xMin = tankHullWidth;
 		float xMax = xMin + be.width - 2 * tankHullWidth;
@@ -188,9 +186,7 @@ public class FluidTankRenderer extends SafeBlockEntityRenderer<FluidTankBlockEnt
 		if (fluidStack.isEmpty())
 			return;
 
-		boolean top = fluidStack.getFluid()
-			.getFluidType()
-			.isLighterThanAir();
+		boolean top = false /* 26.4: no lighter-than-air fluids */;
 
 		float xMin = tankHullWidth;
 		float xMax = xMin + state.width - 2 * tankHullWidth;

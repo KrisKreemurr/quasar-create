@@ -52,9 +52,8 @@ public class BracketBlockItem extends BlockItem {
 		if (bracket == newBracket)
 			return InteractionResult.SUCCESS;
 		
-		world.playSound(null, pos, newBracket
-			.getSoundType()
-			.getPlaceSound(), SoundSource.BLOCKS, 0.75f, 1);
+		com.simibubi.create.foundation.sound.BlockSounds.play(world, null, pos, newBracket
+			.getSounds(world).placeSound(), SoundSource.BLOCKS, 0.75f, 1);
 		behaviour.applyBracket(newBracket);
 		
 		if (player == null || !player.isCreative()) {

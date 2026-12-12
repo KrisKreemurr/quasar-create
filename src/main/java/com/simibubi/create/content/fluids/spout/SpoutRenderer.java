@@ -83,9 +83,7 @@ public class SpoutRenderer extends SafeBlockEntityRenderer<SpoutBlockEntity> {
 
 	private static void submitFluid(FluidStack fluidStack, float level, PoseStack ms, SubmitNodeCollector collector,
 		int light) {
-		boolean top = fluidStack.getFluid()
-			.getFluidType()
-			.isLighterThanAir();
+		boolean top = false /* 26.4: no lighter-than-air fluids */;
 
 		level = Math.max(level, 0.175f);
 		float min = 2.5f / 16f;

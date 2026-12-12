@@ -236,11 +236,11 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 
 	SAND_PAPER = create(AllItems.SAND_PAPER).unlockedBy(() -> Items.PAPER)
 		.viaShapeless(b -> b.requires(Items.PAPER)
-			.requires(Tags.Items.SANDS_COLORLESS)),
+			.requires(Tags.BlockItems.SANDS_COLORLESS.item())),
 
 	RED_SAND_PAPER = create(AllItems.RED_SAND_PAPER).unlockedBy(() -> Items.PAPER)
 		.viaShapeless(b -> b.requires(Items.PAPER)
-			.requires(Tags.Items.SANDS_RED));
+			.requires(Tags.BlockItems.SANDS_RED.item()));
 
 	private Marker CURIOSITIES = enterFolder("curiosities");
 
@@ -249,7 +249,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 		TOOLBOX = create(AllBlocks.TOOLBOXES.get(DyeColor.BROWN)).unlockedByTag(I::goldSheet)
 		.viaShaped(b -> b.define('S', I.goldSheet())
 			.define('C', I.cog())
-			.define('W', Tags.Items.CHESTS_WOODEN)
+			.define('W', Tags.BlockItems.CHESTS_WOODEN.item())
 			.define('L', Tags.Items.LEATHERS)
 			.pattern(" C ")
 			.pattern("SWS")
@@ -288,7 +288,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 			.pattern("AAA")),
 
 	GOGGLES = create(AllItems.GOGGLES).unlockedBy(I::andesiteAlloy)
-		.viaShaped(b -> b.define('G', Tags.Items.GLASS_BLOCKS)
+		.viaShaped(b -> b.define('G', Tags.BlockItems.GLASS_BLOCKS.item())
 			.define('P', I.goldSheet())
 			.define('S', Tags.Items.STRINGS)
 			.pattern(" S ")
@@ -372,7 +372,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 	MECHANICAL_PRESS = create(AllBlocks.MECHANICAL_PRESS).unlockedBy(I::andesiteCasing)
 		.viaShaped(b -> b.define('C', I.andesiteCasing())
 			.define('S', I.shaft())
-			.define('I', Tags.Items.STORAGE_BLOCKS_IRON)
+			.define('I', Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
 			.pattern("S")
 			.pattern("C")
 			.pattern("I")),
@@ -677,16 +677,16 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 			.pattern("P")
 			.pattern("S")),
 
-	FLUID_TANK = create(AllBlocks.FLUID_TANK).unlockedByTag(() -> Tags.Items.BARRELS_WOODEN)
+	FLUID_TANK = create(AllBlocks.FLUID_TANK).unlockedByTag(() -> Tags.BlockItems.BARRELS_WOODEN.item())
 		.viaShaped(b -> b.define('B', I.copperSheet())
-			.define('C', Tags.Items.BARRELS_WOODEN)
+			.define('C', Tags.BlockItems.BARRELS_WOODEN.item())
 			.pattern("B")
 			.pattern("C")
 			.pattern("B")),
 
-	ITEM_VAULT = create(AllBlocks.ITEM_VAULT).unlockedByTag(() -> Tags.Items.BARRELS_WOODEN)
+	ITEM_VAULT = create(AllBlocks.ITEM_VAULT).unlockedByTag(() -> Tags.BlockItems.BARRELS_WOODEN.item())
 		.viaShaped(b -> b.define('B', I.ironSheet())
-			.define('C', Tags.Items.BARRELS_WOODEN)
+			.define('C', Tags.BlockItems.BARRELS_WOODEN.item())
 			.pattern("B")
 			.pattern("C")
 			.pattern("B")),
@@ -775,7 +775,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 			.pattern("I")),
 
 	EMPTY_BLAZE_BURNER = create(AllItems.EMPTY_BLAZE_BURNER).unlockedByTag(I::iron)
-		.viaShaped(b -> b.define('A', Tags.Items.NETHERRACKS)
+		.viaShaped(b -> b.define('A', Tags.BlockItems.NETHERRACKS.item())
 			.define('I', I.ironSheet())
 			.pattern(" I ")
 			.pattern("IAI")
@@ -869,7 +869,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 	STICKER = create(AllBlocks.STICKER).returns(1)
 		.unlockedBy(I::andesiteAlloy)
 		.viaShaped(b -> b.define('I', I.andesiteAlloy())
-			.define('C', Tags.Items.COBBLESTONES)
+			.define('C', Tags.BlockItems.COBBLESTONES.item())
 			.define('R', I.redstone())
 			.define('S', Tags.Items.SLIME_BALLS)
 			.pattern("ISI")
@@ -1136,7 +1136,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 			.pattern("B")),
 
 	STOCK_TICKER = create(AllBlocks.STOCK_TICKER).unlockedBy(I::cardboard)
-		.viaShaped(b -> b.define('C', Tags.Items.GLASS_BLOCKS)
+		.viaShaped(b -> b.define('C', Tags.BlockItems.GLASS_BLOCKS.item())
 			.define('B', I.gold())
 			.define('A', I.stockLink())
 			.pattern("C")
@@ -1269,7 +1269,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 			.pattern("P P")),
 
 	DIVING_HELMET = create(AllItems.COPPER_DIVING_HELMET).unlockedByTag(I::copper)
-		.viaShaped(b -> b.define('G', Tags.Items.GLASS_BLOCKS)
+		.viaShaped(b -> b.define('G', Tags.BlockItems.GLASS_BLOCKS.item())
 			.define('P', I.copper())
 			.pattern("PPP")
 			.pattern("PGP")),

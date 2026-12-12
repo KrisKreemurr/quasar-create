@@ -446,7 +446,7 @@ public class PackageEntity extends LivingEntity implements IEntityWithComplexSpa
 
 	@Override
 	public Fallsounds getFallSounds() {
-		return new LivingEntity.Fallsounds(SoundEvents.CHISELED_BOOKSHELF_FALL, SoundEvents.CHISELED_BOOKSHELF_FALL);
+		return new LivingEntity.Fallsounds(SoundEvents.CHISELED_BOOKSHELF.fallSound().orElseThrow().value(), SoundEvents.CHISELED_BOOKSHELF.fallSound().orElseThrow().value());
 	}
 
 	@Nullable

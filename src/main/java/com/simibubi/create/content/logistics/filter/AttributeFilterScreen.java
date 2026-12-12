@@ -188,7 +188,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 
 		super.renderForeground(graphics, mouseX, mouseY, partialTicks);
 		if (menu.getCarried()
-			.isEmpty() && hoveredSlot != null && hoveredSlot.hasItem() && hoveredSlot.index == 37)
+			.isEmpty() && hoveredSlot() != null && hoveredSlot().hasItem() && hoveredSlot().index == 37)
 			graphics.setComponentTooltipForNextFrame(font, selectedAttributes, mouseX, mouseY);
 	}
 

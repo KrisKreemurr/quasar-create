@@ -12,10 +12,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class TrackPlacementOverlay implements GuiLayer {
+public class TrackPlacementOverlay implements HudLayer {
 	public static final TrackPlacementOverlay INSTANCE = new TrackPlacementOverlay();
 
 	@Override
+	public void render(GuiGraphicsExtractor guiGraphics) {
+		render(guiGraphics, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()); // 26.4: HUD layers get no DeltaTracker
+	}
+
 	public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gameMode == null || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)

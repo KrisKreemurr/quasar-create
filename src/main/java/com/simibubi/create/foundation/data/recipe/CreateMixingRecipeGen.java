@@ -29,7 +29,7 @@ public final class CreateMixingRecipeGen extends MixingRecipeGen {
 
 	GeneratedRecipe
 
-		TEMP_LAVA = create("lava_from_cobble", b -> b.require(Tags.Items.COBBLESTONES)
+		TEMP_LAVA = create("lava_from_cobble", b -> b.require(Tags.BlockItems.COBBLESTONES.item())
 		.output(Fluids.LAVA, 50)
 		.requiresHeat(HeatCondition.SUPERHEATED)),
 

@@ -166,12 +166,12 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 			return;
 		}
 
-		if (!(hoveredSlot instanceof SlotItemHandler) || hoveredSlot.getItem().isEmpty())
+		if (!(hoveredSlot() instanceof SlotItemHandler) || hoveredSlot().getItem().isEmpty())
 			return;
-		int slotIndex = hoveredSlot.getSlotIndex();
+		int slotIndex = hoveredSlot().getSlotIndex();
 		if (slotIndex < 0 || slotIndex >= amounts.size())
 			return;
-		ItemStack stack = hoveredSlot.getItem();
+		ItemStack stack = hoveredSlot().getItem();
 		graphics.setComponentTooltipForNextFrame(font,
 			List.of(CreateLang.translate("gui.factory_panel.send_item",
 					CreateLang.itemName(stack)

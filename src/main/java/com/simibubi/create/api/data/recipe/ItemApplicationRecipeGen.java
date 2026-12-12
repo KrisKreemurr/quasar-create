@@ -38,10 +38,10 @@ public abstract class ItemApplicationRecipeGen extends ProcessingRecipeGen<ItemA
 
 	protected GeneratedRecipe woodCasingIngredient(String type, Supplier<Ingredient> ingredient,
 																			  Supplier<ItemLike> output) {
-		create(type + "_casing_from_log", b -> b.require(Tags.Items.STRIPPED_LOGS)
+		create(type + "_casing_from_log", b -> b.require(Tags.BlockItems.STRIPPED_LOGS.item())
 			.require(ingredient.get())
 			.output(output.get()));
-		return create(type + "_casing_from_wood", b -> b.require(Tags.Items.STRIPPED_WOODS)
+		return create(type + "_casing_from_wood", b -> b.require(Tags.BlockItems.STRIPPED_WOODS.item())
 			.require(ingredient.get())
 			.output(output.get()));
 	}

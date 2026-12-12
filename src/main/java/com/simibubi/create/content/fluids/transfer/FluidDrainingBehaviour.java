@@ -134,7 +134,7 @@ public class FluidDrainingBehaviour extends FluidManipulationBehaviour {
 			if (this.fluid == null)
 				this.fluid = fluid;
 
-			if (!this.fluid.isSame(fluid)) {
+			if (!this.fluid.equals(fluid)) {
 				queue.dequeue();
 				if (queue.isEmpty()) {
 					isValid = checkValid(world, rootPos);

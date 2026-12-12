@@ -21,14 +21,12 @@ import com.simibubi.create.api.registrate.CreateRegistrateRegistrationCallback;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.registry.registrate.SimpleBuilder;
 import com.simibubi.create.content.decoration.encasing.CasingConnectivity;
-import com.simibubi.create.content.fluids.VirtualFluid;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.BlockEntityBuilder.BlockEntityFactory;
 import com.tterrag.registrate.builders.Builder;
-import com.tterrag.registrate.builders.FluidBuilder;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -52,9 +50,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class CreateRegistrate extends AbstractRegistrate<CreateRegistrate> {
@@ -202,50 +198,7 @@ public class CreateRegistrate extends AbstractRegistrate<CreateRegistrate> {
 		return paletteStoneBlock(name, Block::new, propertiesFrom, worldGenStone, hasNaturalVariants);
 	}
 
-	/* Fluids */
-
-	public <T extends BaseFlowingFluid> FluidBuilder<T, CreateRegistrate> virtualFluid(String name,
-																					   FluidBuilder.FluidTypeFactory typeFactory, NonNullFunction<BaseFlowingFluid.Properties, T> sourceFactory,
-																					   NonNullFunction<BaseFlowingFluid.Properties, T> flowingFactory) {
-		return entry(name,
-			c -> new VirtualFluidBuilder<>(self(), self(), name, c, modResource("fluid/" + name + "_still"),
-				modResource("fluid/" + name + "_flow"), typeFactory, sourceFactory, flowingFactory));
-	}
-
-	public <T extends BaseFlowingFluid> FluidBuilder<T, CreateRegistrate> virtualFluid(String name,
-																			Identifier still, Identifier flow, FluidBuilder.FluidTypeFactory typeFactory,
-																						NonNullFunction<BaseFlowingFluid.Properties, T> sourceFactory, NonNullFunction<BaseFlowingFluid.Properties, T> flowingFactory) {
-		return entry(name, c -> new VirtualFluidBuilder<>(self(), self(), name, c, still, flow, typeFactory, sourceFactory, flowingFactory));
-	}
-
-	public FluidBuilder<VirtualFluid, CreateRegistrate> virtualFluid(String name) {
-		return entry(name,
-			c -> new VirtualFluidBuilder<>(self(), self(), name, c,
-				modResource("fluid/" + name + "_still"), modResource("fluid/" + name + "_flow"),
-				CreateRegistrate::defaultFluidType, VirtualFluid::createSource, VirtualFluid::createFlowing));
-	}
-
-	public FluidBuilder<VirtualFluid, CreateRegistrate> virtualFluid(String name, Identifier still,
-																		 Identifier flow) {
-		return entry(name, c -> new VirtualFluidBuilder<>(self(), self(), name, c, still, flow,
-			CreateRegistrate::defaultFluidType, VirtualFluid::createSource, VirtualFluid::createFlowing));
-	}
-
-	public FluidBuilder<BaseFlowingFluid.Flowing, CreateRegistrate> standardFluid(String name) {
-		return fluid(name, modResource("fluid/" + name + "_still"), modResource("fluid/" + name + "_flow"));
-	}
-
-	public FluidBuilder<BaseFlowingFluid.Flowing, CreateRegistrate> standardFluid(String name,
-																				   FluidBuilder.FluidTypeFactory typeFactory) {
-		return fluid(name, modResource("fluid/" + name + "_still"), modResource("fluid/" + name + "_flow"),
-			typeFactory);
-	}
-
-	public static FluidType defaultFluidType(FluidType.Properties properties, Identifier stillTexture,
-											 Identifier flowingTexture) {
-		return new FluidType(properties) {
-		};
-	}
+	/* Fluids: registered in AllFluids since 26.4 (Registrate's fluid builders need FluidType) */
 
 	private Identifier modResource(String path) {
 		return Identifier.fromNamespaceAndPath(getModid(), path);

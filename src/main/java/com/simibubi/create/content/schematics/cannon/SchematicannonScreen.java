@@ -335,16 +335,16 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 			&& mouseY <= fuelY + AllGuiTextures.SCHEMATICANNON_FUEL.getHeight())
 			graphics.setComponentTooltipForNextFrame(font, getFuelLevelTooltip(be), mouseX, mouseY);
 
-		if (hoveredSlot != null && !hoveredSlot.hasItem()) {
-			if (hoveredSlot.index == 0)
+		if (hoveredSlot() != null && !hoveredSlot().hasItem()) {
+			if (hoveredSlot().index == 0)
 				graphics.setComponentTooltipForNextFrame(font,
 					FontHelper.cutTextComponent(CreateLang.translateDirect(slotSchematic), Palette.GRAY_AND_BLUE), mouseX,
 					mouseY);
-			if (hoveredSlot.index == 2)
+			if (hoveredSlot().index == 2)
 				graphics.setComponentTooltipForNextFrame(font,
 					FontHelper.cutTextComponent(CreateLang.translateDirect(slotListPrinter), Palette.GRAY_AND_BLUE),
 					mouseX, mouseY);
-			if (hoveredSlot.index == 4)
+			if (hoveredSlot().index == 4)
 				graphics.setComponentTooltipForNextFrame(font,
 					FontHelper.cutTextComponent(CreateLang.translateDirect(slotGunpowder), Palette.GRAY_AND_BLUE), mouseX,
 					mouseY);

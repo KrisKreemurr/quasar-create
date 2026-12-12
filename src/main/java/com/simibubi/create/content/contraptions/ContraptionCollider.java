@@ -216,7 +216,7 @@ public class ContraptionCollider {
 			if (bounce > 0 && hasNormal && anyCollision
 				&& bounceEntity(entity, collisionNormal, contraptionEntity, bounce)) {
 				entity.level().playSound(playerType == PlayerType.CLIENT ? (Player) entity : null, entity.getX(),
-					entity.getY(), entity.getZ(), SoundEvents.SLIME_BLOCK_FALL, SoundSource.BLOCKS, .5f, 1);
+					entity.getY(), entity.getZ(), SoundEvents.SLIME_BLOCK.fallSound().orElseThrow().value(), SoundSource.BLOCKS, .5f, 1);
 				continue;
 			}
 

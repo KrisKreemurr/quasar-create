@@ -1,5 +1,7 @@
 package com.simibubi.create.foundation.data;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import static com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.interactionBehaviour;
 import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
 import static com.simibubi.create.foundation.data.BlockStateGen.axisBlock;
@@ -75,7 +77,6 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -110,7 +111,7 @@ public class BuilderTransformers {
 
 	public static <B extends StandardBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> bogey() {
 		return b -> b.initialProperties(SharedProperties::softMetal)
-			.properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+			.properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.properties(p -> p.noOcclusion())
 			.transform(pickaxeOnly())
 			.blockstate((c, p) -> {})
@@ -212,7 +213,7 @@ public class BuilderTransformers {
 			.properties(p -> p.mapColor(color))
 			.transform(CreateRegistrate.renderLayer("cutout"))
 			.blockstate((c, p) -> {})
-			.properties(p -> p.sound(SoundType.COPPER))
+			.properties(p -> p.sound(BlockSoundSets.COPPER))
 			.transform(pickaxeOnly())
 			.tag(BlockTags.CLIMBABLE)
 			.item()
@@ -225,7 +226,7 @@ public class BuilderTransformers {
 																						 Supplier<DataIngredient> ingredient, MapColor color, CTSpriteShiftEntry scaffoldShift,
 																						 CTSpriteShiftEntry scaffoldInsideShift, CTSpriteShiftEntry casingShift) {
 		return b -> b.initialProperties(() -> Blocks.SCAFFOLDING)
-			.properties(p -> p.sound(SoundType.COPPER)
+			.properties(p -> p.sound(BlockSoundSets.COPPER)
 				.mapColor(color))
 			.transform(CreateRegistrate.renderLayer("cutout"))
 			.blockstate((c, p) -> {})
@@ -254,7 +255,7 @@ public class BuilderTransformers {
 	public static <B extends CasingBlock> NonNullUnaryOperator<BlockBuilder<B, CreateRegistrate>> casing(
 		Supplier<CTSpriteShiftEntry> ct) {
 		return b -> b.initialProperties(SharedProperties::stone)
-			.properties(p -> p.sound(SoundType.WOOD))
+			.properties(p -> p.sound(BlockSoundSets.WOOD))
 			.transform(axeOrPickaxe())
 			.blockstate((c, p) -> {})
 			.onRegister(connectedTextures(() -> new EncasedCTBehaviour(ct.get())))
@@ -330,7 +331,7 @@ public class BuilderTransformers {
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> bell() {
 		return b -> b.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.noOcclusion()
-				.sound(SoundType.ANVIL))
+				.sound(BlockSoundSets.ANVIL))
 			.transform(pickaxeOnly())
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 			.tag(AllBlockTags.BRITTLE.tag)
@@ -384,7 +385,7 @@ public class BuilderTransformers {
 			.properties(p -> p.noOcclusion())
 			.properties(p -> p.isRedstoneConductor(($1, $2, $3) -> false))
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_BLUE)
-				.sound(SoundType.NETHERITE_BLOCK))
+				.sound(BlockSoundSets.NETHERITE_BLOCK))
 			.transform(pickaxeOnly())
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 			.blockstate((c, p) -> {})
@@ -396,7 +397,7 @@ public class BuilderTransformers {
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> palettesIronBlock() {
 		return b -> b.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-				.sound(SoundType.NETHERITE_BLOCK)
+				.sound(BlockSoundSets.NETHERITE_BLOCK)
 				.requiresCorrectToolForDrops())
 			.transform(pickaxeOnly())
 			.blockstate((c, p) -> {})

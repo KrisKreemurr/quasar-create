@@ -78,14 +78,13 @@ final class BakedModelBufferer {
 				if (!fluidState.isEmpty()) {
 					poses.pushPose();
 					poses.translate(pos.getX(), pos.getY(), pos.getZ());
-					fluidRenderer.tesselate(level, pos, layer -> {
-						RenderType type = renderType(layer);
-						BufferBuilder buffer = emitters.getBuffer(type, true, false);
-						if (buffer == null) {
-							return objects.discardingConsumer;
+					// 26.4: fluids come out as block-local baked quads with one colour, shade and light per quad
+					// (x/y/z are section offsets; the pose already sits at the block).
+					fluidRenderer.tesselate(level, pos, (layer, x, y, z, quad, color, brightness, lightCoords) -> {
+						BufferBuilder buffer = emitters.getBuffer(renderType(layer), true, false);
+						if (buffer != null) {
+							putFluidQuad(buffer, poses.last(), quad, color, brightness, lightCoords);
 						}
-						transforming.prepare(buffer, poses);
-						return transforming;
 					}, state, fluidState);
 					poses.popPose();
 				}
@@ -144,5 +143,19 @@ final class BakedModelBufferer {
 		// so block-face culling here drops valid OBJ sides after rotation.
 		final ModelBlockRenderer partialModelRenderer = new ModelBlockRenderer(true, false, Minecraft.getInstance().getBlockColors());
 		final ModelBlockRenderer blockRenderer = new ModelBlockRenderer(true, true, Minecraft.getInstance().getBlockColors());
+	}
+
+	private static void putFluidQuad(com.mojang.blaze3d.vertex.VertexConsumer consumer, PoseStack.Pose pose,
+			net.minecraft.client.resources.model.geometry.BakedQuad quad, int color, int brightness, int lightCoords) {
+		org.joml.Vector3f normal = pose.transformNormal(quad.direction().getUnitVec3f(), new org.joml.Vector3f());
+		int vertexColor = net.minecraft.util.ARGB.scaleRGB(color, brightness);
+		org.joml.Vector3f position = new org.joml.Vector3f();
+		for (int vertex = 0; vertex < 4; vertex++) {
+			pose.pose().transformPosition(quad.position(vertex), position);
+			long packedUv = quad.packedUV(vertex);
+			consumer.addVertex(position.x(), position.y(), position.z(), vertexColor,
+				net.minecraft.client.model.geom.builders.UVPair.unpackU(packedUv), net.minecraft.client.model.geom.builders.UVPair.unpackV(packedUv),
+				net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, lightCoords, normal.x(), normal.y(), normal.z());
+		}
 	}
 }
