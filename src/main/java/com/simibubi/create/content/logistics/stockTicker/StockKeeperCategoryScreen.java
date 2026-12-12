@@ -82,7 +82,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 	}
 
 	private void startEditing(int index) {
-		confirmButton.visible = false;
+		confirmButton.setVisible(false);
 		editorConfirm = new IconButton(leftPos + 167, topPos + 59, AllIcons.I_CONFIRM);
 		editorConfirm.withCallback(this::stopEditing);
 		menu.slotsActive = true;

@@ -195,7 +195,7 @@ public class DisplayLinkScreen extends AbstractSimiScreen {
 		configWidgets.forEachWithContext((line, first) -> source.initConfigurationWidgets(context,
 			new ModularGuiLineBuilder(font, line, left + 60, top + (first ? 51 : 72)), first));
 		configWidgets.forEach(line ->
-			line.loadValues(blockEntity.getSourceConfig(), this::addRenderableWidget, this::addRenderableOnly));
+			line.loadValues(blockEntity.getSourceConfig(), this::addRenderableWidget, this::addRenderableWidget));
 	}
 
 	@Override

@@ -60,7 +60,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import com.simibubi.create.foundation.particle.ParticleProviderRegistrar;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.common.NeoForge;
@@ -123,9 +123,23 @@ public class CreateClient {
 		modEventBus.addListener(CreateClient::clientInit);
 		modEventBus.addListener(CreateClient::registerBlockClientExtensions);
 		modEventBus.addListener(CreateClient::registerFluidModels);
-		modEventBus.addListener(CreateClient::registerParticleFactories);
+		// 26.4: particle providers are a client registry filled through RegisterEvent.
+		modEventBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) -> {
+			ParticleProviderRegistrar registrar = new ParticleProviderRegistrar(event);
+			if (registrar.isParticleProviderRegistry())
+				registerParticleFactories(registrar);
+		});
 		modEventBus.addListener(CreateClient::registerItemDecorations);
-		modEventBus.addListener(AllBlockEntityRenderers::register);
+		// 26.4: block entity renderers are a client registry filled through RegisterEvent.
+		modEventBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) -> {
+			var registrar = new com.simibubi.create.foundation.render.BlockEntityRendererRegistrar(event);
+			if (registrar.isBlockEntityRendererRegistry())
+				AllBlockEntityRenderers.register(registrar);
+			// 26.4: map decoration renderers are a NeoForge client registry keyed by decoration type.
+			event.register(net.neoforged.neoforge.client.registries.NeoForgeClientRegistries.Keys.MAP_DECORATION_RENDERER,
+				AllMapDecorationTypes.STATION_MAP_DECORATION.unwrapKey().orElseThrow().identifier(),
+				com.simibubi.create.foundation.map.StationMapDecorationRenderer::new);
+		});
 		// RegisterFeatureRenderersEvent is a game-bus event in 26.3 (not a mod-bus event)
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.simibubi.create.content.contraptions.render.mesh.ContraptionMeshes::register);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.simibubi.create.content.trains.track.TrackCurveMeshes::onAddSectionGeometry);
@@ -216,13 +230,13 @@ public class CreateClient {
 		event.register(source, model); // 26.4: one fluid for source and flowing
 	}
 
-	private static void registerParticleFactories(RegisterParticleProvidersEvent event) {
+	private static void registerParticleFactories(ParticleProviderRegistrar event) {
 		AllParticleTypes.registerFactories(event);
 		registerBuiltInParticleFactories(event);
 	}
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
-	private static void registerBuiltInParticleFactories(RegisterParticleProvidersEvent event) {
+	private static void registerBuiltInParticleFactories(ParticleProviderRegistrar event) {
 		event.registerSpriteSet((ParticleType) AllParticleTypes.ROTATION_INDICATOR.get(),
 			RotationIndicatorParticle.Factory::new);
 		event.registerSpriteSet((ParticleType) AllParticleTypes.AIR_FLOW.get(), AirFlowParticle.Factory::new);

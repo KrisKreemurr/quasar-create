@@ -145,10 +145,10 @@ public abstract class ShootableGadgetRenderHandler {
 		@SuppressWarnings("unchecked") AvatarRenderer<AbstractClientPlayer> renderer = (AvatarRenderer<AbstractClientPlayer>) mc.getEntityRenderDispatcher().getRenderer(player);
 		var skin = player.getSkin().body().texturePath();
 		if (rightHand)
-			renderer.renderRightHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
+			renderer.submitRightHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
 				player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE));
 		else
-			renderer.renderLeftHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
+			renderer.submitLeftHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
 				player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE));
 		poseStack.popPose();
 

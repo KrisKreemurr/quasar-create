@@ -41,7 +41,7 @@ public class ToolboxMenu extends MenuBase<ToolboxBlockEntity> {
 			return null;
 		BlockEntity blockEntity = level.getBlockEntity(extraData.readBlockPos());
 		if (blockEntity instanceof ToolboxBlockEntity toolbox) {
-			toolbox.readClient(extraData.readNbt(), extraData.registryAccess());
+			toolbox.readClient(extraData.readNbt(), com.simibubi.create.foundation.utility.GlobalRegistryAccess.lookup(extraData.registries()));
 			return toolbox;
 		}
 		return null;

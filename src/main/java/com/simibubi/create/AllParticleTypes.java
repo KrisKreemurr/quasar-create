@@ -18,7 +18,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import com.simibubi.create.foundation.particle.ParticleProviderRegistrar;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -51,7 +51,7 @@ public enum AllParticleTypes {
 		ParticleEntry.REGISTER.register(modEventBus);
 	}
 
-	public static void registerFactories(RegisterParticleProvidersEvent event) {
+	public static void registerFactories(ParticleProviderRegistrar event) {
 		for (AllParticleTypes particle : values())
 			particle.entry.registerFactory(event);
 	}
@@ -78,7 +78,7 @@ public enum AllParticleTypes {
 			object = REGISTER.register(name, () -> this.typeFactory.get().createType());
 		}
 
-		public void registerFactory(RegisterParticleProvidersEvent event) {
+		public void registerFactory(ParticleProviderRegistrar event) {
 			typeFactory.get()
 				.register(object.get(), event);
 		}

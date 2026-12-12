@@ -57,7 +57,7 @@ public class CobbleGenOptimisation {
 			FluidState fluidState = config.statesAroundDrill.get(i)
 				.getFluidState();
 			Fluid fluidType = fluidState.getType();
-			if (!fluidType.isAir() && interactions.get(fluidType) != null)
+			if (fluidType != net.minecraft.world.level.material.Fluids.EMPTY && interactions.get(fluidType) != null)
 				presentFluidTypes.put(fluidType, Pair.of(Iterate.directions[i], fluidState));
 		}
 

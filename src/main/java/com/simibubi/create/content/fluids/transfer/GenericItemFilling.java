@@ -75,8 +75,7 @@ public class GenericItemFilling {
 			return 1000;
 
 		if (stack.getItem() == Items.BUCKET) {
-			Item filledBucket = availableFluid.getFluid()
-				.getBucket();
+			Item filledBucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(availableFluid.getFluid().getBucket());
 			if (filledBucket == null || filledBucket == Items.AIR)
 				return -1;
 			return 1000;
@@ -126,8 +125,7 @@ public class GenericItemFilling {
 		}
 
 		if (stack.getItem() == Items.BUCKET) {
-			Item filledBucket = toFill.getFluid()
-				.getBucket();
+			Item filledBucket = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(toFill.getFluid().getBucket());
 			if (filledBucket == null || filledBucket == Items.AIR)
 				return ItemStack.EMPTY;
 			stack.shrink(1);

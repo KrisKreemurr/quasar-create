@@ -114,7 +114,7 @@ public class CouplingPhysics {
 		for (BlockPos pos : new BlockPos[] { candidate, candidate.below(), candidate.above() }) {
 			BlockState state = world.getBlockState(pos);
 			if (state.getBlock() instanceof BaseRailBlock rail)
-				return rail.getRailDirection(state, world, pos, cart);
+				return rail.getRailShape(state, world, pos, cart);
 		}
 		return null;
 	}

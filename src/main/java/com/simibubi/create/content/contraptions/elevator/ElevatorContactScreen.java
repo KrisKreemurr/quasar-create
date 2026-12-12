@@ -84,12 +84,12 @@ public class ElevatorContactScreen extends AbstractSimiScreen {
 			.style(ChatFormatting.ITALIC)
 			.component();
 
-		addRenderableOnly(new TooltipArea(x + 21, y + 23, 30, 18)
+		addRenderableWidget(new TooltipArea(x + 21, y + 23, 30, 18)
 			.withTooltip(List.of(CreateLang.translate("elevator_contact.floor_identifier")
 				.style(ChatFormatting.BLUE)
 				.component(), lmbToEdit)));
 
-		addRenderableOnly(new TooltipArea(x + 57, y + 23, 147, 18)
+		addRenderableWidget(new TooltipArea(x + 57, y + 23, 147, 18)
 			.withTooltip(List.of(CreateLang.translate("elevator_contact.floor_description")
 					.style(ChatFormatting.BLUE)
 					.component(),

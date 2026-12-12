@@ -51,13 +51,17 @@ public final class ContraptionMeshRenderer implements FeatureRenderer<Contraptio
 				Matrix4f modelView = RenderSystem.getModelViewMatrixCopy()
 					.mul(submit.pose());
 				GpuBufferSlice transforms = ((RenderTypeAccessor) renderType).create$writeDynamicTransforms(modelView);
-				PreparedRenderType ours = new PreparedRenderType(prepared.name(), prepared.pipeline(),
-					prepared.oitPipelineSet(), transforms, prepared.scissorState(), prepared.textures());
+				// 26.4: a prepared render type is a pipeline per OIT stage; no scissor state any more.
+				PreparedRenderType ours = new PreparedRenderType(prepared.name(), prepared.pipelineProvider(),
+					transforms, prepared.textures());
 				RenderSystem.AutoStorageIndexBuffer quadIndices = RenderSystem.getSequentialBuffer(mesh.topology());
 				GpuBuffer indexBuffer = quadIndices.getBuffer(mesh.indexCount());
 				StagedVertexBuffer.ExecuteInfo info = new StagedVertexBuffer.ExecuteInfo(mesh.vertexBuffer(), indexBuffer,
 					quadIndices.type(), 0, 0, mesh.indexCount(), mesh.topology());
-				ours.drawFromBuffer(info, pass);
+				if (oitStage != null)
+					ours.drawFromBufferOit(info, oitStage, pass);
+				else
+					ours.drawFromBuffer(info, pass);
 			} catch (Throwable t) {
 				ContraptionMeshes.fail("drawing a contraption mesh", t);
 				return;

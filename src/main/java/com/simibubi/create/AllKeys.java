@@ -107,12 +107,12 @@ public enum AllKeys {
 	}
 
 	public static boolean isMouseButtonDown(int button) {
-		// 26.3: no GLFW; ask the mouse handler (0 = left, 1 = right, 2 = middle)
-		var mouse = Minecraft.getInstance().mouseHandler;
+		// 26.4: no per-button state on the mouse handler; ask SDL (0 = left, 1 = right, 2 = middle).
+		int mask = org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null);
 		return switch (button) {
-			case 0 -> mouse.isLeftPressed();
-			case 1 -> mouse.isRightPressed();
-			case 2 -> mouse.isMiddlePressed();
+			case 0 -> (mask & org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LMASK) != 0;
+			case 1 -> (mask & org.lwjgl.sdl.SDLMouse.SDL_BUTTON_RMASK) != 0;
+			case 2 -> (mask & org.lwjgl.sdl.SDLMouse.SDL_BUTTON_MMASK) != 0;
 			default -> false;
 		};
 	}

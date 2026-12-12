@@ -198,13 +198,16 @@ public class ItemVaultBlockEntity extends SmartBlockEntity implements IMultiBloc
 			return;
 		}
 
+		// 26.4 (NeoForge): mirrors Level.updateNeighbourForOutputSignal - analog-signal receivers
+		// get a neighbour update, directly or through one redstone conductor.
 		BlockState blockstate = level.getBlockState(updatePos);
-		blockstate.onNeighborChange(level, updatePos, provokingPos);
-		if (blockstate.isRedstoneConductor(level, updatePos)) {
+		if (blockstate.handlesAnalogSignal(level, provokingPos, direction.getOpposite(), false)) {
+			level.neighborChanged(blockstate, updatePos.immutable(), provokingBlock, null, false);
+		} else if (blockstate.isRedstoneConductor(level, updatePos)) {
 			updatePos.move(direction);
 			blockstate = level.getBlockState(updatePos);
-			if (blockstate.getWeakChanges(level, updatePos)) {
-				level.neighborChanged(blockstate, updatePos, provokingBlock, null, false);
+			if (blockstate.handlesAnalogSignal(level, provokingPos, direction.getOpposite(), true)) {
+				level.neighborChanged(blockstate, updatePos.immutable(), provokingBlock, null, false);
 			}
 		}
 	}

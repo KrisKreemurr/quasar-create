@@ -22,7 +22,7 @@ public class SlotItemHandler extends Slot {
     protected final int index;
 
     public SlotItemHandler(IItemHandler itemHandler, int index, int xPosition, int yPosition) {
-        super(EMPTY_INVENTORY, index, xPosition, yPosition);
+        super(EMPTY_INVENTORY, index, xPosition, yPosition, Slot.Section.CONTAINER);
         this.itemHandler = itemHandler;
         this.index = index;
     }

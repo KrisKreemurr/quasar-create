@@ -9,7 +9,7 @@ import net.minecraft.core.particles.ParticleType;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import com.simibubi.create.foundation.particle.ParticleProviderRegistrar;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -40,7 +40,7 @@ public interface ICustomParticleDataWithSprite<T extends ParticleOptions> extend
 	}
 
 	@Override
-	public default void register(ParticleType<T> type, RegisterParticleProvidersEvent event) {
+	public default void register(ParticleType<T> type, ParticleProviderRegistrar event) {
 		SpriteParticleRegistration<T> factory = getMetaFactory();
 		if (factory != null)
 			event.registerSpriteSet(type, factory);

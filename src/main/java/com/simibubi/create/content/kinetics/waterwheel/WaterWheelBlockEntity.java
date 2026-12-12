@@ -157,8 +157,7 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 	public Vec3 getFlowVectorAtPosition(BlockPos pos) {
 		FluidState fluid = level.getFluidState(pos);
 		Vec3 vec = fluid.getFlow(level, pos);
-		if (fluid.getType() instanceof FlowingFluid && fluid.hasProperty(FlowingFluid.FALLING)
-			&& fluid.getValue(FlowingFluid.FALLING))
+		if (fluid.getType() instanceof FlowingFluid && fluid.isFalling())
 			vec = new Vec3(vec.x, -1, vec.z);
 		BlockState blockState = level.getBlockState(pos);
 		if (blockState.getBlock() == Blocks.BUBBLE_COLUMN)

@@ -296,7 +296,7 @@ public class AllTags {
 
 		@SuppressWarnings("deprecation")
 		public boolean matches(Fluid fluid) {
-			return fluid.is(tag);
+			return fluid.defaultFluidState().is(tag);
 		}
 
 		public boolean matches(FluidState state) {

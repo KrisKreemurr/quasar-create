@@ -170,7 +170,7 @@ public abstract class ProcessingRecipeBuilder<P extends ProcessingRecipeParams, 
 	}
 
 	public S require(FlowingFluid fluid, int amount) {
-		return require(SizedFluidIngredient.of(fluid.getSource(), amount));
+		return require(SizedFluidIngredient.of(fluid, amount));
 	}
 
 	public S require(TagKey<Fluid> fluidTag, int amount) {

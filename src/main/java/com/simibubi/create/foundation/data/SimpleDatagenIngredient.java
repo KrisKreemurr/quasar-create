@@ -89,7 +89,7 @@ public class SimpleDatagenIngredient implements ICustomIngredient {
 				IngredientType<?> baseType = NeoForgeMod.COMPOUND_INGREDIENT_TYPE.get();
 
 				int wrappedId = mra$.getToId().getOrDefault(baseType, -1);
-				ResourceKey<IngredientType<?>> wrappedKey = NeoForgeMod.COMPOUND_INGREDIENT_TYPE.getKey();
+				ResourceKey<IngredientType<?>> wrappedKey = NeoForgeMod.COMPOUND_INGREDIENT_TYPE.unwrapKey().orElseThrow();
 
 				mra$.getToId().put(INGREDIENT_TYPE, wrappedId);
 				//noinspection DataFlowIssue - it is ok to pass null as the owner, because this is only being used for serialization

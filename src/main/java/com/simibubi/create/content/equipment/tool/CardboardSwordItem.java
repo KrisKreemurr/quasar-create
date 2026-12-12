@@ -39,13 +39,13 @@ public class CardboardSwordItem extends Item {
 	}
 
 	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-		return enchantment.getKey() == Enchantments.KNOCKBACK;
+		return enchantment.unwrapKey().orElseThrow() == Enchantments.KNOCKBACK;
 	}
 
 	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
 		ItemEnchantments enchants = book.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
 		for (Holder<Enchantment> enchantment : enchants.keySet()) {
-			if (enchantment.getKey() != Enchantments.KNOCKBACK)
+			if (enchantment.unwrapKey().orElseThrow() != Enchantments.KNOCKBACK)
 				return false;
 		}
 		return true;

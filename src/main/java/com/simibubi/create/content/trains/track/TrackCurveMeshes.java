@@ -122,7 +122,7 @@ public final class TrackCurveMeshes {
 				return;
 			event.addRenderer(context -> {
 				try {
-					VertexConsumer consumer = context.getOrCreateChunkBuffer(ChunkSectionLayer.CUTOUT);
+					com.mojang.blaze3d.vertex.SectionBufferBuilder consumer = context.getOrCreateChunkBuffer(ChunkSectionLayer.CUTOUT);
 					QuadInstance instance = new QuadInstance();
 					instance.setColor(0xFFFFFFFF);
 					instance.setOverlayCoords(OverlayTexture.NO_OVERLAY);
@@ -156,9 +156,24 @@ public final class TrackCurveMeshes {
 		}
 	}
 
-	private static void emit(List<BakedQuad> quads, Pose pose, VertexConsumer consumer, QuadInstance instance) {
-		for (BakedQuad quad : quads)
-			consumer.putBakedQuad(pose, quad, instance);
+	/**
+	 * 26.4: section meshes store baked quads plus a per-face offset, so each model quad is baked
+	 * into a new section-local quad (positions through the pose, nearest face direction) and added
+	 * at offset zero.
+	 */
+	private static void emit(List<BakedQuad> quads, Pose pose, com.mojang.blaze3d.vertex.SectionBufferBuilder consumer,
+							 QuadInstance instance) {
+		for (BakedQuad quad : quads) {
+			org.joml.Vector3f[] corners = new org.joml.Vector3f[4];
+			for (int i = 0; i < 4; i++)
+				corners[i] = pose.pose().transformPosition(quad.position(i), new org.joml.Vector3f());
+			org.joml.Vector3f normal = pose.transformNormal(quad.direction().getUnitVec3f(), new org.joml.Vector3f());
+			BakedQuad placed = new BakedQuad(corners[0], corners[1], corners[2], corners[3],
+				quad.packedUV(0), quad.packedUV(1), quad.packedUV(2), quad.packedUV(3),
+				Direction.getApproximateNearest(normal.x(), normal.y(), normal.z()), quad.materialInfo(),
+				net.neoforged.neoforge.client.model.quad.BakedNormals.UNSPECIFIED, quad.bakedColors());
+			consumer.addQuad(0, 0, 0, placed, instance);
+		}
 	}
 
 	private static List<Part> collect(Level level, BlockPos origin, long section) {

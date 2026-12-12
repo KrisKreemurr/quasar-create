@@ -61,7 +61,7 @@ public interface IWrenchable {
 				});
 		}
 
-		state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+		state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true, null);
 		world.destroyBlock(pos, false);
 		playRemoveSound(world, pos);
 		return InteractionResult.SUCCESS;

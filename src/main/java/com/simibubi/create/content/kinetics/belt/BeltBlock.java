@@ -157,7 +157,7 @@ public class BeltBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	public void spawnAfterBreak(BlockState state, ServerLevel worldIn, BlockPos pos, ItemStack p_220062_4_, boolean b) {
+	protected void spawnAfterBreak(BlockState state, ServerLevel worldIn, BlockPos pos, ItemStack p_220062_4_, boolean b, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity breaker) {
 		BeltBlockEntity controllerBE = BeltHelper.getControllerBE(worldIn, pos);
 		if (controllerBE != null)
 			controllerBE.getInventory()

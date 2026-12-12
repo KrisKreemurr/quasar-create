@@ -47,7 +47,7 @@ public class AllMountedDispenseItemBehaviors {
 				return super.execute(stack, context, pos, facing);
 
 			if (context.world instanceof ServerLevel serverLevel) {
-				EntityType<?> type = egg.getType(stack);
+				EntityType<?> type = net.minecraft.world.item.component.TypedEntityData.getType(stack);
 				BlockPos offset = BlockPos.containing(facing.x + .7, facing.y + .7, facing.z + .7);
 				Entity entity = type.spawn(serverLevel, stack, null, pos.offset(offset), EntitySpawnReason.DISPENSER, facing.y < .5, false);
 				if (entity != null) {
@@ -88,7 +88,7 @@ public class AllMountedDispenseItemBehaviors {
 
 		@Override
 		protected void playSound(LevelAccessor level, BlockPos pos) {
-			level.levelEvent(LevelEvent.SOUND_FIREWORK_SHOOT, pos, 0);
+			level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIREWORK_ROCKET_SHOOT.value(), net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1f); // 26.4: no firework level event
 		}
 	};
 	private static final MountedDispenseBehavior FIRE_CHARGE = new DefaultMountedDispenseBehavior() {

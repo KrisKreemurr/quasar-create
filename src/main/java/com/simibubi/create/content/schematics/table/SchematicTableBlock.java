@@ -65,7 +65,7 @@ public class SchematicTableBlock extends HorizontalDirectionalBlock implements I
 		if (level.isClientSide())
 			return InteractionResult.SUCCESS;
 		withBlockEntityDo(level, pos,
-				be -> player.openMenu(be, be::sendToMenu));
+				be -> com.simibubi.create.foundation.gui.menu.MenuOpening.open(player, be, be::sendToMenu));
 		return InteractionResult.SUCCESS;
 	}
 

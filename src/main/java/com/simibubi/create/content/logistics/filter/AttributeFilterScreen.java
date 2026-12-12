@@ -124,7 +124,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 
 		if (stack.isEmpty() || minecraft.level == null) {
 			attributeSelector.active = false;
-			attributeSelector.visible = false;
+			attributeSelector.setVisible(false);
 			attributeSelectorLabel.setText(referenceH.plainCopy()
 				.withStyle(ChatFormatting.ITALIC));
 			add.active = false;
@@ -143,7 +143,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 			attributeSelector.forOptions(List.of(CommonComponents.EMPTY));
 			attributeSelectorLabel.setText(CommonComponents.EMPTY);
 			attributeSelector.active = false;
-			attributeSelector.visible = true;
+			attributeSelector.setVisible(true);
 			add.active = false;
 			addInverted.active = false;
 			return;
@@ -154,7 +154,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 			.collect(Collectors.toList());
 		attributeSelector.forOptions(options);
 		attributeSelector.active = true;
-		attributeSelector.visible = true;
+		attributeSelector.setVisible(true);
 		attributeSelector.setState(0);
 		attributeSelector.calling(index -> updateSelectedAttribute(options, index));
 		attributeSelector.onChanged();
@@ -202,7 +202,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		if (attributeSelector != null && attributeSelector.visible && attributeSelector.active
+		if (attributeSelector != null && attributeSelector.isVisible() && attributeSelector.active
 			&& attributeSelector.isMouseOver(mouseX, mouseY)
 			&& attributeSelector.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
 			return true;

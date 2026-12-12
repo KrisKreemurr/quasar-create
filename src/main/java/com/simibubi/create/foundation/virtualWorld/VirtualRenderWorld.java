@@ -41,7 +41,6 @@ import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -91,7 +90,7 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 
 	public VirtualRenderWorld(Level level, int minBuildHeight, int height, Vec3i biomeOffset, Runnable onBlockUpdated) {
 		super((WritableLevelData) level.getLevelData(), level.dimension(), level.registryAccess(),
-			level.dimensionTypeRegistration(), true, false, 0, 0);
+			level.dimensionTypeRegistration(), true, 0); // 26.4: no debug flag / biome zoom seed
 		this.level = level;
 		this.minBuildHeight = nextMultipleOf16(minBuildHeight);
 		this.height = nextMultipleOf16(height);
@@ -339,17 +338,10 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 	}
 
 	@Override
-	public Holder<Biome> getNoiseBiome(int x, int y, int z) {
-		// Control flow should never reach this method,
+	public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+		// 26.4: biomes are per block. Control flow should never reach this method,
 		// so we add biomeOffset in case some other mod calls this directly.
-		return level.getNoiseBiome(x + biomeOffset.getX(), y + biomeOffset.getY(), z + biomeOffset.getZ());
-	}
-
-	@Override
-	public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
-		// Control flow should never reach this method,
-		// so we add biomeOffset in case some other mod calls this directly.
-		return level.getUncachedNoiseBiome(x + biomeOffset.getX(), y + biomeOffset.getY(), z + biomeOffset.getZ());
+		return level.getUncachedBiome(x + biomeOffset.getX(), y + biomeOffset.getY(), z + biomeOffset.getZ());
 	}
 
 	// RENDERING CONSTANTS
@@ -373,11 +365,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 	@Override
 	public RecipeAccess recipeAccess() {
 		return level.recipeAccess();
-	}
-
-	@Override
-	public BiomeManager getBiomeManager() {
-		return level.getBiomeManager();
 	}
 
 	@Override
@@ -435,11 +422,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 	@Override
 	public void playSeededSound(Entity player, Entity entity, Holder<SoundEvent> soundEvent, SoundSource soundSource,
 								float volume, float pitch, long seed) {
-	}
-
-	@Override
-	public String gatherChunkSourceStats() {
-		return "";
 	}
 
 	@Override

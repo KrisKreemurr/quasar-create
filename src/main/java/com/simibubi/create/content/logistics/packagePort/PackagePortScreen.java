@@ -104,8 +104,8 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 	@Override
 	protected void containerTick() {
 		if (acceptPackages != null) {
-			acceptPackages.visible = menu.contentHolder.target != null;
-			dontAcceptPackages.visible = menu.contentHolder.target != null;
+			acceptPackages.setVisible(menu.contentHolder.target != null);
+			dontAcceptPackages.setVisible(menu.contentHolder.target != null);
 		}
 		super.containerTick();
 	}

@@ -101,8 +101,7 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
 
 	@Override
 	protected void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		if (hoveredToolboxSlot != null)
-			hoveredSlot() = hoveredToolboxSlot;
+		// 26.4: the hovered slot is derived from slot widgets and can't be overridden here.
 		super.renderForeground(graphics, mouseX, mouseY, partialTicks);
 	}
 

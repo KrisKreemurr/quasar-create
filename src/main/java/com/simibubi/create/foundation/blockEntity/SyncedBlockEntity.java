@@ -33,8 +33,11 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-		return writeClient(new CompoundTag(), registries);
+	public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+		// 26.4: update tags get a HolderGetter.Provider; Create's writers take a full lookup.
+		HolderLookup.Provider lookup = registries instanceof HolderLookup.Provider full ? full
+			: level != null ? level.registryAccess() : GlobalRegistryAccess.get();
+		return writeClient(new CompoundTag(), lookup);
 	}
 
 	@Override
@@ -50,9 +53,9 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 			.orElseGet(CompoundTag::new);
 		tag.remove(CREATE_DATA_KEY);
 		if (level != null && level.isClientSide())
-			readClient(tag, input.lookup());
+			readClient(tag, registries(input));
 		else
-			loadAdditional(tag, input.lookup());
+			loadAdditional(tag, registries(input));
 	}
 
 	@Override
@@ -61,7 +64,7 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 			.or(() -> input.read(CREATE_DATA_KEY, CompoundTag.CODEC))
 			.orElseGet(CompoundTag::new);
 		tag.remove(CREATE_DATA_KEY);
-		readClient(tag, input.lookup());
+		readClient(tag, registries(input));
 	}
 
 	@Override
@@ -109,5 +112,12 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 
 	public HolderGetter<Block> blockHolderGetter() {
 		return BuiltInRegistries.BLOCK;
+	}
+
+	/** 26.4: ValueInput only promises a HolderGetter.Provider; Create's loaders take a full lookup. */
+	protected HolderLookup.Provider registries(ValueInput input) {
+		if (input.lookup() instanceof HolderLookup.Provider lookup)
+			return lookup;
+		return level != null ? level.registryAccess() : GlobalRegistryAccess.get();
 	}
 }

@@ -30,7 +30,8 @@ public class CardboardArmorStealthOverlay implements IClientItemExtensions {
 
 	@Override
 	public void renderFirstPersonOverlay(ItemStack stack, EquipmentSlot slot, Player player,
-		GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+		GuiGraphicsExtractor graphics) {
+		DeltaTracker deltaTracker = net.minecraft.client.Minecraft.getInstance().getDeltaTracker();
 		if (slot != EquipmentSlot.HEAD)
 			return;
 		float opacity = OPACITY.getValue(deltaTracker.getGameTimeDeltaPartialTick(false));

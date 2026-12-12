@@ -74,18 +74,18 @@ public class DrillBlockEntity extends BlockBreakingKineticBlockEntity {
 			return false;
 
 		if (inv != null)
-			for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null))
+			for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null, null, ItemStack.EMPTY))
 				inv.handleInsertion(stack, Direction.UP, false);
 		else if (blockEntityBelow instanceof HopperBlockEntity) {
 			ResourceHandler<ItemResource> handler =
 				level.getCapability(Capabilities.Item.BLOCK, blockEntityBelow.getBlockPos(), Direction.UP);
 			if (handler != null) {
 				IItemHandler inventory = new ResourceHandlerItemAdapter(handler);
-				for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null))
+				for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null, null, ItemStack.EMPTY))
 					ItemHandlerHelper.insertItemStacked(inventory, stack, false);
 			}
 		} else if (blockEntityAbove instanceof ChuteBlockEntity chute && chute.getItemMotion() > 0) {
-			for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null))
+			for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null, null, ItemStack.EMPTY))
 				if (chute.getItem()
 					.isEmpty())
 					chute.setItem(stack, 0);

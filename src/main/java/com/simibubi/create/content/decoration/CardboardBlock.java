@@ -29,15 +29,7 @@ public class CardboardBlock extends Block {
 				.getAxis());
 	}
 
-	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-		return 100;
-	}
-
-	@Override
-	public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-		return 20;
-	}
+	// 26.4: flammability is data-driven (no per-block override); cardboard burns like wool via data.
 
 	@Override
 	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {

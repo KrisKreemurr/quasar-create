@@ -36,7 +36,7 @@ public class SchematicannonMenu extends MenuBase<SchematicannonBlockEntity> {
 			return null;
 		BlockEntity blockEntity = level.getBlockEntity(extraData.readBlockPos());
 		if (blockEntity instanceof SchematicannonBlockEntity schematicannon) {
-			schematicannon.readClient(extraData.readNbt(), extraData.registryAccess());
+			schematicannon.readClient(extraData.readNbt(), com.simibubi.create.foundation.utility.GlobalRegistryAccess.lookup(extraData.registries()));
 			return schematicannon;
 		}
 		return null;

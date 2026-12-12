@@ -56,7 +56,7 @@ public class ScheduleMenu extends HeldItemGhostItemMenu {
 	class InactiveSlot extends Slot {
 
 		public InactiveSlot(Container pContainer, int pIndex, int pX, int pY) {
-			super(pContainer, pIndex, pX, pY);
+			super(pContainer, pIndex, pX, pY, Slot.Section.CONTAINER);
 		}
 
 		@Override

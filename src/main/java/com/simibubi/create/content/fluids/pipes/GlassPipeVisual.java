@@ -101,7 +101,7 @@ public class GlassPipeVisual extends AbstractBlockEntityVisual<StraightPipeBlock
 
 			int color = ClientFluidHelper.INSTANCE.getColor((TypedInstance<Fluid>) fluidStack, null, null);
 			int blockLightIn = (light >> 4) & 0xF;
-			int luminosity = Math.max(blockLightIn, fluidAttributes.getLightLevel(fluidStack));
+			int luminosity = Math.max(blockLightIn, fluidStack.getFluid().getLightEmission());
 			int light = (this.light & 0xF00000) | luminosity << 4;
 
 			if (inbound)

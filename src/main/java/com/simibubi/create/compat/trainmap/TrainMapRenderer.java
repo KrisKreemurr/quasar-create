@@ -20,7 +20,8 @@ import net.createmod.catnip.impl.client.render.MultiBufferSource;
 import net.createmod.catnip.impl.client.render.MultiBufferSource.BufferSource;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -171,7 +172,9 @@ public class TrainMapRenderer implements AutoCloseable {
 
 	public class TrainMapInstance implements AutoCloseable {
 
-		private DynamicTexture texture;
+		// 26.4: DynamicTexture is gone; a CPU image plus GPU resources registered as an external texture.
+		private NativeImage pixels;
+		private TextureResources texture;
 		private RenderType renderType;
 		private boolean requiresUpload;
 		private boolean linearFiltering;
@@ -189,10 +192,17 @@ public class TrainMapRenderer implements AutoCloseable {
 			this.sectionKey = sectionKey;
 			untouched = false;
 			requiresUpload = true;
-			texture = new DynamicTexture(() -> "Create train map", new NativeImage(128, 128, true));
+			pixels = new NativeImage(128, 128, true);
+			texture = TextureResources.from2dImage(() -> "Create train map", pixels);
 			linearFiltering = false;
 			location = com.simibubi.create.Create.asResource("create_trainmap/" + sectionKey.getFirst() + "_" + sectionKey.getSecond());
-			textureManager.register(location, texture);
+			TextureResources resources = texture;
+			textureManager.registerProvider(location, new ExternalTextureProvider(resources) {
+				@Override
+				public void releaseTexture(net.minecraft.client.renderer.texture.TextureHandle handle) {
+					resources.close();
+				}
+			});
 			renderType = RenderTypes.TRAIN_MAP.apply(location, linearFiltering);
 			bounds = new Rect2i(sectionKey.getFirst() * WIDTH, sectionKey.getSecond() * HEIGHT, WIDTH, HEIGHT);
 		}
@@ -207,15 +217,15 @@ public class TrainMapRenderer implements AutoCloseable {
 		public NativeImage getImage() {
 			untouched = false;
 			requiresUpload = true;
-			return texture.getPixels();
+			return pixels;
 		}
 
 		public void draw(GuiGraphicsExtractor graphics, boolean linearFiltering) {
-			if (texture.getPixels() == null)
+			if (pixels == null)
 				return;
 
 			if (requiresUpload) {
-				texture.upload();
+				pixels.writeToGpuTexture(com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder(), texture.texture());
 				requiresUpload = false;
 			}
 
@@ -229,7 +239,12 @@ public class TrainMapRenderer implements AutoCloseable {
 		}
 
 		public void close() {
-			texture.close();
+			// Releasing the location closes the GPU resources (see the provider above).
+			Minecraft.getInstance().getTextureManager().release(location);
+			if (pixels != null) {
+				pixels.close();
+				pixels = null;
+			}
 		}
 
 	}

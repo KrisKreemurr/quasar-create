@@ -55,7 +55,7 @@ public class FluidHelper {
 
 	@SuppressWarnings("deprecation")
 	public static boolean isTag(Fluid fluid, TagKey<Fluid> tag) {
-		return fluid.is(tag);
+		return fluid.defaultFluidState().is(tag);
 	}
 
 	public static boolean isTag(FluidState fluid, TagKey<Fluid> tag) {
@@ -67,8 +67,10 @@ public class FluidHelper {
 	}
 
 	public static SoundEvent getFillSound(FluidStack fluid) {
+		// 26.4: a fluid's bucket-fill sound is its pickup sound (no BUCKET_FILL sound action).
 		SoundEvent soundevent = fluid.getFluid()
-			.getSound(SoundActions.BUCKET_FILL);
+			.getPickupSound()
+			.orElse(null);
 		if (soundevent == null)
 			soundevent =
 				FluidHelper.isTag(fluid, FluidTags.LAVA) ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL;

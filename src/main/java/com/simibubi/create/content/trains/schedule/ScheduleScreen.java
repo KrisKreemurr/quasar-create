@@ -177,11 +177,11 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 
 	protected void startEditing(IScheduleInput field, Consumer<Boolean> onClose, boolean allowDeletion) {
 		onEditorClose = onClose;
-		confirmButton.visible = false;
-		cyclicButton.visible = false;
-		cyclicIndicator.visible = false;
-		skipProgress.visible = false;
-		resetProgress.visible = false;
+		confirmButton.setVisible(false);
+		cyclicButton.setVisible(false);
+		cyclicIndicator.setVisible(false);
+		skipProgress.setVisible(false);
+		resetProgress.setVisible(false);
 
 		scrollInput = new SelectionScrollInput(leftPos + 56, topPos + 65, 143, 16);
 		scrollInputLabel = new Label(leftPos + 59, topPos + 69, CommonComponents.EMPTY).withShadow();
@@ -260,11 +260,11 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 	}
 
 	protected void stopEditing() {
-		confirmButton.visible = true;
-		cyclicButton.visible = true;
-		cyclicIndicator.visible = true;
-		skipProgress.visible = true;
-		resetProgress.visible = true;
+		confirmButton.setVisible(true);
+		cyclicButton.setVisible(true);
+		cyclicIndicator.setVisible(true);
+		skipProgress.setVisible(true);
+		resetProgress.setVisible(true);
 
 		if (editingCondition == null && editingDestination == null)
 			return;
@@ -608,7 +608,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 
 		if (text != null)
 			graphics.text(font, font.substrByWidth(text, 120)
-				.getString(), hasItem ? 28 : 8, 4, 0xff_f2f2ee);
+				.getString(Integer.MAX_VALUE), hasItem ? 28 : 8, 4, 0xff_f2f2ee);
 
 		matrixStack.popMatrix();
 		return fieldSize;

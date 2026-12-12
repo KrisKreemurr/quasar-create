@@ -73,7 +73,7 @@ public class CompositeWidget extends AbstractContainerEventHandler implements Na
 	}
 
 	@Override
-	public NarrationPriority narrationPriority() {
+	public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
 		if (this.getFocused() instanceof NarratableEntry) {
 			return NarrationPriority.FOCUSED;
 		} else if (this.hovered instanceof NarratableEntry) {

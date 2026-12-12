@@ -458,7 +458,7 @@ public class BlueprintEntity extends HangingEntity
 
 		int i = section.index;
 		if (!level().isClientSide() && player instanceof ServerPlayer) {
-			player.openMenu(section, buf -> {
+			com.simibubi.create.foundation.gui.menu.MenuOpening.open(player, section, buf -> {
 				buf.writeVarInt(getId());
 				buf.writeVarInt(i);
 			});

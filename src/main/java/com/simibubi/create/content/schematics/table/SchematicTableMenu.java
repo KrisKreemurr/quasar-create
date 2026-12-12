@@ -60,7 +60,7 @@ public class SchematicTableMenu extends MenuBase<SchematicTableBlockEntity> {
 			return null;
 		BlockEntity blockEntity = level.getBlockEntity(extraData.readBlockPos());
 		if (blockEntity instanceof SchematicTableBlockEntity table) {
-			table.readClient(extraData.readNbt(), extraData.registryAccess());
+			table.readClient(extraData.readNbt(), com.simibubi.create.foundation.utility.GlobalRegistryAccess.lookup(extraData.registries()));
 			return table;
 		}
 		return null;
@@ -93,12 +93,12 @@ public class SchematicTableMenu extends MenuBase<SchematicTableBlockEntity> {
 		// player Slots
 		for (int row = 0; row < 3; ++row) {
 			for (int col = 0; col < 9; ++col) {
-				this.addSlot(new Slot(player.getInventory(), col + row * 9 + 9, 38 + col * 18, 107 + row * 18));
+				this.addSlot(new Slot(player.getInventory(), col + row * 9 + 9, 38 + col * 18, 107 + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int hotbarSlot = 0; hotbarSlot < 9; ++hotbarSlot) {
-			this.addSlot(new Slot(player.getInventory(), hotbarSlot, 38 + hotbarSlot * 18, 165));
+			this.addSlot(new Slot(player.getInventory(), hotbarSlot, 38 + hotbarSlot * 18, 165, Slot.Section.HOTBAR));
 		}
 	}
 

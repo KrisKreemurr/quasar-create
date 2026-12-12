@@ -154,7 +154,7 @@ public class RedstoneRequesterBlockEntity extends StockCheckingBlockEntity imple
 		if (!behaviour.mayInteractMessage(player))
 			return InteractionResult.SUCCESS;
 
-		player.openMenu(this, worldPosition);
+		com.simibubi.create.foundation.gui.menu.MenuOpening.open(player, this, worldPosition);
 		return InteractionResult.SUCCESS;
 	}
 

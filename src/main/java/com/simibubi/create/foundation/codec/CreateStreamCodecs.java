@@ -30,12 +30,12 @@ public interface CreateStreamCodecs {
 		return new StreamCodec<>() {
 			@Override
 			public C decode(RegistryFriendlyByteBuf buffer) {
-				return reader.apply(buffer.registryAccess(), buffer.readNbt());
+				return reader.apply(com.simibubi.create.foundation.utility.GlobalRegistryAccess.lookup(buffer.registries()), buffer.readNbt());
 			}
 
 			@Override
 			public void encode(RegistryFriendlyByteBuf buffer, C value) {
-				buffer.writeNbt(writer.apply(value, buffer.registryAccess()));
+				buffer.writeNbt(writer.apply(value, com.simibubi.create.foundation.utility.GlobalRegistryAccess.lookup(buffer.registries())));
 			}
 		};
 	}

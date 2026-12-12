@@ -65,7 +65,7 @@ public class Registrate26Compat {
 			@Override
 			public RegistrateProvider create(AbstractRegistrate<?> parent, GatherDataEvent event,
 				Map<ProviderType<?>, RegistrateProvider> existing) {
-				return new NoopRegistrateProvider(name, event.getWorldLookupProvider());
+				return new NoopRegistrateProvider(name, event.registries());
 			}
 		};
 		return ProviderType.register(name, type);

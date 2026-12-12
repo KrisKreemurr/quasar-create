@@ -58,8 +58,8 @@ public record ColorAttribute(DyeColor color) implements ItemAttribute {
 
 	private static Collection<DyeColor> getFireworkStarColors(FireworkExplosion explosion) {
 		Set<DyeColor> colors = new HashSet<>();
-		Arrays.stream(explosion.colors().toIntArray()).mapToObj(DyeColor::byFireworkColor).forEach(colors::add);
-		Arrays.stream(explosion.fadeColors().toIntArray()).mapToObj(DyeColor::byFireworkColor).forEach(colors::add);
+		Arrays.stream(explosion.colors().toIntArray()).mapToObj(ColorAttribute::byFireworkColor).filter(java.util.Objects::nonNull).forEach(colors::add);
+		Arrays.stream(explosion.fadeColors().toIntArray()).mapToObj(ColorAttribute::byFireworkColor).filter(java.util.Objects::nonNull).forEach(colors::add);
 		return colors;
 	}
 
@@ -109,5 +109,13 @@ public record ColorAttribute(DyeColor color) implements ItemAttribute {
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {
 			return STREAM_CODEC;
 		}
+	}
+
+	// 26.4: DyeColor.byFireworkColor is gone; firework colours are FireworkExplosion's default tints.
+	private static DyeColor byFireworkColor(int color) {
+		for (DyeColor dye : DyeColor.values())
+			if (net.minecraft.world.item.component.FireworkExplosion.defaultFireworkTint(dye) == color)
+				return dye;
+		return null;
 	}
 }

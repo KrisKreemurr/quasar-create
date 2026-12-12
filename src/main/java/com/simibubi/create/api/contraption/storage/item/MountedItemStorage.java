@@ -40,8 +40,8 @@ public abstract class MountedItemStorage implements IItemHandlerModifiable {
 
 	@SuppressWarnings("deprecation")
 	public static final StreamCodec<RegistryFriendlyByteBuf, MountedItemStorage> STREAM_CODEC = StreamCodec.of(
-		(b, t) -> b.writeWithCodec(RegistryOps.create(NbtOps.INSTANCE, b.registryAccess()), CODEC, t),
-		b -> b.readWithCodecTrusted(RegistryOps.create(NbtOps.INSTANCE, b.registryAccess()), CODEC)
+		(b, t) -> b.writeWithCodec(RegistryOps.create(NbtOps.INSTANCE, b.registries()), CODEC, t),
+		b -> b.readWithCodecTrusted(RegistryOps.create(NbtOps.INSTANCE, b.registries()), CODEC)
 	);
 
 	public final MountedItemStorageType<? extends MountedItemStorage> type;

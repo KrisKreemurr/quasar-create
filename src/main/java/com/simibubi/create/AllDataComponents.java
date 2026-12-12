@@ -98,7 +98,7 @@ public class AllDataComponents {
 
 	public static final DataComponentType<BlockState> SHAPER_BLOCK_USED = register(
 			"shaper_block_used",
-			builder -> builder.persistent(BlockState.CODEC).networkSynchronized(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY))
+			builder -> builder.persistent(BlockState.CODEC).networkSynchronized(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byId, Block.BLOCK_STATE_REGISTRY::getId))
 	);
 
 	public static final DataComponentType<Boolean> SHAPER_SWAP = register(

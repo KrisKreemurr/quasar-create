@@ -283,8 +283,8 @@ public class PackageEntity extends LivingEntity implements IEntityWithComplexSpa
 	}
 
 	@Override
-	protected void onInsideBlock(BlockState state) {
-		super.onInsideBlock(state);
+	protected void onInsideBlock(BlockState state, java.util.function.BooleanSupplier centerInsideBlock) {
+		super.onInsideBlock(state, centerInsideBlock);
 		if (!isAlive())
 			return;
 		if (state.getBlock() == Blocks.WATER || (state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED))) {
@@ -370,7 +370,7 @@ public class PackageEntity extends LivingEntity implements IEntityWithComplexSpa
 			ItemStack itemstack = contents.getStackInSlot(i);
 
 			if (itemstack.getItem() instanceof SpawnEggItem sei) {
-				EntityType<?> entitytype = sei.getType(itemstack);
+				EntityType<?> entitytype = net.minecraft.world.item.component.TypedEntityData.getType(itemstack);
 				Entity entity =
 					entitytype.spawn(level, itemstack, null, blockPosition(), EntitySpawnReason.SPAWN_ITEM_USE, false, false);
 				if (entity != null)

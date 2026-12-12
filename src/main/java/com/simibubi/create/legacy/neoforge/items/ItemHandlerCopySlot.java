@@ -22,12 +22,12 @@ public class ItemHandlerCopySlot extends StackCopySlot {
     private final SlotItemHandler slotItemHandler;
 
     public ItemHandlerCopySlot(IItemHandler itemHandler, int index, int xPosition, int yPosition) {
-        super(index, xPosition, yPosition);
+        super(index, xPosition, yPosition, net.minecraft.world.inventory.Slot.Section.CONTAINER);
         slotItemHandler = new SlotItemHandler(itemHandler, index, xPosition, yPosition);
     }
 
     public ItemHandlerCopySlot(SlotItemHandler slotItemHandler) {
-        super(slotItemHandler.getSlotIndex(), slotItemHandler.x, slotItemHandler.y);
+        super(slotItemHandler.getSlotIndex(), slotItemHandler.x, slotItemHandler.y, net.minecraft.world.inventory.Slot.Section.CONTAINER);
         this.slotItemHandler = slotItemHandler;
     }
 

@@ -79,10 +79,10 @@ public class ExtendoGripRenderHandler {
 		poseStack.translate(flip * .05f, -.3f, -.3f);
 		if (Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof AvatarRenderer avatarRenderer) {
 			if (rightHand)
-				avatarRenderer.renderRightHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(),
+				avatarRenderer.submitRightHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(),
 					player.getSkin().body().texturePath(), false);
 			else
-				avatarRenderer.renderLeftHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(),
+				avatarRenderer.submitLeftHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(),
 					player.getSkin().body().texturePath(), false);
 		}
 		poseStack.popPose();

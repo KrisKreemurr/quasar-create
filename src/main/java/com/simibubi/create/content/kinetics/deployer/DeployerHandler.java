@@ -397,7 +397,7 @@ public class DeployerHandler {
 			return true;
 		Block.getDrops(state, level, pos, blockEntity, player, previousHeldItem)
 			.forEach(drop -> player.getInventory().placeItemBackInInventory(drop, net.minecraft.util.Prediction.SERVER_ONLY));
-		state.spawnAfterBreak(level, pos, previousHeldItem, true);
+		state.spawnAfterBreak(level, pos, previousHeldItem, true, null);
 		return true;
 	}
 

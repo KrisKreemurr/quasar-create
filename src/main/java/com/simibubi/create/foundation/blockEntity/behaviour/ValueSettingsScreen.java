@@ -217,7 +217,7 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 				float pitch = hovered.value() / (float) Math.max(1, board.maxValue());
 				pitch = Mth.lerp(pitch, 1.15f, 1.5f);
 				minecraft.getSoundManager()
-					.play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE.getMainEvent(), pitch, 0.25F));
+					.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(AllSoundEvents.SCROLL_VALUE.getMainEvent()), pitch, 0.25F));
 				ScrollValueHandler.wrenchCog.bump(3, -(hovered.value() - lastHovered.value()) * 10);
 				soundCoolDown = 1;
 			}

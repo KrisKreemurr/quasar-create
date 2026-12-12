@@ -177,7 +177,7 @@ public class CreateJEI implements IModPlugin {
 	public <T> void registerFluidSubtypes(ISubtypeRegistration registration, IPlatformFluidHelper<T> platformFluidHelper) {
 		PotionFluid potionFluid = AllFluids.POTION.get();
 		PotionFluidSubtypeInterpreter interpreter = new PotionFluidSubtypeInterpreter();
-		registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, potionFluid.getSource(), interpreter);
+		registration.registerSubtypeInterpreter(NeoForgeTypes.FLUID_STACK, potionFluid, interpreter);
 			}
 
 	@Override

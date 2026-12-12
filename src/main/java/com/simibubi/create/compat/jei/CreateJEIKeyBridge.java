@@ -32,7 +32,7 @@ public class CreateJEIKeyBridge {
 			return;
 
 		RecipeIngredientRole role = keyCode == InputConstants.KEY_R ? RecipeIngredientRole.OUTPUT : RecipeIngredientRole.INPUT;
-		KeyEvent jeiKey = new KeyEvent(keyCode, keyCode, event.getModifiers()); // 26.3: no scancodes
+		KeyEvent jeiKey = new KeyEvent(keyCode, keyCode, event.getModifiers(), false); // 26.3: no scancodes
 
 		if (screen.keyPressed(jeiKey) || showFocused(role))
 			event.setCanceled(true);

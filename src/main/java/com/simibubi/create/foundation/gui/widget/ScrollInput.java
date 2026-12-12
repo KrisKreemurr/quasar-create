@@ -148,8 +148,8 @@ public class ScrollInput extends AbstractSimiWidget {
 			if (!soundPlayed)
 				Minecraft.getInstance()
 					.getSoundManager()
-					.play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE.getMainEvent(),
-						1.5f + 0.1f * (state - min) / (max - min)));
+					.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(AllSoundEvents.SCROLL_VALUE.getMainEvent()),
+						1.5f + 0.1f * (state - min) / (max - min), 1f));
 			soundPlayed = true;
 			onChanged();
 		}

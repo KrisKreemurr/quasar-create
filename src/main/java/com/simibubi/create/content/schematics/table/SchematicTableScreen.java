@@ -179,7 +179,7 @@ public class SchematicTableScreen extends AbstractSimiContainerScreen<SchematicT
 			String uploadingName = menu.contentHolder.uploadingSchematic;
 			schematicsLabel.text = uploadingName == null ? CommonComponents.EMPTY : Component.literal(uploadingName);
 			if (schematicsArea != null)
-				schematicsArea.visible = false;
+				schematicsArea.setVisible(false);
 			return;
 		}
 
@@ -189,13 +189,13 @@ public class SchematicTableScreen extends AbstractSimiContainerScreen<SchematicT
 		schematicsLabel.colored(0xFFFFFF);
 		if (schematicsArea != null) {
 			schematicsArea.writingTo(schematicsLabel);
-			schematicsArea.visible = true;
+			schematicsArea.setVisible(true);
 		}
 	}
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		if (schematicsArea != null && schematicsArea.visible && schematicsArea.isMouseOver(mouseX, mouseY)
+		if (schematicsArea != null && schematicsArea.isVisible() && schematicsArea.isMouseOver(mouseX, mouseY)
 			&& schematicsArea.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
 			return true;
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

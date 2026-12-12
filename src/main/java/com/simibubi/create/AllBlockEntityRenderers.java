@@ -81,7 +81,6 @@ import com.simibubi.create.content.redstone.link.controller.LecternControllerRen
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeRenderer;
 import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
 
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
  * Client-only block entity renderer registration.
@@ -94,7 +93,7 @@ public final class AllBlockEntityRenderers {
 
 	private AllBlockEntityRenderers() {}
 
-	public static void register(EntityRenderersEvent.RegisterRenderers event) {
+	public static void register(com.simibubi.create.foundation.render.BlockEntityRendererRegistrar event) {
 		event.registerBlockEntityRenderer(AllBlockEntityTypes.SCHEMATICANNON.get(), SchematicannonRenderer::new);
 		event.registerBlockEntityRenderer(AllBlockEntityTypes.BRACKETED_KINETIC.get(), BracketedKineticBlockEntityRenderer::new);
 		event.registerBlockEntityRenderer(AllBlockEntityTypes.MOTOR.get(), CreativeMotorRenderer::new);

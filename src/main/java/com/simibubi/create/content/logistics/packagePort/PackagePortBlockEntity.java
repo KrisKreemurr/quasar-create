@@ -165,7 +165,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 			return ItemInteractionResult.SUCCESS;
 		}
 
-		player.openMenu(this, worldPosition);
+		com.simibubi.create.foundation.gui.menu.MenuOpening.open(player, this, worldPosition);
 		return ItemInteractionResult.SUCCESS;
 	}
 

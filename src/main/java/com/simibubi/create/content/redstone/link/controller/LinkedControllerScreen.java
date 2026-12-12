@@ -104,7 +104,7 @@ public class LinkedControllerScreen extends AbstractSimiContainerScreen<LinkedCo
 
 		List<Component> tooltip = new LinkedList<>();
 		if (hoveredSlot().hasItem())
-			tooltip.addAll(getTooltipFromContainerItem(hoveredSlot().getItem()));
+			tooltip.addAll(getTooltipFromItem(minecraft, hoveredSlot().getItem()));
 		tooltip.add(CreateLang.translateDirect("linked_controller.frequency_slot_" + (slot % 2 + 1),
 				ControlsUtil.getControls().get(slot / 2).getTranslatedKeyMessage().getString())
 			.withStyle(ChatFormatting.GOLD));

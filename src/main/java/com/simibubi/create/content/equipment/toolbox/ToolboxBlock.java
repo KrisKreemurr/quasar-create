@@ -170,7 +170,7 @@ public class ToolboxBlock extends HorizontalDirectionalBlock implements SimpleWa
 			return InteractionResult.SUCCESS;
 
 		withBlockEntityDo(level, pos,
-			toolbox -> player.openMenu(toolbox, toolbox::sendToMenu));
+			toolbox -> com.simibubi.create.foundation.gui.menu.MenuOpening.open(player, toolbox, toolbox::sendToMenu));
 		return InteractionResult.SUCCESS;
 	}
 

@@ -8,7 +8,7 @@ import net.minecraft.core.particles.ParticleType;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import com.simibubi.create.foundation.particle.ParticleProviderRegistrar;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -37,7 +37,7 @@ public interface ICustomParticleData<T extends ParticleOptions> {
 		return null;
 	}
 
-	public default void register(ParticleType<T> type, RegisterParticleProvidersEvent event) {
+	public default void register(ParticleType<T> type, ParticleProviderRegistrar event) {
 		ParticleProvider<T> factory = getFactory();
 		if (factory != null)
 			event.registerSpecial(type, factory);

@@ -109,7 +109,7 @@ public class JourneyTrainMap implements IClientPlugin {
 		if (!renderToggleWidgetAndTooltip(graphics, mouseX, mouseY) && tooltip != null) {
 			Minecraft mc = Minecraft.getInstance();
 			graphics.setComponentTooltipForNextFrame(mc.font, tooltip.stream()
-				.map(line -> line instanceof Component component ? component : Component.literal(line.getString()))
+				.map(line -> line instanceof Component component ? component : Component.literal(line.getString(Integer.MAX_VALUE)))
 				.toList(), mouseX, mouseY);
 		}
 	}

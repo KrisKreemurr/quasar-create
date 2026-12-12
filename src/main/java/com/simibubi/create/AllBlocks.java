@@ -935,7 +935,7 @@ public class AllBlocks {
 	public static final DyedBlockList<ValveHandleBlock> DYED_VALVE_HANDLES = new DyedBlockList<>(colour -> {
 		String colourName = colour.getSerializedName();
 		return REGISTRATE.block(colourName + "_valve_handle", p -> ValveHandleBlock.dyed(p, colour))
-			.properties(p -> p.mapColor(colour.getMapColor()))
+			.properties(p -> p.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour)))
 			.transform(pickaxeOnly())
 			.transform(BuilderTransformers.valveHandle(colour))
 			.register();
@@ -1422,7 +1422,7 @@ public class AllBlocks {
 		String colourName = colour.getSerializedName();
 		return REGISTRATE.block(colourName + "_sail", p -> SailBlock.withCanvas(p, colour))
 			.initialProperties(SharedProperties::wooden)
-			.properties(p -> p.mapColor(colour.getMapColor())
+			.properties(p -> p.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour))
 				.sound(BlockSoundSets.SCAFFOLDING)
 				.bounceRestitution(.26f)
 				.noOcclusion())
@@ -1792,7 +1792,7 @@ public class AllBlocks {
 		String colourName = colour.getSerializedName();
 		return REGISTRATE.block(colourName + "_postbox", p -> new PostboxBlock(p, colour))
 			.initialProperties(SharedProperties::wooden)
-			.properties(p -> p.mapColor(colour))
+			.properties(p -> p.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour)))
 			.transform(axeOnly())
 			.blockstate((c, p) -> {})
 			.tag(AllBlockTags.POSTBOXES.tag)
@@ -1856,7 +1856,7 @@ public class AllBlocks {
 		String colourName = colour.getSerializedName();
 		return REGISTRATE.block(colourName + "_table_cloth", p -> new TableClothBlock(p, colour))
 			.transform(BuilderTransformers.tableCloth(colourName, () -> Blocks.OAK_PLANKS, true))
-			.properties(p -> p.mapColor(colour))
+			.properties(p -> p.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour)))
 			.register();
 	});
 
@@ -1921,7 +1921,7 @@ public class AllBlocks {
 		REGISTRATE.block("nixie_tube", p -> new NixieTubeBlock(p, DyeColor.ORANGE))
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.lightLevel($ -> 5)
-				.mapColor(DyeColor.ORANGE)
+				.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.ORANGE))
 				.forceSolidOn())
 			.transform(pickaxeOnly())
 			.blockstate(new NixieTubeGenerator()::generate)
@@ -1937,7 +1937,7 @@ public class AllBlocks {
 		return REGISTRATE.block(colourName + "_nixie_tube", p -> new NixieTubeBlock(p, colour))
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.lightLevel($ -> 5)
-				.mapColor(colour)
+				.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour))
 				.forceSolidOn())
 			.transform(pickaxeOnly())
 			.blockstate(new NixieTubeGenerator()::generate)
@@ -2089,7 +2089,7 @@ public class AllBlocks {
 		return REGISTRATE.block(colourName + "_toolbox", p -> new ToolboxBlock(p, colour))
 			.initialProperties(SharedProperties::wooden)
 			.properties(p -> p.sound(BlockSoundSets.WOOD)
-				.mapColor(colour)
+				.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour))
 				.forceSolidOn())
 			.transform(CreateRegistrate.renderLayer("cutoutMipped"))
 			.loot((lt, block) -> {
@@ -2242,7 +2242,7 @@ public class AllBlocks {
 		SeatInteractionBehaviour interactionBehaviour = new SeatInteractionBehaviour();
 		return REGISTRATE.block(colourName + "_seat", p -> new SeatBlock(p, colour))
 			.initialProperties(SharedProperties::wooden)
-			.properties(p -> p.mapColor(colour))
+			.properties(p -> p.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(colour)))
 			.transform(axeOnly())
 			.onRegister(movementBehaviour(movementBehaviour))
 			.onRegister(interactionBehaviour(interactionBehaviour))

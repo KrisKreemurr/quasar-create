@@ -90,7 +90,7 @@ public class BlueprintScreen extends AbstractSimiContainerScreen<BlueprintMenu> 
 
 		List<Component> tooltip = new LinkedList<>();
 		if (hoveredSlot().hasItem())
-			tooltip.addAll(getTooltipFromContainerItem(hoveredSlot().getItem()));
+			tooltip.addAll(getTooltipFromItem(minecraft, hoveredSlot().getItem()));
 		addSlotDescription(tooltip, slot, !hoveredSlot().hasItem());
 		graphics.setComponentTooltipForNextFrame(font, tooltip, mouseX, mouseY);
 	}

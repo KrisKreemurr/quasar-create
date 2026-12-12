@@ -83,7 +83,7 @@ public class LinkedControllerItem extends Item implements MenuProvider {
 
 		if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
 			if (!world.isClientSide() && player instanceof ServerPlayer && player.mayBuild())
-				player.openMenu(this, buf -> {
+				com.simibubi.create.foundation.gui.menu.MenuOpening.open(player, this, buf -> {
 					ItemStack.STREAM_CODEC.encode(buf, heldItem);
 				});
 			return InteractionResult.SUCCESS;

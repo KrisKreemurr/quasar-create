@@ -428,7 +428,14 @@ public class AllSoundEvents {
 		private PackOutput output;
 
 		public SoundEntryProvider(DataGenerator generator) {
-			output = generator.getPackOutput();
+			// 26.4: DataGenerator no longer exposes its pack output (datagen only).
+			try {
+				var field = DataGenerator.class.getDeclaredField("vanillaPackOutput");
+				field.setAccessible(true);
+				output = (PackOutput) field.get(generator);
+			} catch (ReflectiveOperationException e) {
+				throw new IllegalStateException(e);
+			}
 		}
 
 		@Override

@@ -121,7 +121,7 @@ public class TimeOfDayCondition extends ScheduleWaitCondition {
 		builder.addScrollInput(18, 16, (i, l) -> {
 			i.withRange(0, 60);
 			minuteInput.setValue(i);
-			l.visible = false;
+			l.setVisible(false);
 		}, "Minute");
 
 		builder.addSelectionScrollInput(52, 62, (i, l) -> {

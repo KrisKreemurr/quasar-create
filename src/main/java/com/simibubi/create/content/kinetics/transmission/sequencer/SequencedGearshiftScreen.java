@@ -112,7 +112,8 @@ public class SequencedGearshiftScreen extends AbstractSimiScreen {
 		boolean hasModifier = def.hasSpeedParameter;
 
 		ScrollInput value = rowInputs.get(1);
-		value.active = value.visible = hasValue;
+		value.setVisible(hasValue);
+		value.active = hasValue;
 		if (hasValue)
 			value.withRange(1, def.maxValue + 1)
 				.titled(CreateLang.translateDirect(def.parameterKey))
@@ -133,7 +134,8 @@ public class SequencedGearshiftScreen extends AbstractSimiScreen {
 			value.withStepFunction(value.standardStep());
 
 		ScrollInput modifier = rowInputs.get(2);
-		modifier.active = modifier.visible = hasModifier;
+		modifier.setVisible(hasModifier);
+		modifier.active = hasModifier;
 		if (hasModifier)
 			modifier.setState(instruction.speedModifier.ordinal());
 	}

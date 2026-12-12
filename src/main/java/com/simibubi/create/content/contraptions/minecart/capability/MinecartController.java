@@ -595,7 +595,7 @@ public class MinecartController {
 				MinecartController controller =
 					new MinecartController(holder instanceof AbstractMinecart minecart ? minecart : null);
 				input.read("Data", CompoundTag.CODEC)
-					.ifPresent(data -> controller.deserializeNBT(input.lookup(), data));
+					.ifPresent(data -> controller.deserializeNBT(input.lookup() instanceof net.minecraft.core.HolderLookup.Provider lookup ? lookup : com.simibubi.create.foundation.utility.GlobalRegistryAccess.get(), data));
 				return controller;
 			}
 

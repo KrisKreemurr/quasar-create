@@ -47,4 +47,13 @@ public final class GlobalRegistryAccess {
 		}
 		return registryAccess;
 	}
+
+	/**
+	 * 26.4: buffers and value inputs carry a {@code HolderGetter.Provider}; Create's NBT readers and
+	 * writers take a full {@code HolderLookup.Provider}. Use the given one when it is full, else the
+	 * global access.
+	 */
+	public static net.minecraft.core.HolderLookup.Provider lookup(net.minecraft.core.HolderGetter.Provider registries) {
+		return registries instanceof net.minecraft.core.HolderLookup.Provider full ? full : get();
+	}
 }

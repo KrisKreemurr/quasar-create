@@ -146,19 +146,14 @@ public class PackagerBlock extends WrenchableDirectionalBlock implements IBE<Pac
 	}
 
 	@Override
-	public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
-		super.onNeighborChange(state, level, pos, neighbor);
-		if (neighbor.relative(state.getOptionalValue(FACING)
-				.orElse(Direction.UP))
-			.equals(pos))
-			withBlockEntityDo(level, pos, PackagerBlockEntity::triggerStockCheck);
-	}
-
-	@Override
 	public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, Orientation orientation,
 								boolean isMoving) {
 		if (worldIn.isClientSide())
 			return;
+
+		// 26.4: NeoForge's onNeighborChange is gone; inventory changes next door (comparator updates)
+		// arrive here, so re-check stock on any neighbour update.
+		withBlockEntityDo(worldIn, pos, PackagerBlockEntity::triggerStockCheck);
 
 		InvManipulationBehaviour behaviour = BlockEntityBehaviour.get(worldIn, pos, InvManipulationBehaviour.TYPE);
 		if (behaviour != null)

@@ -114,6 +114,8 @@ public final class ContraptionMeshes {
 
 		try (ByteBufferBuilder bytes = new ByteBufferBuilder(1 << 16)) {
 			BufferBuilder builder = new BufferBuilder(bytes, renderType.primitiveTopology(), renderType.format());
+			// 26.4: BufferBuilder has no putBlockBakedQuad; place each quad with a translated pose.
+			com.mojang.blaze3d.vertex.PoseStack quadPose = new com.mojang.blaze3d.vertex.PoseStack();
 			ClientContraption.RenderedBlocks blocks = clientContraption.getRenderedBlocks();
 			for (BlockPos pos : blocks.positions()) {
 				BlockState state = stateAdjuster.apply(blocks.lookup()
@@ -123,7 +125,8 @@ public final class ContraptionMeshes {
 				BlockStateModel model = models.get(state);
 				tesselator.tesselateBlock((x, y, z, quad, instance) -> {
 					applyOutsideLight(instance, outsideLight);
-					builder.putBlockBakedQuad(x, y, z, quad, instance);
+					quadPose.last().pose().translation(x, y, z);
+					builder.putBakedQuad(quadPose.last(), quad, instance);
 				}, pos.getX(), pos.getY(), pos.getZ(), renderWorld, pos, state, model, state.getSeed(pos));
 			}
 

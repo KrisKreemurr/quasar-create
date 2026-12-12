@@ -223,7 +223,7 @@ public class BlockHelper {
 			for (ItemStack itemStack : drops)
 				droppedItemCallback.accept(itemStack);
 
-			state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, false);
+			state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, false, null);
 		}
 
 		level.setBlockAndUpdate(pos, fluidState.createLegacyBlock());

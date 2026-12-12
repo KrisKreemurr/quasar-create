@@ -74,7 +74,7 @@ public class StockTickerBlock extends HorizontalDirectionalBlock implements IBE<
 
 			if (player instanceof ServerPlayer sp) {
 				if (stbe.isKeeperPresent())
-					sp.openMenu(stbe.new CategoryMenuProvider(), stbe.getBlockPos());
+					com.simibubi.create.foundation.gui.menu.MenuOpening.open(sp, stbe.new CategoryMenuProvider(), stbe.getBlockPos());
 				else
 					player.sendSystemMessage(CreateLang.translate("stock_ticker.keeper_missing").component());
 			}

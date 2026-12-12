@@ -39,7 +39,7 @@ public class CreateJEIBackButton {
 		int x = getButtonX(screen);
 		int y = getButtonY(screen);
 		GuiGraphicsExtractor graphics = event.getGuiGraphics();
-		boolean hovered = isMouseOver(x, y, event.getMouseX(), event.getMouseY());
+		boolean hovered = isMouseOver(x, y, (int) Minecraft.getInstance().mouseHandler.getScaledXPos(Minecraft.getInstance().getWindow()), (int) Minecraft.getInstance().mouseHandler.getScaledYPos(Minecraft.getInstance().getWindow()));
 		int background = hovered ? 0xff6f6f6f : 0xff4a4a4a;
 		int border = 0xff1f1f1f;
 		int arrow = 0xffffffff;
@@ -63,12 +63,8 @@ public class CreateJEIBackButton {
 		if (!isRecipesGui(screen))
 			return;
 
-		double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow()
-			.getGuiScaledWidth() / minecraft.getWindow()
-				.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * minecraft.getWindow()
-			.getGuiScaledHeight() / minecraft.getWindow()
-				.getScreenHeight();
+		double mouseX = minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+		double mouseY = minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
 
 		if (!isMouseOver(getButtonX(screen), getButtonY(screen), mouseX, mouseY))
 			return;

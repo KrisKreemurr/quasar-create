@@ -297,7 +297,7 @@ public class PackageItem extends Item {
 					continue;
 
 				if (itemstack.getItem() instanceof SpawnEggItem sei && worldIn instanceof ServerLevel sl) {
-					EntityType<?> entitytype = sei.getType(itemstack);
+					EntityType<?> entitytype = net.minecraft.world.item.component.TypedEntityData.getType(itemstack);
 					Entity entity = entitytype.spawn(sl, itemstack, null, BlockPos.containing(playerIn.position()
 							.add(playerIn.getLookAngle()
 								.multiply(1, 0, 1)

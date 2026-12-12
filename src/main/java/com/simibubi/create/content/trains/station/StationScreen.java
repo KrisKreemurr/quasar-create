@@ -93,13 +93,13 @@ public class StationScreen extends AbstractStationScreen {
 
 		disassembleTrainButton = new WideIconButton(left + 94, top + 65, AllGuiTextures.I_DISASSEMBLE_TRAIN);
 		disassembleTrainButton.active = false;
-		disassembleTrainButton.visible = false;
+		disassembleTrainButton.setVisible(false);
 		disassembleTrainButton.withCallback(assemblyCallback);
 		addRenderableWidget(disassembleTrainButton);
 
 		dropScheduleButton = new IconButton(left + 73, top + 65, AllIcons.I_VIEW_SCHEDULE);
 		dropScheduleButton.active = false;
-		dropScheduleButton.visible = false;
+		dropScheduleButton.setVisible(false);
 		dropScheduleButton.withCallback(() ->
 			ClientNetworkHelper.INSTANCE.sendToServer(StationEditPacket.dropSchedule(blockEntity.getBlockPos())));
 		addRenderableWidget(dropScheduleButton);
@@ -116,7 +116,8 @@ public class StationScreen extends AbstractStationScreen {
 				messedWithColors = 10;
 			}
 		});
-		colorTypeScroll.active = colorTypeScroll.visible = false;
+		colorTypeScroll.setVisible(false);
+		colorTypeScroll.active = false;
 		addRenderableWidget(colorTypeScroll);
 
 		onTextChanged = s -> trainNameBox.setX(nameBoxX(s, trainNameBox));
@@ -177,22 +178,22 @@ public class StationScreen extends AbstractStationScreen {
 
 			leavingAnimation = 0;
 			newTrainButton.active = blockEntity.edgePoint.isOrthogonal();
-			newTrainButton.visible = true;
-			colorTypeScroll.visible = false;
+			newTrainButton.setVisible(true);
+			colorTypeScroll.setVisible(false);
 			colorTypeScroll.active = false;
 			Train imminentTrain = getImminent();
 
 			if (imminentTrain != null) {
 				displayedTrain = new WeakReference<>(imminentTrain);
 				newTrainButton.active = false;
-				newTrainButton.visible = false;
+				newTrainButton.setVisible(false);
 				disassembleTrainButton.active = false;
-				disassembleTrainButton.visible = true;
+				disassembleTrainButton.setVisible(true);
 				dropScheduleButton.active = blockEntity.trainHasSchedule;
-				dropScheduleButton.visible = true;
+				dropScheduleButton.setVisible(true);
 				if (mapModsPresent()) {
 					colorTypeScroll.setState(imminentTrain.mapColorIndex);
-					colorTypeScroll.visible = true;
+					colorTypeScroll.setVisible(true);
 					colorTypeScroll.active = true;
 				}
 				trainNameBox.active = true;
@@ -218,7 +219,7 @@ public class StationScreen extends AbstractStationScreen {
 			targetPos -= trainIconWidth - 130;
 
 		if (leavingAnimation > 0) {
-			colorTypeScroll.visible = false;
+			colorTypeScroll.setVisible(false);
 			colorTypeScroll.active = false;
 			disassembleTrainButton.active = false;
 			float f = 1 - (leavingAnimation / 80f);
@@ -228,9 +229,9 @@ public class StationScreen extends AbstractStationScreen {
 				return;
 
 			displayedTrain = new WeakReference<>(null);
-			disassembleTrainButton.visible = false;
+			disassembleTrainButton.setVisible(false);
 			dropScheduleButton.active = false;
-			dropScheduleButton.visible = false;
+			dropScheduleButton.setVisible(false);
 			return;
 		}
 

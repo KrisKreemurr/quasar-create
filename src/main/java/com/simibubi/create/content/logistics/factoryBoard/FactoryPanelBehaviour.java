@@ -674,7 +674,7 @@ public class FactoryPanelBehaviour extends FilteringBehaviour implements MenuPro
 			// Open screen for setting an item through JEI
 			if (heldItem.isEmpty()) {
 				if (!isClientSide && player instanceof ServerPlayer sp)
-					sp.openMenu(this, buf -> FactoryPanelPosition.STREAM_CODEC.encode(buf, getPanelPosition()));
+					com.simibubi.create.foundation.gui.menu.MenuOpening.open(sp, this, buf -> FactoryPanelPosition.STREAM_CODEC.encode(buf, getPanelPosition()));
 				return;
 			}
 

@@ -98,9 +98,12 @@ public class AllEntityTypes {
 		String id = Lang.asId(name);
 		return (CreateEntityBuilder<T, ?>) Create.registrate()
 			.entity(id, factory, group)
-			.properties(b -> b.setTrackingRange(range)
-				.setUpdateInterval(updateFrequency)
-				.setShouldReceiveVelocityUpdates(sendVelocity))
+			.properties(b -> {
+				b.clientTrackingRange(range)
+					.updateInterval(updateFrequency);
+				if (!sendVelocity)
+					b.dontTrackDeltas(); // 26.4: replaces NeoForge's setShouldReceiveVelocityUpdates
+			})
 			.properties(propertyBuilder)
 			.properties(b -> {
 				if (immuneToFire)

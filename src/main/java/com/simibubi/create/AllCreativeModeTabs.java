@@ -69,7 +69,7 @@ public class AllCreativeModeTabs {
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> PALETTES_CREATIVE_TAB = REGISTER.register("palettes",
 		() -> CreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.create.palettes"))
-			.withTabsBefore(BASE_CREATIVE_TAB.getKey())
+			.withTabsBefore(BASE_CREATIVE_TAB.unwrapKey().orElseThrow())
 			.icon(() -> AllPaletteBlocks.ORNATE_IRON_WINDOW.asStack())
 			.displayItems(new RegistrateDisplayItemsGenerator(false, AllCreativeModeTabs.PALETTES_CREATIVE_TAB))
 			.build());

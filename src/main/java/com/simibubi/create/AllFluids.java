@@ -72,7 +72,7 @@ public class AllFluids {
 			.replaceable()
 			.noCollision()
 			.strength(100.0F)
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.noLootTable()
 			.liquid()
 			.noSound());

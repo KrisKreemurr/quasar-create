@@ -290,7 +290,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 				.forEach(itemStack -> player.getInventory()
 					.placeItemBackInInventory(itemStack, net.minecraft.util.Prediction.SERVER_ONLY));
 		if (world instanceof ServerLevel)
-			state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true);
+			state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true, null);
 		world.setBlockAndUpdate(pos, getRailBlock(state));
 		return InteractionResult.SUCCESS;
 	}

@@ -278,7 +278,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 	}
 
 	private boolean scroll(ScrollInput input, double mouseX, double mouseY, double scrollX, double scrollY) {
-		return input != null && input.visible && input.active && input.isMouseOver(mouseX, mouseY)
+		return input != null && input.isVisible() && input.active && input.isMouseOver(mouseX, mouseY)
 			&& input.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 	}
 
@@ -299,11 +299,12 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 		ThresholdType type = blockEntity.getTypeOfCurrentTarget();
 		boolean forItems = type == ThresholdType.ITEM;
 		int valueStep = getValueStep();
-		inStacks.active = inStacks.visible = forItems;
+		inStacks.setVisible(forItems);
+		inStacks.active = forItems;
 		onAbove.setWidth(forItems ? 48 : 103);
 		offBelow.setWidth(forItems ? 48 : 103);
-		onAbove.visible = type != ThresholdType.UNSUPPORTED;
-		offBelow.visible = type != ThresholdType.UNSUPPORTED;
+		onAbove.setVisible(type != ThresholdType.UNSUPPORTED);
+		offBelow.setVisible(type != ThresholdType.UNSUPPORTED);
 
 		int min = blockEntity.currentMinLevel + valueStep;
 		int max = blockEntity.currentMaxLevel;

@@ -104,7 +104,7 @@ public class DestinationSuggestions extends CommandSuggestions {
 	}
 
 	public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		extractRenderState(graphics, mouseX, mouseY);
+		extractRenderState(graphics);
 	}
 
 }

@@ -447,7 +447,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 		float angle = AngleHelper.deg(-Mth.atan2(motion.x, motion.z));
 		angle = AngleHelper.angleLerp(0.4f, prevAngle, angle);
 		if (level().isClientSide()) {
-			living.lerpHeadTo(0, 0);
+			living.lerpHeadTo(0);
 			living.setYRot(angle);
 			living.setXRot(0);
 			living.yBodyRot = angle;
@@ -635,7 +635,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 	@Override
 	public void writeSpawnData(RegistryFriendlyByteBuf registryFriendlyByteBuf) {
 		CompoundTag compound = new CompoundTag();
-		writeAdditional(compound, registryFriendlyByteBuf.registryAccess(), true);
+		writeAdditional(compound, com.simibubi.create.foundation.utility.GlobalRegistryAccess.lookup(registryFriendlyByteBuf.registries()), true);
 
 		ContraptionSyncLimiting.writeSafe(compound, registryFriendlyByteBuf);
 	}

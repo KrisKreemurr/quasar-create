@@ -102,14 +102,14 @@ public class StockKeeperTransferHandler implements IUniversalRecipeTransferHandl
 		Container outputDummy = new ItemHandlerContainer(new ItemStackHandler(9));
 		List<Slot> craftingSlots = new ArrayList<>();
 		for (int i = 0; i < outputDummy.getContainerSize(); i++)
-			craftingSlots.add(new Slot(outputDummy, i, 0, 0));
+			craftingSlots.add(new Slot(outputDummy, i, 0, 0, Slot.Section.CONTAINER));
 
 		List<BigItemStack> stacksByCount = summary.getStacksByCount();
 		Container inputDummy = new ItemHandlerContainer(new ItemStackHandler(stacksByCount.size()));
 		Map<Slot, ItemStack> availableItemStacks = new HashMap<>();
 		for (int j = 0; j < stacksByCount.size(); j++) {
 			BigItemStack bigItemStack = stacksByCount.get(j);
-			availableItemStacks.put(new Slot(inputDummy, j, 0, 0),
+			availableItemStacks.put(new Slot(inputDummy, j, 0, 0, Slot.Section.CONTAINER),
 				bigItemStack.stack.copyWithCount(bigItemStack.count));
 		}
 

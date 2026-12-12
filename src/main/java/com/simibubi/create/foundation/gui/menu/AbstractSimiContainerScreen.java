@@ -123,7 +123,7 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		// no-op to prevent screen- and inventory-title from being rendered at incorrect
 		// location
 	}
@@ -158,7 +158,8 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
 	}
 
 	@Override
-	protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
+	protected boolean hasClickedOutside(double mouseX, double mouseY) {
+		int guiLeft = leftPos, guiTop = topPos;
 		return mouseX < guiLeft || mouseY < guiTop
 			|| mouseX >= guiLeft + getImageWidth() || mouseY >= guiTop + getImageHeight();
 	}
@@ -217,7 +218,7 @@ public abstract class AbstractSimiContainerScreen<T extends AbstractContainerMen
 	protected void playUiSound(SoundEvent sound, float volume, float pitch) {
 		Minecraft.getInstance()
 			.getSoundManager()
-			.play(SimpleSoundInstance.forUI(sound, pitch, volume * 0.25f));
+			.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound), pitch, volume * 0.25f));
 	}
 
 

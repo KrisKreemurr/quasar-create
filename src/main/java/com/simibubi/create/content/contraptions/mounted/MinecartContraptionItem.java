@@ -98,17 +98,20 @@ public class MinecartContraptionItem extends Item {
 			ItemStack itemstack = context.getItemInHand();
 			if (world instanceof ServerLevel serverlevel) {
 				RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock
-					? ((BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
+					? ((BaseRailBlock) blockstate.getBlock()).getRailShape(blockstate, world, blockpos, null)
 					: RailShape.NORTH_SOUTH;
 				double d0 = 0.0D;
 				if (isAscending(railshape)) {
 					d0 = 0.5D;
 				}
 
-				AbstractMinecart abstractminecartentity =
-					AbstractMinecart.createMinecart(serverlevel, (double) blockpos.getX() + 0.5D,
-						(double) blockpos.getY() + 0.0625D + d0, (double) blockpos.getZ() + 0.5D, this.minecartType,
-						EntitySpawnReason.SPAWN_ITEM_USE, itemstack, null);
+				// 26.4: AbstractMinecart.createMinecart reads the type from the stack's entity data;
+				// contraption items carry it as a field instead.
+				AbstractMinecart abstractminecartentity = this.minecartType.create(serverlevel, EntitySpawnReason.SPAWN_ITEM_USE);
+				if (abstractminecartentity == null)
+					return InteractionResult.FAIL;
+				abstractminecartentity.setInitialPos((double) blockpos.getX() + 0.5D,
+					(double) blockpos.getY() + 0.0625D + d0, (double) blockpos.getZ() + 0.5D);
 				if (itemstack.has(DataComponents.CUSTOM_NAME))
 					abstractminecartentity.setCustomName(itemstack.getHoverName());
 				Player player = context.getPlayer();
